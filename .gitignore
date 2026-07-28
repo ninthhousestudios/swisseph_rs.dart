@@ -12,7 +12,8 @@ pubspec.lock
 # Rust shim build output
 rust/target/
 
-# Cargo config (git-fetch-with-cli for private repo SSH)
+# Cargo config (git-fetch-with-cli; the swisseph-ffi git dep fetches anonymously
+# over https, so this is a convenience for local work, not a requirement)
 !.cargo/
 !.cargo/config.toml
 ephe

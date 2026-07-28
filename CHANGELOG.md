@@ -1,3 +1,18 @@
+## 0.3.1
+
+- The native build no longer requires SSH credentials. `rust/Cargo.toml` reached its
+  `swisseph-ffi` dependency over `ssh://git@github.com/...`, which demands a key even
+  though `ninthhousestudios/swisseph-rs` is a public repository — so on any machine
+  without a GitHub SSH key on the agent (a fresh Windows box, a CI runner), the native
+  assets build died with `spurious network error ... exit code 128` followed by
+  `failed to get 'swisseph-ffi' as a dependency`. The dependency now uses
+  `https://github.com/ninthhousestudios/swisseph-rs` at the same pinned rev `d8ef3bb`,
+  which fetches anonymously via both cargo's bundled libgit2 and the `git` CLI.
+
+  No API change and no rebuilt binary — the compiled Rust is byte-for-byte the same
+  revision. If you hit the build failure above on 0.3.0, upgrading is the whole fix;
+  no `.cargo/config.toml`, git `insteadOf` rewrite, or deploy key is needed.
+
 ## 0.3.0
 
 - The web WASM artifacts now ship as Flutter package assets. `wasm/swisseph_ffi.js`
