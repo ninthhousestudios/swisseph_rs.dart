@@ -114,11 +114,16 @@ Future<List<PublicSymbol>> walkPublicApi() async {
           ),
         );
       case PropertyAccessorElement():
+        // A top-level variable reaches the export namespace as its *synthetic*
+        // getter, and a synthetic element carries no dartdoc — the comment is
+        // attached to the variable. Reading the accessor alone reports every
+        // documented public constant as undeclared.
         symbols.add(
           PublicSymbol(
             name,
             SymbolKind.topLevelGetter,
-            element.documentationComment,
+            element.documentationComment ??
+                element.variable.documentationComment,
           ),
         );
     }

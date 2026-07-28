@@ -40,6 +40,7 @@ test-asserted, pointed at its implementing task.
 | 21 | libaditya 545-value dataset green | Testing Decisions | (d) | Dataset runner in standard test invocation | test (/39) |
 | 22 | arrow/swe facade contract preserved through the migration | Out of Scope / story 33 | (d) | arrow's existing test suite | test (arjuna/arrow/10) |
 | 23 | Swiss-file goldens are valid only against the ephemeris data release they were recorded from | Testing Decisions | (d)+(c) | Release pin test reads `.se1` provenance headers + `sefstars.txt` digest; inventory reviewed in `docs/ephemeris-data-releases.md` | test (/50) |
+| 24 | "a web consumer's glue and Dart loader always come from one package version" | /59 | (d) | `wasmAssetPath` is joined to the `flutter: assets:` block by test, and both declared artifacts must exist | test (/59) |
 
 ## Running the oracle harness (rows 14–16)
 

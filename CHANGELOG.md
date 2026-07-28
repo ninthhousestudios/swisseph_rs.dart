@@ -1,3 +1,30 @@
+## 0.3.0
+
+- The web WASM artifacts now ship as Flutter package assets. `wasm/swisseph_ffi.js`
+  and `wasm/swisseph_ffi.wasm` are declared under a `flutter: assets:` block, so a
+  Flutter consumer receives both files from the resolved `swisseph_rs` version with
+  no copy step, and the new `wasmAssetPath` constant names where the bundler puts
+  them: `await initializeWasm(wasmAssetPath)`.
+
+  **Delete any vendored `web/swisseph_ffi.js` / `web/swisseph_ffi.wasm` from your
+  app.** Hand-copied glue was the only delivery mechanism through 0.2.9 and it had
+  no link to the version in `pubspec.yaml`: bumping the dependency updated the Dart
+  loader in `lib/` and left the copied binaries untouched. That is why the 0.2.8
+  fix for the resizable-`ArrayBuffer` class of bug (Web Crypto and `TextDecoder`
+  both reject views onto a growable `WebAssembly.Memory`) did not reach an app whose
+  pubspec already said `^0.2.9` — the pubspec bump was never the delivery path. The
+  failure is web-only, release-only and browser-version-dependent (older embedded
+  Chromium still hands out a non-resizable buffer), and the `.wasm` is byte-identical
+  across 0.2.7–0.2.9 because the fixes are glue-only, so "the wasm didn't change" is
+  true and useless as a diagnostic. Bundled assets make the skew unrepresentable
+  instead of detectable.
+
+  Cost: Flutter's asset system has no per-platform filtering, so every consumer
+  carries ~924 KB on every platform, including native builds that never load it.
+
+  Non-Flutter web consumers (plain `package:web` apps, no asset bundler) still copy
+  both files and pass their own path; `initializeWasm` is unchanged.
+
 ## 0.2.9
 
 - Bumped swisseph-ffi to `d8ef3bb` (swisseph-rs 0.1.8), which fixes an

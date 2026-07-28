@@ -126,4 +126,9 @@ const oracleMap = <String, OracleEntry>{
   'loadEpheFile': OracleEntry.engineTrusted(
     'web-only MEMFS staging; throws UnsupportedError on native',
   ),
+  'wasmAssetPath': OracleEntry.engineTrusted(
+    'packaging constant naming where Flutter bundles the glue; computes '
+    'nothing, so there is nothing to differ against — pinned to the pubspec '
+    'asset declaration by test/integration/wasm_asset_test.dart instead',
+  ),
 };

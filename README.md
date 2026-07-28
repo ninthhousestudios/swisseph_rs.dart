@@ -89,8 +89,45 @@ void main() {
 | Platform | Mechanism |
 |---|---|
 | Linux, macOS, Windows | Cargo build hook compiles `swisseph-ffi` from source |
-| Web | `initializeWasm()` + prebuilt `.wasm` artifact |
+| Web | `initializeWasm(wasmAssetPath)` + prebuilt `.wasm` artifact |
 | iOS, Android | Cargo build hook (same as desktop) |
+
+## Web setup
+
+The package declares `wasm/swisseph_ffi.js` and `wasm/swisseph_ffi.wasm` as
+Flutter assets, so a Flutter app gets both files from the resolved
+`swisseph_rs` version automatically. There is nothing to copy:
+
+```dart
+import 'package:swisseph_rs/swisseph_rs.dart';
+
+await initializeWasm(wasmAssetPath);   // assets/packages/swisseph_rs/wasm/swisseph_ffi.js
+```
+
+Pass `wasmAssetPath` rather than hardcoding the string — that is what keeps the
+glue and the Dart loader on one version.
+
+> **Upgrading from ≤ 0.2.9:** delete the vendored `web/swisseph_ffi.js` and
+> `web/swisseph_ffi.wasm` from your app. Those copies were unversioned, so a
+> `swisseph_rs` bump updated the Dart loader and left the binaries stale — the
+> exact failure this replaces. A leftover copy is dead weight at best, and if
+> you keep passing `'swisseph_ffi.js'` you are still running whatever glue you
+> last copied.
+
+Every consumer carries the ~856 KB `.wasm` on *every* platform: Flutter's asset
+system has no per-platform filtering, so a native desktop/mobile build ships a
+blob it never loads (~924 KB, gzips to ~390 KB).
+
+**Non-Flutter web apps** (plain `package:web` / `build_web_compilers`) have no
+asset bundler. Copy both files out of the resolved package into whatever
+directory you serve, and pass that path:
+
+```dart
+await initializeWasm('swisseph_ffi.js');
+```
+
+Both files must sit in the same directory — the Emscripten glue resolves its
+`.wasm` relative to its own script URL.
 
 ## Testing
 
