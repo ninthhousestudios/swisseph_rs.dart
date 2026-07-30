@@ -1,3 +1,21 @@
+## 0.3.2
+
+- Apple platform (macOS/iOS) native builds now work out of the box. Two gaps
+  blocked them:
+  - `_rustTarget` returned `null` for `OS.macOS`, so a macOS build never
+    cross-compiled to a Rust target. It now maps `arm64`/`x64` to
+    `aarch64-apple-darwin`/`x86_64-apple-darwin`, mirroring the existing iOS
+    handling.
+  - `cargo` and `rustup` were invoked by bare name, resolved via `PATH`.
+    Xcode's build-phase sandbox runs with a minimal `PATH` that excludes
+    `~/.cargo/bin`, so the toolchain was "not found" mid-build even when
+    installed. Both are now resolved through `_rustTool`, which prefers the
+    rustup default install location (`~/.cargo/bin/<name>`) and falls back to
+    the bare name (PATH) elsewhere, so non-Apple builds are unaffected.
+
+  This removes the need for downstream apps to carry a `dependency_overrides`
+  fork of this package just to build for Apple platforms.
+
 ## 0.3.1
 
 - The native build no longer requires SSH credentials. `rust/Cargo.toml` reached its

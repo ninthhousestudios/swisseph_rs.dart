@@ -49,7 +49,7 @@ void main(List<String> args) async {
     }
 
     final result = await Process.run(
-      'cargo',
+      _rustTool('cargo'),
       cargoArgs,
       environment: env.isNotEmpty ? env : null,
     );
@@ -110,6 +110,13 @@ String? _rustTarget(OS os, Architecture arch, CodeConfig code) {
       return 'x86_64-apple-ios';
     }
     throw UnsupportedError('Unsupported iOS target: $arch / $sdk');
+  }
+  if (os == OS.macOS) {
+    return switch (arch) {
+      Architecture.arm64 => 'aarch64-apple-darwin',
+      Architecture.x64 => 'x86_64-apple-darwin',
+      _ => throw UnsupportedError('Unsupported macOS architecture: $arch'),
+    };
   }
   return null;
 }
@@ -184,7 +191,11 @@ String _findNdk() {
 }
 
 void _ensureRustTarget(String target) {
-  final result = Process.runSync('rustup', ['target', 'list', '--installed']);
+  final result = Process.runSync(_rustTool('rustup'), [
+    'target',
+    'list',
+    '--installed',
+  ]);
   if (result.exitCode != 0) {
     throw Exception('Failed to query installed Rust targets via rustup.');
   }
@@ -198,4 +209,20 @@ void _ensureRustTarget(String target) {
       'Run: rustup target add $target',
     );
   }
+}
+
+/// Resolve a Rust toolchain binary (`cargo`, `rustup`) to an absolute path.
+///
+/// Xcode's build-phase sandbox runs with a minimal `PATH` that excludes
+/// `~/.cargo/bin`, so a bare `cargo`/`rustup` invocation fails there even
+/// though the toolchain is installed. Prefer the rustup default install
+/// location when it exists, and fall back to the bare name (resolved via
+/// `PATH`) everywhere else.
+String _rustTool(String name) {
+  final home = Platform.environment['HOME'];
+  if (home != null) {
+    final tool = File('$home/.cargo/bin/$name');
+    if (tool.existsSync()) return tool.path;
+  }
+  return name;
 }
