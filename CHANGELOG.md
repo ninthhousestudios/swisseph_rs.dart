@@ -1,3 +1,26 @@
+## 0.3.3
+
+- Bumps the pinned `swisseph-ffi` revision from `d8ef3bb` (swisseph-rs 0.1.8) to
+  `f2f2045` (0.2.1). No API change, no Dart code change — the FFI symbol surface is
+  byte-for-byte identical between the two revisions; only the underlying numerics
+  change. Two upstream bug fixes flow through:
+
+  - **`fixstar2Ut` now reports the plausibilized `flagsUsed`** (swisseph-rs 0.2.1).
+    Previously the UT-domain fixed-star call echoed the raw input flags, dropping the
+    resolved ephemeris bit and `NONUT` for sidereal — so `flagsUsed` disagreed with
+    `calcUt` for the same input and with the C `swe_fixstar2_ut` retflag. It now
+    matches both (e.g. input `SPEED` → `SWIEPH|SPEED`, `SIDEREAL|SPEED` →
+    `SIDEREAL|SPEED|NONUT|SWIEPH`). Positions are unchanged. The TT-domain `fixstar2`
+    still echoes the raw input, faithful to C's `swe_fixstar2`.
+
+  - **House cusps/angles at extreme latitudes** (swisseph-rs 0.2.0). Some house
+    systems produced divergent cusp/angle speeds near the ecliptic–horizon tangency;
+    those speeds are now capped, and an extreme-latitude edge case is corrected.
+
+  If you build for web, **rebuild the WASM artifacts** (`wasm/build.sh`) before
+  publishing: the committed `wasm/swisseph_ffi.{js,wasm}` are prebuilt binaries and
+  do not pick up the new revision automatically.
+
 ## 0.3.2
 
 - Apple platform (macOS/iOS) native builds now work out of the box. Two gaps
