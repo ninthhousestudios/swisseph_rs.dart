@@ -21,6 +21,13 @@ void main() {
     oracle.close();
   });
 
+  // The oracle must be the C release swisseph-rs ports (0.3.0 → 2.10.04).
+  // A version skew shows up as unexplained delta-T / house-speed mismatches
+  // (swisseph-rs-dart/62); this pin fails first and names the cause.
+  test('oracle is Swiss Ephemeris C 2.10.04', () {
+    expect(oracle.cVersion, '2.10.04');
+  });
+
   // -----------------------------------------------------------------------
   // julday / revjul round-trip
   // -----------------------------------------------------------------------
@@ -292,7 +299,7 @@ void main() {
         oc.ut1,
         AgreementClass.positional,
       );
-    }, skip: oracleC21003Skip);
+    });
   });
 
   group('jdetToUtc', () {
@@ -346,7 +353,7 @@ void main() {
         oc.sec,
         AgreementClass.positional,
       );
-    }, skip: oracleC21003Skip);
+    });
   });
 
   // -----------------------------------------------------------------------
@@ -366,7 +373,7 @@ void main() {
       final rs = eph.deltaT(jd);
       final oc = oracle.deltat(jd.value);
       expectAgreement('deltaT modern', rs, oc, AgreementClass.positional);
-    }, skip: oracleC21003Skip);
+    });
   });
 
   // -----------------------------------------------------------------------

@@ -138,7 +138,7 @@ void main() {
       final actual = eph.calcUt(jd, Body.mars, CalcFlags.speed);
       final expected = oracle.calcUt(jd.value, swe.seMars, swe.seFlgSpeed);
       _calcUtSpec.compare(actual, expected);
-    }, skip: oracleC21003Skip);
+    });
   });
 
   group('Flag matrix: calcUt', () {
@@ -347,7 +347,7 @@ void main() {
       );
 
       _calcUtSpec.compare(actual, expected);
-    }, skip: oracleC21003Skip);
+    });
 
     test('topocentric Moon (Moshier)', () {
       const jd = JdUt1(2451545.0);

@@ -36,6 +36,9 @@ class Oracle {
     if (ephePath != null) _swe.setEphePath(ephePath);
   }
 
+  /// The oracle's C Swiss Ephemeris version (`swe_version`).
+  String get cVersion => _swe.version();
+
   OracleCalcResult calcUt(double jdUt, int body, int flags) {
     final result = _swe.calcUt(jdUt, body, flags);
     return OracleCalcResult._fromSwe(result);

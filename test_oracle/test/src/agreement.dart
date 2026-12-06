@@ -3,17 +3,6 @@
 
 import 'package:test/test.dart';
 
-/// Skip reason for oracle tests whose only disagreement is the oracle's C
-/// version: package:swisseph 0.5.2 bundles Swiss Ephemeris 2.10.03, while
-/// swisseph-rs 0.3.0 ports 2.10.04 (new default delta-T model, DE441 tidal
-/// default, delta-T table to 2033, swehouse.c cusp speeds). Each skipped test
-/// was checked by hand against swetest / libswe 2.10.04 and matches it
-/// (swisseph-rs-dart/61). Remove every usage once the oracle is on 2.10.04
-/// (swisseph-rs-dart/62). Not a tolerance loosening: these tests do not run.
-const oracleC21003Skip =
-    'oracle is C 2.10.03; result verified against C 2.10.04 '
-    '(swisseph-rs-dart/62)';
-
 enum AgreementClass { bitwise, positional, boundary, search }
 
 const _positionalTolerance = 1e-9;

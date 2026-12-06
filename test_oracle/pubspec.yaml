@@ -12,7 +12,8 @@ dependencies:
   swisseph_rs:
     path: ../
   # The C Swiss Ephemeris, used as the numerical reference oracle.
-  swisseph: ^0.5.2
+  swisseph:
+    path: ../../swisseph.dart
 
 dev_dependencies:
   lints: ^6.0.0
