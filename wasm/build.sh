@@ -24,10 +24,18 @@ RUSTFLAGS="-C panic=abort" cargo build \
   --manifest-path "$RUST_DIR/Cargo.toml" \
   --release
 
-DEPS_DIR="$RUST_DIR/target/wasm32-unknown-emscripten/release/deps"
-LIB=$(find "$DEPS_DIR" -name 'libswisseph_ffi-*.a' -print -quit)
+REL_DIR="$RUST_DIR/target/wasm32-unknown-emscripten/release"
+# The archive's location depends on the cargo version: older cargo writes
+# deps/libswisseph_ffi-<hash>.a, newer cargo (build-dir layout) writes
+# build/swisseph-ffi/<hash>/out/libswisseph_ffi.a. Stale archives from earlier
+# engine pins accumulate in both, so take the most recently written one — the
+# archive cargo just built for the current pin. (Taking the first match
+# silently linked an old engine; swisseph-rs-dart/61.)
+LIB=$(find "$REL_DIR" \( -path '*/deps/libswisseph_ffi-*.a' \
+  -o -path '*/build/swisseph-ffi/*/out/libswisseph_ffi.a' \) \
+  -printf '%T@ %p\n' 2>/dev/null | sort -nr | head -n 1 | cut -d' ' -f2-)
 if [ -z "$LIB" ]; then
-  echo "ERROR: libswisseph_ffi-*.a not found in $DEPS_DIR" >&2
+  echo "ERROR: libswisseph_ffi archive not found under $REL_DIR" >&2
   exit 1
 fi
 echo "Using: $LIB"
