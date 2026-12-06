@@ -53,13 +53,17 @@ cd test_oracle && dart pub get
 SWE_EPHE_PATH=../ephe dart test
 ```
 
-It is a separate package because `package:swisseph` — the C Swiss Ephemeris
-used as the numerical oracle — pins `hooks ^1.0.2` while `swisseph_rs` is on
-`hooks ^2.0.2`, so the two cannot co-resolve. `test_oracle/pubspec.yaml`
-carries `dependency_overrides` lifting `hooks`, `code_assets`, and
-`native_toolchain_c` to their v2 releases; overrides apply only to the root
-package, which is exactly why they cannot live in `swisseph_rs/pubspec.yaml`.
-Retire them once `swisseph` publishes a release accepting `hooks ^2`.
+It became a separate package because `package:swisseph` 0.5.x — the C Swiss
+Ephemeris used as the numerical oracle — pinned `hooks ^1.0.2` while
+`swisseph_rs` is on `hooks ^2.0.2`, and the `dependency_overrides` bridging
+them could only live in a root package. swisseph 0.6.0 moved to `hooks ^2`
+and the overrides are gone (swisseph-rs-dart/62); the harness stays separate
+so the C oracle stays out of `swisseph_rs`'s dependency graph.
+
+The oracle's C release must match the one swisseph-rs ports (2.10.04 today);
+a pin test in `date_util_test.dart` fails first on a skew. Until swisseph
+0.6.0 is on pub.dev, `test_oracle` takes it by path from a sibling
+`../../swisseph.dart` checkout.
 
 This harness was unrunnable from the `hooks` v2 migration until
 `swisseph-rs-dart/50`. Rows 14–16 route claims here, so while it was offline

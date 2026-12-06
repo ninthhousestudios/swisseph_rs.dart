@@ -141,21 +141,11 @@ dart test -t stress               # 100-isolate stress test (~30 min)
 
 The `test_oracle/` directory contains differential tests that compare
 swisseph_rs against [swisseph.dart](https://github.com/ninthhousestudios/swisseph.dart)
-(the C-based Swiss Ephemeris bindings). To run them, add swisseph as a dev
-dependency:
+(the C-based Swiss Ephemeris bindings, C 2.10.04). It is its own package:
 
-```yaml
-# pubspec.yaml dev_dependencies:
-swisseph:
-  git:
-    url: https://github.com/ninthhousestudios/swisseph.dart
-
-# Also add dependency_overrides if there's a hooks version conflict:
-dependency_overrides:
-  hooks: ^2.0.2
 ```
-
-Then: `SWE_EPHE_PATH=ephe dart test test_oracle/`
+cd test_oracle && SWE_EPHE_PATH=../ephe dart test
+```
 
 ## License
 

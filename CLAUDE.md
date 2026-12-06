@@ -39,9 +39,8 @@ tests with `SWE_EPHE_PATH=ephe dart test`, and the browser leg with
 `dart test -p chrome <file>` — a bare `dart test -p chrome` also drags the
 VM-only tests into the browser, where `dart:io` fails.
 
-The agreement-class oracle harness is a **separate package** — it cannot
-co-resolve with `swisseph_rs` (see enforcement-ledger, "Running the oracle
-harness"). Run it with `cd test_oracle && SWE_EPHE_PATH=../ephe dart test`;
+The agreement-class oracle harness is a **separate package** (see
+enforcement-ledger, "Running the oracle harness"). Run it with `cd test_oracle && SWE_EPHE_PATH=../ephe dart test`;
 `dart test` at the repo root does not reach it.
 
 Swiss-file goldens are valid only against the pinned ephemeris data release
