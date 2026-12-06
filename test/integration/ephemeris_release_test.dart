@@ -55,7 +55,7 @@ const _pinnedSe1Files = <String, String>{
 /// `sefstars.txt` carries no version line, so it is pinned by content digest.
 /// Consumed by the fixed-star tests in fixstar_config_test.dart.
 const _pinnedFixedStarDigest =
-    '1f5cddffe9f9eec6a8802bef2714fefb650b9d714726283ce6fc1a319fe59bed';
+    '406626e7559cd2430c1c703154d12252861a29b39909abe6a5f846b7206ebd67';
 
 /// Reads the three `\r\n`-terminated ASCII header lines that open a `.se1`
 /// file: format version, file name, release provenance.
@@ -73,89 +73,85 @@ List<String> _readSe1Header(File file) {
 void main() {
   final ephePath = Platform.environment['SWE_EPHE_PATH'];
 
-  group(
-    'ephemeris data release pin',
-    () {
-      for (final entry in _pinnedSe1Files.entries) {
-        final name = entry.key;
-        final reason = entry.value;
+  group('ephemeris data release pin', () {
+    for (final entry in _pinnedSe1Files.entries) {
+      final name = entry.key;
+      final reason = entry.value;
 
-        test('$name is the pinned release', () {
-          final file = File('$ephePath/$name');
-          if (!file.existsSync()) {
-            fail(
-              'ephemeris data file missing: $ephePath/$name\n'
-              'Pinned because: $reason\n'
-              'SWE_EPHE_PATH points at an incomplete ephemeris directory.',
-            );
-          }
-
-          final header = _readSe1Header(file);
-
-          expect(
-            header[0],
-            _pinnedFileFormat,
-            reason:
-                'ephemeris FILE FORMAT changed for $name.\n'
-                '  pinned:  $_pinnedFileFormat\n'
-                '  on disk: ${header[0]}\n'
-                'This is a Swiss Ephemeris format change, not just a data '
-                'refresh — expect more than numeric drift.',
-          );
-
-          expect(
-            header[1],
-            name,
-            reason:
-                '$name reports itself as "${header[1]}" — the file at this '
-                'path is not the file it claims to be.',
-          );
-
-          expect(
-            header[2],
-            _pinnedRelease,
-            reason:
-                'EPHEMERIS DATA RELEASE CHANGED for $name.\n'
-                '  pinned:  $_pinnedRelease\n'
-                '  on disk: ${header[2]}\n'
-                'Pinned because: $reason\n'
-                'The Swiss-file goldens in this suite were recorded against '
-                'the pinned release. A different JPL ephemeris moves '
-                'positions by more than the 1e-9 deg positional agreement '
-                'class, so downstream tolerance failures are expected and '
-                'are NOT a binding regression. Re-record the goldens listed '
-                'in docs/ephemeris-data-releases.md against the new release, '
-                'then update _pinnedRelease in this file.',
-          );
-        });
-      }
-
-      test('sefstars.txt is the pinned catalogue', () {
-        final file = File('$ephePath/sefstars.txt');
+      test('$name is the pinned release', () {
+        final file = File('$ephePath/$name');
         if (!file.existsSync()) {
           fail(
-            'fixed star catalogue missing: $ephePath/sefstars.txt\n'
+            'ephemeris data file missing: $ephePath/$name\n'
+            'Pinned because: $reason\n'
             'SWE_EPHE_PATH points at an incomplete ephemeris directory.',
           );
         }
 
-        final digest = sha256.convert(file.readAsBytesSync()).toString();
+        final header = _readSe1Header(file);
 
         expect(
-          digest,
-          _pinnedFixedStarDigest,
+          header[0],
+          _pinnedFileFormat,
           reason:
-              'FIXED STAR CATALOGUE CHANGED (sefstars.txt).\n'
-              '  pinned:  $_pinnedFixedStarDigest\n'
-              '  on disk: $digest\n'
-              'sefstars.txt carries no version line, so it is pinned by '
-              'content digest. Star positions, magnitudes, or catalogue '
-              'membership have changed; the fixed-star tests in '
-              'fixstar_config_test.dart read from here. Confirm the new '
-              'catalogue is intended, then update _pinnedFixedStarDigest.',
+              'ephemeris FILE FORMAT changed for $name.\n'
+              '  pinned:  $_pinnedFileFormat\n'
+              '  on disk: ${header[0]}\n'
+              'This is a Swiss Ephemeris format change, not just a data '
+              'refresh — expect more than numeric drift.',
+        );
+
+        expect(
+          header[1],
+          name,
+          reason:
+              '$name reports itself as "${header[1]}" — the file at this '
+              'path is not the file it claims to be.',
+        );
+
+        expect(
+          header[2],
+          _pinnedRelease,
+          reason:
+              'EPHEMERIS DATA RELEASE CHANGED for $name.\n'
+              '  pinned:  $_pinnedRelease\n'
+              '  on disk: ${header[2]}\n'
+              'Pinned because: $reason\n'
+              'The Swiss-file goldens in this suite were recorded against '
+              'the pinned release. A different JPL ephemeris moves '
+              'positions by more than the 1e-9 deg positional agreement '
+              'class, so downstream tolerance failures are expected and '
+              'are NOT a binding regression. Re-record the goldens listed '
+              'in docs/ephemeris-data-releases.md against the new release, '
+              'then update _pinnedRelease in this file.',
         );
       });
-    },
-    skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null,
-  );
+    }
+
+    test('sefstars.txt is the pinned catalogue', () {
+      final file = File('$ephePath/sefstars.txt');
+      if (!file.existsSync()) {
+        fail(
+          'fixed star catalogue missing: $ephePath/sefstars.txt\n'
+          'SWE_EPHE_PATH points at an incomplete ephemeris directory.',
+        );
+      }
+
+      final digest = sha256.convert(file.readAsBytesSync()).toString();
+
+      expect(
+        digest,
+        _pinnedFixedStarDigest,
+        reason:
+            'FIXED STAR CATALOGUE CHANGED (sefstars.txt).\n'
+            '  pinned:  $_pinnedFixedStarDigest\n'
+            '  on disk: $digest\n'
+            'sefstars.txt carries no version line, so it is pinned by '
+            'content digest. Star positions, magnitudes, or catalogue '
+            'membership have changed; the fixed-star tests in '
+            'fixstar_config_test.dart read from here. Confirm the new '
+            'catalogue is intended, then update _pinnedFixedStarDigest.',
+      );
+    });
+  }, skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null);
 }

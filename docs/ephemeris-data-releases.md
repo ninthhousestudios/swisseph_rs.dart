@@ -29,7 +29,7 @@ below is the reviewed half.
 | File format | `SWISSEPH  3` (`.se1` header line 1) |
 | Release | `Created for Astrodienst in Switzerland 2026/05/26, based on JPL Ephemeris DE441.` |
 | Pinned files | `sepl_18.se1`, `semo_18.se1`, `seas_18.se1` |
-| Fixed stars | `sefstars.txt`, SHA-256 `1f5cddff…9fe59bed` (no version line in the file) |
+| Fixed stars | `sefstars.txt`, SHA-256 `406626e7…206ebd67` (no version line in the file) |
 
 Every Swiss-file golden in the suite queries JD 2451545.0 (J2000.0), which
 falls in the 1800–2400 AD segment — hence the `_18` files and no others.
@@ -43,6 +43,7 @@ is caught rather than half-applied.
 | --- | --- | --- |
 | ≤ 2026-07-07 | DE431 | Goldens originally recorded against this. |
 | 2026-07-19 | SE3 / DE441 (2026/05/26) | Upgraded in place. Moved the J2000 Sun longitude by ~2.9e-8 deg — 28x the 1e-9 positional agreement class. Surfaced only as an unexplained numeric drift in one test; diagnosed and re-recorded in `1d0d3f3`. This task (`swisseph-rs-dart/50`) is the generalization. |
+| 2026-12-06 | SE3 / DE441 (2026/05/26), `sefstars.txt` only | Synced `sefstars.txt` from `swisseph-rs/ephe/`: adds `cSgr` (62 Sgr, HIP 98688 — Sagittarius last edge star for the true-sidereal 13-sign boundaries) and drops a malformed duplicate `Spica,alfVir,alfVir,…` line. `.se1` files unchanged. Digest re-pinned (`swisseph-rs-dart/60`). |
 
 The 2026-07-19 date is a file mtime, not a record — it was the only forensic
 trace available. Entries from here on should be written when the swap happens.
