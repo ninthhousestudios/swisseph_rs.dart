@@ -84,8 +84,27 @@ void main(List<String> args) async {
       ),
     );
 
-    output.dependencies.add(Directory(rustDir).uri);
+    output.dependencies.addAll(_crateDependencies(rustDir));
   });
+}
+
+/// The shim crate's inputs, as hook dependencies.
+///
+/// hooks_runner hashes a *directory* dependency by its top-level child names
+/// only, so declaring `rust/` as one never noticed a `Cargo.toml` rev bump or
+/// an edit under `src/` and served a stale dylib (swisseph-rs-dart/63). Each
+/// file is declared on its own so its contents are hashed. Every directory
+/// under `src/` is declared too, so adding or removing a file triggers a
+/// rebuild.
+List<Uri> _crateDependencies(String rustDir) {
+  final srcDir = Directory('$rustDir/src');
+  return [
+    File('$rustDir/Cargo.toml').uri,
+    File('$rustDir/Cargo.lock').uri,
+    srcDir.uri,
+    for (final entity in srcDir.listSync(recursive: true))
+      if (entity is File) entity.uri else if (entity is Directory) entity.uri,
+  ];
 }
 
 String? _rustTarget(OS os, Architecture arch, CodeConfig code) {
