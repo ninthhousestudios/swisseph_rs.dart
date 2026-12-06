@@ -4,6 +4,13 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
+Engine pin is now `c45fd26` (swisseph-rs v0.3.0, Swiss Ephemeris 2.10.04
+port). The 0.3.0 delta-T change (`StephensonEtc2020 = 6`, new default) is
+folded in below; the C ABI is unchanged from the base rev except
+`swisseph_version()` now reports `CARGO_PKG_VERSION`. Core-only 0.3.0
+additions not exposed over FFI (`split_degrees_for_mode`,
+`EphemerisConfig.delta_t_table`) are not mapped here.
+
 Scope note: the crate's re-exported public API (`src/lib.rs` `pub use` list)
 is what matters for transliteration — it is what a downstream consumer of
 `swisseph` actually sees. Several `pub mod`s (`calc`, `moshier`, `corrections`,
@@ -192,9 +199,9 @@ pub enum NutationModel {
 #[repr(i32)]
 pub enum DeltaTModel {
     StephensonMorrison1984 = 1, Stephenson1997 = 2, StephensonMorrison2004 = 3,
-    EspenakMeeus2006 = 4, StephensonEtc2016 = 5,
+    EspenakMeeus2006 = 4, StephensonEtc2016 = 5, StephensonEtc2020 = 6,
 }
-// StephensonEtc2016 is the crate default.
+// StephensonEtc2020 is the crate default (since 0.3.0 / C 2.10.04).
 
 #[repr(i32)]
 pub enum SiderealTimeModel {
@@ -224,7 +231,7 @@ pub struct AstroModels {
     pub sidereal_time: SiderealTimeModel,
 }
 impl Default for AstroModels {
-    // delta_t: StephensonEtc2016, prec_longterm/prec_shortterm: Vondrak2011,
+    // delta_t: StephensonEtc2020, prec_longterm/prec_shortterm: Vondrak2011,
     // nutation: IAU2000B, bias: IAU2006, jplhor_mode: LongAgreement,
     // jplhora_mode: V3, sidereal_time: Longterm
     fn default() -> Self;
@@ -1748,7 +1755,7 @@ Raw values accepted by the `astro_model_*` fields (mirror the Rust enum discrimi
 `prec_longterm`/`_shortterm`: 1=IAU1976..11=Newcomb; `nutation`: 1=IAU1980..5=Woolard;
 `bias`: 1=None,2=IAU2000,3=IAU2006; `jplhor`: 1=LongAgreement; `jplhora`: 1=V1,2=V2,3=V3;
 `sidereal_time`: 1=IAU1976,2=IAU2006,3=IersConv2010,4=Longterm;
-`delta_t`: 1=StephensonMorrison1984..5=StephensonEtc2016.
+`delta_t`: 1=StephensonMorrison1984..6=StephensonEtc2020.
 
 ```rust
 pub unsafe extern "C" fn swisseph_config_default(config: *mut SweConfig);

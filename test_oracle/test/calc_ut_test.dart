@@ -138,7 +138,7 @@ void main() {
       final actual = eph.calcUt(jd, Body.mars, CalcFlags.speed);
       final expected = oracle.calcUt(jd.value, swe.seMars, swe.seFlgSpeed);
       _calcUtSpec.compare(actual, expected);
-    });
+    }, skip: oracleC21003Skip);
   });
 
   group('Flag matrix: calcUt', () {
@@ -194,7 +194,15 @@ void main() {
       final flags = CalcFlags.speed | CalcFlags.baryctr;
       expect(
         () => eph.calcUt(jd, body, flags),
-        throwsA(isA<UnsupportedFlagsException>()),
+        // swisseph-rs 0.3.0 (/211) reports C's exact swe_calc error as
+        // Error::CError, no longer UnsupportedFlags.
+        throwsA(
+          isA<CErrorException>().having(
+            (e) => e.toString(),
+            'message',
+            contains('barycentric Moshier positions are not supported.'),
+          ),
+        ),
       );
     });
 
@@ -339,7 +347,7 @@ void main() {
       );
 
       _calcUtSpec.compare(actual, expected);
-    });
+    }, skip: oracleC21003Skip);
 
     test('topocentric Moon (Moshier)', () {
       const jd = JdUt1(2451545.0);

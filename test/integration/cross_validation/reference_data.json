@@ -1,8 +1,8 @@
 {
   "_meta": {
     "generator": "generate_reference.dart",
-    "swetest_version": "2.10.03",
-    "swetest_path": "/home/josh/nhs/soft/swisseph/bin/swetest",
+    "swetest_version": "2.10.04",
+    "swetest_path": "/home/josh/nhs/soft/astrology/swisseph/bin/swetest",
     "ephemeris": "Moshier (no .se1 files)",
     "description": "Reference values from swetest for cross-validation with swisseph.dart FFI bindings."
   },
@@ -351,7 +351,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -590,7 +590,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -829,7 +829,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -1068,7 +1068,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -1082,7 +1082,7 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 0.3680965,
+      "longitude": 0.3680976,
       "latitude": 0.0001011,
       "distance": 0.995964929,
       "longitude_speed": 0.9932527,
@@ -1101,11 +1101,11 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 128.2884414,
-      "latitude": 4.8640923,
+      "longitude": 128.2884542,
+      "latitude": 4.8640918,
       "distance": 0.002689264,
       "longitude_speed": 12.0327809,
-      "latitude_speed": -0.4226691,
+      "latitude_speed": -0.4226694,
       "distance_speed": 0.000017893
     },
     {
@@ -1120,12 +1120,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 17.97402,
-      "latitude": 1.5551174,
-      "distance": 1.017416506,
-      "longitude_speed": 1.4214028,
+      "longitude": 17.9740215,
+      "latitude": 1.5551177,
+      "distance": 1.017416478,
+      "longitude_speed": 1.4214027,
       "latitude_speed": 0.2086874,
-      "distance_speed": -0.026947494
+      "distance_speed": -0.026947495
     },
     {
       "date": {
@@ -1139,12 +1139,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 340.630036,
+      "longitude": 340.6300373,
       "latitude": -1.297808,
-      "distance": 1.582727536,
-      "longitude_speed": 1.2370315,
+      "distance": 1.58272754,
+      "longitude_speed": 1.2370316,
       "latitude_speed": -0.0209162,
-      "distance_speed": 0.003699138
+      "distance_speed": 0.003699139
     },
     {
       "date": {
@@ -1158,9 +1158,9 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 328.061892,
+      "longitude": 328.0618928,
       "latitude": -1.1752034,
-      "distance": 2.134564622,
+      "distance": 2.134564617,
       "longitude_speed": 0.7779277,
       "latitude_speed": -0.0047567,
       "distance_speed": -0.003853028
@@ -1177,12 +1177,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 44.9602601,
+      "longitude": 44.9602603,
       "latitude": -0.8515496,
-      "distance": 5.661614752,
+      "distance": 5.661614764,
       "longitude_speed": 0.2013423,
       "latitude_speed": 0.0029038,
-      "distance_speed": 0.011451846
+      "distance_speed": 0.011451845
     },
     {
       "date": {
@@ -1196,12 +1196,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 342.2693509,
+      "longitude": 342.269351,
       "latitude": -1.6459604,
-      "distance": 10.656491856,
+      "distance": 10.65649185,
       "longitude_speed": 0.1182319,
       "latitude_speed": -0.0016365,
-      "distance_speed": -0.005197113
+      "distance_speed": -0.005197111
     },
     {
       "date": {
@@ -1217,10 +1217,10 @@
       "flags_desc": "MOSEPH|SPEED",
       "longitude": 50.2692311,
       "latitude": -0.2761273,
-      "distance": 20.227392252,
+      "distance": 20.227392266,
       "longitude_speed": 0.0417522,
       "latitude_speed": 0.0003272,
-      "distance_speed": 0.013094037
+      "distance_speed": 0.013094031
     },
     {
       "date": {
@@ -1234,9 +1234,9 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 357.474272,
+      "longitude": 357.4742721,
       "latitude": -1.2169745,
-      "distance": 30.896201443,
+      "distance": 30.896201442,
       "longitude_speed": 0.0379236,
       "latitude_speed": -0.0001406,
       "distance_speed": -0.000564545
@@ -1255,10 +1255,10 @@
       "flags_desc": "MOSEPH|SPEED",
       "longitude": 301.6679255,
       "latitude": -2.9118282,
-      "distance": 35.482800899,
+      "distance": 35.482800884,
       "longitude_speed": 0.0196024,
       "latitude_speed": -0.0026082,
-      "distance_speed": -0.013814132
+      "distance_speed": -0.013814118
     },
     {
       "date": {
@@ -1291,12 +1291,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 15.7120781,
+      "longitude": 15.7120782,
       "latitude": 0.0,
       "distance": 0.002431352,
-      "longitude_speed": -0.0312066,
+      "longitude_speed": -0.0312078,
       "latitude_speed": 0.0,
-      "distance_speed": 0.000012999
+      "distance_speed": 0.000012998
     },
     {
       "date": {
@@ -1307,7 +1307,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -1343,7 +1343,7 @@
       "longitude": 120.5657408,
       "latitude": 4.4183607,
       "distance": 0.002402313,
-      "longitude_speed": 15.1116103,
+      "longitude_speed": 15.1116102,
       "latitude_speed": 0.6240662,
       "distance_speed": -0.000003832
     },
@@ -1362,9 +1362,9 @@
       "longitude": 127.2110366,
       "latitude": 0.8119791,
       "distance": 1.164785351,
-      "longitude_speed": 1.8163717,
+      "longitude_speed": 1.8163718,
       "latitude_speed": 0.1668806,
-      "distance_speed": 0.022675231
+      "distance_speed": 0.02267523
     },
     {
       "date": {
@@ -1421,7 +1421,7 @@
       "distance": 5.316724563,
       "longitude_speed": 0.0860156,
       "latitude_speed": -0.0038792,
-      "distance_speed": 0.015329234
+      "distance_speed": 0.015329233
     },
     {
       "date": {
@@ -1459,7 +1459,7 @@
       "distance": 19.651101941,
       "longitude_speed": 0.03879,
       "latitude_speed": 0.0002579,
-      "distance_speed": -0.014205739
+      "distance_speed": -0.014205738
     },
     {
       "date": {
@@ -1497,7 +1497,7 @@
       "distance": 37.935893706,
       "longitude_speed": 0.0297832,
       "latitude_speed": 0.0016183,
-      "distance_speed": -0.003191454
+      "distance_speed": -0.00319145
     },
     {
       "date": {
@@ -1514,7 +1514,7 @@
       "longitude": 58.1794179,
       "latitude": 0.0,
       "distance": 0.002569555,
-      "longitude_speed": -0.052925,
+      "longitude_speed": -0.0529251,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -1530,10 +1530,10 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 58.8301137,
+      "longitude": 58.8301132,
       "latitude": 0.0,
       "distance": 0.00249937,
-      "longitude_speed": -0.1534728,
+      "longitude_speed": -0.1534891,
       "latitude_speed": 0.0,
       "distance_speed": -8.74e-7
     },
@@ -1546,7 +1546,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     },
     {
       "date": {
@@ -1560,7 +1560,7 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 280.4970305,
+      "longitude": 280.4970399,
       "latitude": -0.0000949,
       "distance": 0.98331925,
       "longitude_speed": 1.0189039,
@@ -1579,11 +1579,11 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 144.8024964,
-      "latitude": -4.8966612,
+      "longitude": 144.8026084,
+      "latitude": -4.8966586,
       "distance": 0.002668333,
-      "longitude_speed": 12.2440712,
-      "latitude_speed": 0.2822531,
+      "longitude_speed": 12.2440691,
+      "latitude_speed": 0.2822551,
       "distance_speed": 0.00002137
     },
     {
@@ -1598,12 +1598,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 258.1170264,
-      "latitude": 1.8103725,
-      "distance": 1.034615427,
-      "longitude_speed": 1.0576494,
+      "longitude": 258.117036,
+      "latitude": 1.8103712,
+      "distance": 1.03461561,
+      "longitude_speed": 1.0576498,
       "latitude_speed": -0.141408,
-      "distance_speed": 0.020049002
+      "distance_speed": 0.020048996
     },
     {
       "date": {
@@ -1617,12 +1617,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 233.7127229,
+      "longitude": 233.7127325,
       "latitude": 3.2182787,
-      "distance": 0.709614867,
+      "distance": 0.709614936,
       "longitude_speed": 1.0474612,
       "latitude_speed": -0.0000295,
-      "distance_speed": 0.007589225
+      "distance_speed": 0.007589226
     },
     {
       "date": {
@@ -1636,9 +1636,9 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 5.469191,
-      "latitude": -0.1008823,
-      "distance": 1.175064276,
+      "longitude": 5.4691969,
+      "latitude": -0.1008821,
+      "distance": 1.175064356,
       "longitude_speed": 0.638644,
       "latitude_speed": 0.0233613,
       "distance_speed": 0.008686185
@@ -1655,9 +1655,9 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 155.6896619,
+      "longitude": 155.6896616,
       "latitude": 1.0591877,
-      "distance": 4.736457156,
+      "distance": 4.736457038,
       "longitude_speed": -0.0337808,
       "latitude_speed": 0.0043587,
       "distance_speed": -0.012975852
@@ -1674,12 +1674,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 307.7856271,
+      "longitude": 307.7856281,
       "latitude": -0.6425481,
-      "distance": 10.790490487,
+      "distance": 10.790490556,
       "longitude_speed": 0.110793,
       "latitude_speed": -0.0007225,
-      "distance_speed": 0.007596936
+      "distance_speed": 0.007596937
     },
     {
       "date": {
@@ -1695,10 +1695,10 @@
       "flags_desc": "MOSEPH|SPEED",
       "longitude": 175.5451599,
       "latitude": 0.7764799,
-      "distance": 18.004926177,
+      "distance": 18.004926024,
       "longitude_speed": -0.0011604,
       "latitude_speed": 0.000695,
-      "distance_speed": -0.016677226
+      "distance_speed": -0.016677225
     },
     {
       "date": {
@@ -1712,10 +1712,10 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 55.8971981,
+      "longitude": 55.8971979,
       "latitude": -1.7478691,
-      "distance": 29.109114691,
-      "longitude_speed": -0.0183012,
+      "distance": 29.109114802,
+      "longitude_speed": -0.0183013,
       "latitude_speed": 0.000788,
       "distance_speed": 0.012173832
     },
@@ -1731,12 +1731,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 338.8062957,
+      "longitude": 338.8062959,
       "latitude": -12.9448611,
-      "distance": 42.159225817,
+      "distance": 42.159225955,
       "longitude_speed": 0.0162212,
       "latitude_speed": 0.0038572,
-      "distance_speed": 0.0151097
+      "distance_speed": 0.015109698
     },
     {
       "date": {
@@ -1750,7 +1750,7 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 218.6520176,
+      "longitude": 218.6520171,
       "latitude": 0.0,
       "distance": 0.002569555,
       "longitude_speed": -0.0529572,
@@ -1769,12 +1769,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 219.637102,
+      "longitude": 219.6371003,
       "latitude": 0.0,
       "distance": 0.002679162,
-      "longitude_speed": -0.1525963,
+      "longitude_speed": -0.152609,
       "latitude_speed": 0.0,
-      "distance_speed": -0.000006595
+      "distance_speed": -0.000006596
     },
     {
       "date": {
@@ -1785,7 +1785,7 @@
       },
       "body": 15,
       "body_name": "Chiron",
-      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/users/ephe2/:/users/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
+      "error": "Exception: swetest error: error: SwissEph file 'seas_18.se1' not found in PATH '.:/home/ephe/'\n  0.0000000   0.0000000    0.000000000   0.0000000   0.0000000    0.000000000"
     }
   ],
   "sidereal_positions": [
@@ -1941,7 +1941,7 @@
       "ayanamsa_value": 27.811864,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 252.0473517,
+      "longitude": 252.0473516,
       "latitude": 0.0002347,
       "longitude_speed": 1.0193449
     },
@@ -1953,7 +1953,7 @@
       "ayanamsa_value": 27.811864,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 189.4815026,
+      "longitude": 189.4815025,
       "latitude": 5.2313844,
       "longitude_speed": 12.1029613
     },
@@ -2097,7 +2097,7 @@
       "ayanamsa_value": 20.2438993,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 197.0494673,
+      "longitude": 197.0494672,
       "latitude": 5.2313844,
       "longitude_speed": 12.1029613
     },
@@ -2133,9 +2133,9 @@
       "ayanamsa_value": 25.0773761,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 335.2907205,
+      "longitude": 335.2907215,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2145,9 +2145,9 @@
       "ayanamsa_value": 25.0773761,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 103.2110653,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 103.2110781,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2157,9 +2157,9 @@
       "ayanamsa_value": 24.1941684,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.1739281,
+      "longitude": 336.1739292,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2169,9 +2169,9 @@
       "ayanamsa_value": 24.1941684,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.094273,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 104.0942858,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2181,9 +2181,9 @@
       "ayanamsa_value": 22.7478671,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.6202294,
+      "longitude": 337.6202305,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2193,9 +2193,9 @@
       "ayanamsa_value": 22.7478671,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.5405743,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 105.540587,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2205,9 +2205,9 @@
       "ayanamsa_value": 24.0973161,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.2707804,
+      "longitude": 336.2707815,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2217,9 +2217,9 @@
       "ayanamsa_value": 24.0973161,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.1911253,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 104.191138,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2229,9 +2229,9 @@
       "ayanamsa_value": 22.8158791,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.5522174,
+      "longitude": 337.5522185,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2241,9 +2241,9 @@
       "ayanamsa_value": 22.8158791,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.4725623,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 105.4725751,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2253,9 +2253,9 @@
       "ayanamsa_value": 23.0992131,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.2688834,
+      "longitude": 337.2688845,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2265,9 +2265,9 @@
       "ayanamsa_value": 23.0992131,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.1892283,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 105.1892411,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2277,9 +2277,9 @@
       "ayanamsa_value": 28.1528265,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 332.2152701,
+      "longitude": 332.2152711,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2289,9 +2289,9 @@
       "ayanamsa_value": 28.1528265,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 100.1356149,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 100.1356276,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2301,9 +2301,9 @@
       "ayanamsa_value": 21.2321347,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.1359618,
+      "longitude": 339.1359629,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2313,9 +2313,9 @@
       "ayanamsa_value": 21.2321347,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.0563067,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 107.0563195,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2325,9 +2325,9 @@
       "ayanamsa_value": 24.1833429,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.1847536,
+      "longitude": 336.1847547,
       "latitude": 0.0001011,
-      "longitude_speed": 0.99318
+      "longitude_speed": 0.9931799
     },
     {
       "jd": 2460390.0,
@@ -2337,9 +2337,9 @@
       "ayanamsa_value": 24.1833429,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.1050985,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327075
+      "longitude": 104.1051112,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327073
     },
     {
       "jd": 2460390.0,
@@ -2349,9 +2349,9 @@
       "ayanamsa_value": 20.3767256,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.9913709,
+      "longitude": 339.991372,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932515
+      "longitude_speed": 0.9932517
     },
     {
       "jd": 2460390.0,
@@ -2361,9 +2361,9 @@
       "ayanamsa_value": 20.3767256,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.9117158,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327791
+      "longitude": 107.9117286,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327792
     },
     {
       "jd": 2460390.0,
@@ -2373,7 +2373,7 @@
       "ayanamsa_value": 23.0629976,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.3050989,
+      "longitude": 337.3051,
       "latitude": 0.0001011,
       "longitude_speed": 0.9932963
     },
@@ -2385,9 +2385,9 @@
       "ayanamsa_value": 23.0629976,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.2254438,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0328238
+      "longitude": 105.2254565,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0328237
     },
     {
       "jd": 2460390.0,
@@ -2397,7 +2397,7 @@
       "ayanamsa_value": 20.3974264,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.9706702,
+      "longitude": 339.9706712,
       "latitude": 0.0001011,
       "longitude_speed": 0.9931144
     },
@@ -2409,8 +2409,8 @@
       "ayanamsa_value": 20.3974264,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.891015,
-      "latitude": 4.8640923,
+      "longitude": 107.8910278,
+      "latitude": 4.8640918,
       "longitude_speed": 12.0326419
     },
     {
@@ -2421,9 +2421,9 @@
       "ayanamsa_value": 20.5848614,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.7832351,
+      "longitude": 339.7832362,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2433,9 +2433,9 @@
       "ayanamsa_value": 20.5848614,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.70358,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 107.7035927,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     },
     {
       "jd": 2460390.0,
@@ -2445,9 +2445,9 @@
       "ayanamsa_value": 20.3300345,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 340.038062,
+      "longitude": 340.0380631,
       "latitude": 0.0001011,
-      "longitude_speed": 0.9932191
+      "longitude_speed": 0.9932192
     },
     {
       "jd": 2460390.0,
@@ -2457,9 +2457,9 @@
       "ayanamsa_value": 20.3300345,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.9584069,
-      "latitude": 4.8640923,
-      "longitude_speed": 12.0327467
+      "longitude": 107.9584197,
+      "latitude": 4.8640918,
+      "longitude_speed": 12.0327466
     }
   ],
   "ayanamsa_values": [
@@ -2797,7 +2797,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.9890896
+      "value": 19.9890895
     },
     {
       "date": {
@@ -3385,7 +3385,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.0805024
+      "value": 27.0805025
     },
     {
       "date": {
@@ -3553,7 +3553,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 28.5314606
+      "value": 28.5314607
     },
     {
       "date": {
@@ -3637,7 +3637,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 20.7086703
+      "value": 20.7086702
     }
   ],
   "ayanamsa_names": [

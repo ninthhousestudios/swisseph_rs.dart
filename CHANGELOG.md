@@ -1,3 +1,45 @@
+## 0.4.0
+
+- Bumps the pinned `swisseph-ffi` revision from `f2f2045` (swisseph-rs 0.2.1) to
+  `c45fd26` (swisseph-rs **0.3.0**, a port of Swiss Ephemeris **2.10.04**). The FFI
+  symbol surface is unchanged; `engineVersion` now reports `0.3.0`.
+
+- **New `DeltaTModel.stephensonEtc2020`** (Morrison, Stephenson, Hohenkerk &
+  Zawilski 2020), and it is now the **default**: `AstroModels()` defaults
+  `deltaT` to it (was `stephensonEtc2016`), matching the engine default. The
+  tidal-acceleration default is now DE441 (was DE431), and the default JPL file
+  is `de441.eph`.
+
+- **Results change** — not just for the new model:
+  - **Every `*Ut` result before 1962 moves**, because UT → TT changes. The Moon
+    moves most, by up to ~100″. Modern dates shift slightly too: the delta-T
+    table now runs to 2033 (e.g. delta T for 2024-06-15 changes by ~0.1 s, which
+    moves `utcToJd`'s UT1, Mars by ~1e-7° and the Moon by ~5e-6° at a 2023 date). To keep the old values, pass
+    `AstroModels(deltaT: DeltaTModel.stephensonEtc2016)` in `EphemerisConfig`.
+  - **House cusp speeds** (`housesEx2` and friends with `CalcFlags.speed`) follow
+    C 2.10.04's `swehouse.c` fixes. Placidus cusp speeds at mid latitudes can
+    change by several °/day.
+  - Calling `calc`/`calcUt` with `baryctr` under Moshier now throws
+    **`CErrorException`** with C's exact message ("barycentric Moshier positions
+    are not supported."). It used to throw `UnsupportedFlagsException`.
+  - Fixed stars: when `sefstars.txt` has several records with the same name, the
+    first one is used (as in C; it used to be the last). `%` wildcard matches
+    come in sorted order.
+  - `.se1` file selection and JPL → Moshier fallback follow C 2.10.04. A partial
+    `.se1` set (e.g. no `semo_*.se1`) no longer makes the whole engine fall back
+    to Moshier; the fallback happens per file and shows in `flagsUsed`.
+  - `swe_deltat.txt` / `sedeltat.txt` in the ephemeris path are now read and
+    override/extend the built-in delta-T table, as in C.
+  - Upstream also changed `SplitDegFlags.NAKSHATRA` handling in core
+    `split_degrees`. That function is not exposed over FFI, so the Dart API is
+    unaffected.
+
+- `wasm/build.sh` linked a **stale engine**: newer cargo writes the archive to
+  `build/swisseph-ffi/<hash>/out/`, but the script took the first
+  `deps/libswisseph_ffi-*.a` it found, which was an older pin's. It now takes the
+  newest archive in either location. The committed `wasm/swisseph_ffi.{js,wasm}`
+  are rebuilt from the new pin.
+
 ## 0.3.3
 
 - Bumps the pinned `swisseph-ffi` revision from `d8ef3bb` (swisseph-rs 0.1.8) to

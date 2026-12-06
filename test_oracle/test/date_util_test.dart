@@ -292,7 +292,7 @@ void main() {
         oc.ut1,
         AgreementClass.positional,
       );
-    });
+    }, skip: oracleC21003Skip);
   });
 
   group('jdetToUtc', () {
@@ -346,7 +346,7 @@ void main() {
         oc.sec,
         AgreementClass.positional,
       );
-    });
+    }, skip: oracleC21003Skip);
   });
 
   // -----------------------------------------------------------------------
@@ -366,7 +366,7 @@ void main() {
       final rs = eph.deltaT(jd);
       final oc = oracle.deltat(jd.value);
       expectAgreement('deltaT modern', rs, oc, AgreementClass.positional);
-    });
+    }, skip: oracleC21003Skip);
   });
 
   // -----------------------------------------------------------------------

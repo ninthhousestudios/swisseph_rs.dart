@@ -226,7 +226,7 @@ void main() {
         'ascmcSpeeds',
         AgreementClass.positional,
       );
-    });
+    }, skip: oracleC21003Skip);
   });
 
   // -----------------------------------------------------------------------

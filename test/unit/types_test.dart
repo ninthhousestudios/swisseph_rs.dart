@@ -464,14 +464,14 @@ void main() {
       expect(config.siderealBits, SiderealBits.eclT0);
       expect(config.topographic!.latitude, 52.52);
       expect(config.asteroidNumbers, [433, 4]);
-      expect(config.astroModels!.deltaT, DeltaTModel.stephensonEtc2016);
+      expect(config.astroModels!.deltaT, DeltaTModel.stephensonEtc2020);
     });
   });
 
   group('AstroModels', () {
     test('defaults match Rust crate defaults', () {
       const m = AstroModels();
-      expect(m.deltaT, DeltaTModel.stephensonEtc2016);
+      expect(m.deltaT, DeltaTModel.stephensonEtc2020);
       expect(m.precLongterm, PrecessionModel.vondrak2011);
       expect(m.precShortterm, PrecessionModel.vondrak2011);
       expect(m.nutation, NutationModel.iau2000B);

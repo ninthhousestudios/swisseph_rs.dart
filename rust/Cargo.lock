@@ -25,16 +25,16 @@ dependencies = [
 
 [[package]]
 name = "swisseph-ffi"
-version = "0.2.0"
-source = "git+https://github.com/ninthhousestudios/swisseph-rs?rev=f2f2045#f2f2045dc527076c7f3d09d4483539aa2aa94d34"
+version = "0.3.0"
+source = "git+https://github.com/ninthhousestudios/swisseph-rs?rev=c45fd26#c45fd2686e47528e8c564fc99bcab57f097d7d75"
 dependencies = [
  "swisseph-rs",
 ]
 
 [[package]]
 name = "swisseph-rs"
-version = "0.2.1"
-source = "git+https://github.com/ninthhousestudios/swisseph-rs?rev=f2f2045#f2f2045dc527076c7f3d09d4483539aa2aa94d34"
+version = "0.3.0"
+source = "git+https://github.com/ninthhousestudios/swisseph-rs?rev=c45fd26#c45fd2686e47528e8c564fc99bcab57f097d7d75"
 dependencies = [
  "bitflags",
  "memmap2",

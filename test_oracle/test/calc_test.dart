@@ -253,7 +253,15 @@ void main() {
       final flags = CalcFlags.speed | CalcFlags.baryctr;
       expect(
         () => eph.calc(jd, body, flags),
-        throwsA(isA<UnsupportedFlagsException>()),
+        // swisseph-rs 0.3.0 (/211) reports C's exact swe_calc error as
+        // Error::CError, no longer UnsupportedFlags.
+        throwsA(
+          isA<CErrorException>().having(
+            (e) => e.toString(),
+            'message',
+            contains('barycentric Moshier positions are not supported.'),
+          ),
+        ),
       );
     });
 

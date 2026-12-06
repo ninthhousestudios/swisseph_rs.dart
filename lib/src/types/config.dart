@@ -255,7 +255,10 @@ enum DeltaTModel {
   espenakMeeus2006(4),
 
   /// Counterpart: swisseph::types::DeltaTModel::StephensonEtc2016
-  stephensonEtc2016(5);
+  stephensonEtc2016(5),
+
+  /// Counterpart: swisseph::types::DeltaTModel::StephensonEtc2020
+  stephensonEtc2020(6);
 
   final int value;
   const DeltaTModel(this.value);
@@ -345,7 +348,7 @@ final class AstroModels {
   final SiderealTimeModel siderealTime;
 
   const AstroModels({
-    this.deltaT = DeltaTModel.stephensonEtc2016,
+    this.deltaT = DeltaTModel.stephensonEtc2020,
     this.precLongterm = PrecessionModel.vondrak2011,
     this.precShortterm = PrecessionModel.vondrak2011,
     this.nutation = NutationModel.iau2000B,
