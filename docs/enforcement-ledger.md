@@ -61,9 +61,7 @@ and the overrides are gone (swisseph-rs-dart/62); the harness stays separate
 so the C oracle stays out of `swisseph_rs`'s dependency graph.
 
 The oracle's C release must match the one swisseph-rs ports (2.10.04 today);
-a pin test in `date_util_test.dart` fails first on a skew. Until swisseph
-0.6.0 is on pub.dev, `test_oracle` takes it by path from a sibling
-`../../swisseph.dart` checkout.
+a pin test in `date_util_test.dart` fails first on a skew.
 
 This harness was unrunnable from the `hooks` v2 migration until
 `swisseph-rs-dart/50`. Rows 14–16 route claims here, so while it was offline
