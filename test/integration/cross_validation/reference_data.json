@@ -4,7 +4,18 @@
     "swetest_version": "2.10.04",
     "swetest_path": "/home/josh/nhs/soft/astrology/swisseph/bin/swetest",
     "ephemeris": "Moshier (no .se1 files)",
-    "description": "Reference values from swetest for cross-validation with swisseph.dart FFI bindings."
+    "description": "Reference values from swetest for cross-validation with swisseph.dart FFI bindings.",
+    "se3_rerecorded": {
+      "groups": [
+        "planet_positions_moshier",
+        "sidereal_positions",
+        "ayanamsa_values",
+        "topocentric"
+      ],
+      "source": "swisseph_rs 0.5.0 (swisseph-rs v0.4.0 b47e1b6, SE3 3.00)",
+      "generator": "tool/rerecord_cross_validation.dart",
+      "note": "Regression goldens, not oracle values: SE3 has no Moshier, so no C SE3 build can produce these. All other groups are swetest 2.10.04 values that SE3 left unchanged at the test tolerances."
+    }
   },
   "julday": [
     {
@@ -126,12 +137,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 279.8592156,
-      "latitude": 0.0002347,
-      "distance": 0.983331878,
-      "longitude_speed": 1.0193807,
-      "latitude_speed": 0.0000028,
-      "distance_speed": -0.000009571
+      "longitude": 279.8592156299812,
+      "latitude": 0.00023467660834769428,
+      "distance": 0.9833318780303111,
+      "longitude_speed": 1.0193807085771496,
+      "latitude_speed": -0.0000026206023417102023,
+      "distance_speed": -0.000009570680909326627
     },
     {
       "date": {
@@ -145,12 +156,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 217.2933665,
-      "latitude": 5.2313844,
-      "distance": 0.002679818,
-      "longitude_speed": 12.1029967,
-      "latitude_speed": -0.063645,
-      "distance_speed": 0.000022053
+      "longitude": 217.2933665498954,
+      "latitude": 5.231384391727496,
+      "distance": 0.0026798184944575496,
+      "longitude_speed": 12.102997085039634,
+      "latitude_speed": -0.06364839849304879,
+      "distance_speed": 0.000022052641234189795
     },
     {
       "date": {
@@ -164,12 +175,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 271.1118049,
-      "latitude": -0.9456864,
-      "distance": 1.413092395,
-      "longitude_speed": 1.5536307,
-      "latitude_speed": -0.0990459,
-      "distance_speed": 0.004893789
+      "longitude": 271.11180485232467,
+      "latitude": -0.9456864430303943,
+      "distance": 1.413092394685666,
+      "longitude_speed": 1.553628133201329,
+      "latitude_speed": -0.09905109573159705,
+      "distance_speed": 0.004891290546677272
     },
     {
       "date": {
@@ -183,12 +194,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 240.9614209,
-      "latitude": 2.0802276,
-      "distance": 1.134333743,
-      "longitude_speed": 1.2084637,
-      "latitude_speed": -0.0274334,
-      "distance_speed": 0.006499887
+      "longitude": 240.9614209109312,
+      "latitude": 2.0802276463530687,
+      "distance": 1.134333743142044,
+      "longitude_speed": 1.2084629810732792,
+      "latitude_speed": -0.027438189178907387,
+      "distance_speed": 0.006498292308328044
     },
     {
       "date": {
@@ -202,12 +213,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 327.5754803,
-      "latitude": -1.0740139,
-      "distance": 1.846976461,
-      "longitude_speed": 0.7756564,
-      "latitude_speed": 0.0124544,
-      "distance_speed": 0.005423458
+      "longitude": 327.5754802589655,
+      "latitude": -1.074013922449096,
+      "distance": 1.8469764612706294,
+      "longitude_speed": 0.7756560700508424,
+      "latitude_speed": 0.012451494875631217,
+      "distance_speed": 0.005421274768287244
     },
     {
       "date": {
@@ -221,12 +232,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 25.2330722,
-      "latitude": -1.2647626,
-      "distance": 4.613428762,
-      "longitude_speed": 0.0390697,
-      "latitude_speed": 0.0051805,
-      "distance_speed": 0.015484874
+      "longitude": 25.23307224446792,
+      "latitude": -1.2647625711333856,
+      "distance": 4.613428762171573,
+      "longitude_speed": 0.03906978603821405,
+      "latitude_speed": 0.00518290497154048,
+      "distance_speed": 0.015487075903867534
     },
     {
       "date": {
@@ -240,12 +251,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 40.4058396,
-      "latitude": -2.4471927,
-      "distance": 8.645621494,
-      "longitude_speed": -0.0208576,
-      "latitude_speed": 0.0047297,
-      "distance_speed": 0.014302661
+      "longitude": 40.40583958554436,
+      "latitude": -2.4471926759406437,
+      "distance": 8.645621494364534,
+      "longitude_speed": -0.02085743738186937,
+      "latitude_speed": 0.0047332749737290375,
+      "distance_speed": 0.01431050056508132
     },
     {
       "date": {
@@ -259,12 +270,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 314.7841071,
-      "latitude": -0.6584568,
-      "distance": 20.722199873,
-      "longitude_speed": 0.0501198,
-      "latitude_speed": 0.0002537,
-      "distance_speed": 0.010027663
+      "longitude": 314.78410710943865,
+      "latitude": -0.6584567624593798,
+      "distance": 20.7221998731339,
+      "longitude_speed": 0.05011982197822342,
+      "latitude_speed": 0.000249808919107962,
+      "distance_speed": 0.009997681408664388
     },
     {
       "date": {
@@ -278,12 +289,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 303.1752234,
-      "latitude": 0.2351058,
-      "distance": 31.02114099,
-      "longitude_speed": 0.0354605,
-      "latitude_speed": -0.0002251,
-      "distance_speed": 0.006890136
+      "longitude": 303.17522337702934,
+      "latitude": 0.23510577233310803,
+      "distance": 31.021140990079314,
+      "longitude_speed": 0.03546053452116416,
+      "latitude_speed": -0.00022964819542038983,
+      "distance_speed": 0.006839803235332915
     },
     {
       "date": {
@@ -297,12 +308,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 251.4371013,
-      "latitude": 10.8544829,
-      "distance": 31.068339342,
-      "longitude_speed": 0.0352757,
-      "latitude_speed": 0.0014217,
-      "distance_speed": -0.007787032
+      "longitude": 251.43710134296464,
+      "latitude": 10.854482916334463,
+      "distance": 31.068339342361714,
+      "longitude_speed": 0.03527604285511109,
+      "latitude_speed": 0.0014164690909275828,
+      "distance_speed": -0.007834724613623984
     },
     {
       "date": {
@@ -316,10 +327,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 125.0671231,
+      "longitude": 125.06712306941505,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529562,
+      "distance": 0.00256955528979999,
+      "longitude_speed": -0.05295622720355679,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -335,12 +346,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 123.978796,
+      "longitude": 123.97879600206227,
       "latitude": 0.0,
-      "distance": 0.002439905,
-      "longitude_speed": -0.04891,
+      "distance": 0.0024399052066466005,
+      "longitude_speed": -0.04890678576624444,
       "latitude_speed": 0.0,
-      "distance_speed": 0.000010259
+      "distance_speed": 0.000010258926672966837
     },
     {
       "date": {
@@ -365,12 +376,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 280.3689197,
-      "latitude": 0.0002323,
-      "distance": 0.983327645,
-      "longitude_speed": 1.0194321,
-      "latitude_speed": -9e-7,
-      "distance_speed": -0.000007339
+      "longitude": 280.36891967534336,
+      "latitude": 0.00023232651417631186,
+      "distance": 0.9833276448202023,
+      "longitude_speed": 1.0194320944162072,
+      "latitude_speed": -0.000006850712204227697,
+      "distance_speed": -0.000007339409815979474
     },
     {
       "date": {
@@ -384,12 +395,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 223.3237754,
-      "latitude": 5.1708155,
-      "distance": 0.002689977,
-      "longitude_speed": 12.0211827,
-      "latitude_speed": -0.1780634,
-      "distance_speed": 0.000018578
+      "longitude": 223.32377543840883,
+      "latitude": 5.1708154689952925,
+      "distance": 0.0026899772416707664,
+      "longitude_speed": 12.021183116979556,
+      "latitude_speed": -0.17806754427282337,
+      "distance_speed": 0.00001857752692638352
     },
     {
       "date": {
@@ -403,12 +414,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 271.889275,
-      "latitude": -0.9948252,
-      "distance": 1.415469482,
-      "longitude_speed": 1.5562541,
-      "latitude_speed": -0.0974918,
-      "distance_speed": 0.004619837
+      "longitude": 271.8892750074874,
+      "latitude": -0.9948251818699653,
+      "distance": 1.4154694820188127,
+      "longitude_speed": 1.5562515002975426,
+      "latitude_speed": -0.09749760167744236,
+      "distance_speed": 0.0046173323478227845
     },
     {
       "date": {
@@ -422,12 +433,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 241.5657983,
-      "latitude": 2.066348,
-      "distance": 1.137579379,
-      "longitude_speed": 1.2090397,
-      "latitude_speed": -0.0280736,
-      "distance_speed": 0.006485875
+      "longitude": 241.5657983261687,
+      "latitude": 2.066347990864614,
+      "distance": 1.137579379341224,
+      "longitude_speed": 1.2090390566199236,
+      "latitude_speed": -0.028078836470543374,
+      "distance_speed": 0.006484273535083178
     },
     {
       "date": {
@@ -441,12 +452,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 327.9633133,
-      "latitude": -1.0677829,
-      "distance": 1.849687433,
-      "longitude_speed": 0.7756728,
-      "latitude_speed": 0.0124755,
-      "distance_speed": 0.005424806
+      "longitude": 327.9633133185202,
+      "latitude": -1.0677829482743393,
+      "distance": 1.8496874333073432,
+      "longitude_speed": 0.7756724732930745,
+      "latitude_speed": 0.012472311086862586,
+      "distance_speed": 0.005422613618781359
     },
     {
       "date": {
@@ -460,12 +471,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 25.2530303,
-      "latitude": -1.2621728,
-      "distance": 4.621181338,
-      "longitude_speed": 0.0407613,
-      "latitude_speed": 0.0051734,
-      "distance_speed": 0.015520828
+      "longitude": 25.25303030942177,
+      "latitude": -1.2621728355212258,
+      "distance": 4.621181337617631,
+      "longitude_speed": 0.04076143750761219,
+      "latitude_speed": 0.005175971447351955,
+      "distance_speed": 0.015522965184540011
     },
     {
       "date": {
@@ -479,12 +490,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 40.395639,
-      "latitude": -2.4448226,
-      "distance": 8.652795977,
-      "longitude_speed": -0.0199448,
-      "latitude_speed": 0.0047432,
-      "distance_speed": 0.014379431
+      "longitude": 40.39563895600193,
+      "latitude": -2.4448225546192166,
+      "distance": 8.652795976977787,
+      "longitude_speed": -0.019944563203818398,
+      "latitude_speed": 0.004747110492809934,
+      "distance_speed": 0.014387156907688676
     },
     {
       "date": {
@@ -498,12 +509,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 314.8092232,
-      "latitude": -0.6583329,
-      "distance": 20.727169206,
-      "longitude_speed": 0.0503436,
-      "latitude_speed": 0.00025,
-      "distance_speed": 0.009909696
+      "longitude": 314.8092231658263,
+      "latitude": -0.6583328776085614,
+      "distance": 20.727169205630197,
+      "longitude_speed": 0.05034360332238436,
+      "latitude_speed": 0.00024573525351815056,
+      "distance_speed": 0.009879511259615658
     },
     {
       "date": {
@@ -517,12 +528,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 303.1929812,
-      "latitude": 0.2349912,
-      "distance": 31.024527148,
-      "longitude_speed": 0.0355701,
-      "latitude_speed": -0.0002237,
-      "distance_speed": 0.006755291
+      "longitude": 303.19298122364415,
+      "latitude": 0.2349911827517726,
+      "distance": 31.024527147700987,
+      "longitude_speed": 0.03557011049554806,
+      "latitude_speed": -0.0002287075415892508,
+      "distance_speed": 0.006704738774499407
     },
     {
       "date": {
@@ -536,12 +547,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 251.4547088,
-      "latitude": 10.8552025,
-      "distance": 31.064390188,
-      "longitude_speed": 0.0351529,
-      "latitude_speed": 0.0014674,
-      "distance_speed": -0.007914268
+      "longitude": 251.45470884674097,
+      "latitude": 10.855202461622454,
+      "distance": 31.06439018840796,
+      "longitude_speed": 0.03515326534056547,
+      "latitude_speed": 0.0014616398381855607,
+      "distance_speed": -0.007961745959935304
     },
     {
       "date": {
@@ -555,10 +566,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 125.0406461,
+      "longitude": 125.04064605661608,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529518,
+      "distance": 0.0025695552897999903,
+      "longitude_speed": -0.052951801218022544,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -574,12 +585,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 123.9528954,
+      "longitude": 123.95289541307294,
       "latitude": 0.0,
-      "distance": 0.00244538,
-      "longitude_speed": -0.0543822,
+      "distance": 0.002445379627096587,
+      "longitude_speed": -0.05437898152602081,
       "latitude_speed": 0.0,
-      "distance_speed": 0.000011591
+      "distance_speed": 0.000011591016890564674
     },
     {
       "date": {
@@ -604,12 +615,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 280.5164414,
-      "latitude": -0.0001537,
-      "distance": 0.983245057,
-      "longitude_speed": 1.0192331,
-      "latitude_speed": 0.0000371,
-      "distance_speed": -0.000016523
+      "longitude": 280.5164413908307,
+      "latitude": -0.00015365436601412353,
+      "distance": 0.9832450567252488,
+      "longitude_speed": 1.0192331393995309,
+      "latitude_speed": 0.00003115489058817887,
+      "distance_speed": -0.000016523085110392578
     },
     {
       "date": {
@@ -623,12 +634,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 29.7013074,
-      "latitude": -2.3442195,
-      "distance": 0.002693406,
-      "longitude_speed": 11.8962795,
-      "latitude_speed": 0.9588634,
-      "distance_speed": -0.000012737
+      "longitude": 29.701307405845245,
+      "latitude": -2.344219485462316,
+      "distance": 0.002693405691060562,
+      "longitude_speed": 11.896279683481342,
+      "latitude_speed": 0.9588663949348128,
+      "distance_speed": -0.00001273705232512364
     },
     {
       "date": {
@@ -642,12 +653,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 257.9738644,
-      "latitude": 2.1990808,
-      "distance": 0.962113727,
-      "longitude_speed": 0.841112,
-      "latitude_speed": -0.1367004,
-      "distance_speed": 0.021070988
+      "longitude": 257.97386435313274,
+      "latitude": 2.19908082797648,
+      "distance": 0.9621137271845228,
+      "longitude_speed": 0.8411121405911273,
+      "latitude_speed": -0.13670626622660234,
+      "distance_speed": 0.021069406127708124
     },
     {
       "date": {
@@ -661,12 +672,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 326.3544312,
-      "latitude": -1.5780219,
-      "distance": 0.842978229,
-      "longitude_speed": 1.1221335,
-      "latitude_speed": 0.0552454,
-      "distance_speed": -0.007232948
+      "longitude": 326.3544311592399,
+      "latitude": -1.5780218704110602,
+      "distance": 0.8429782290162898,
+      "longitude_speed": 1.1221334162595553,
+      "latitude_speed": 0.05524206404206388,
+      "distance_speed": -0.007233970794581527
     },
     {
       "date": {
@@ -680,12 +691,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 335.1394943,
-      "latitude": -0.9581232,
-      "distance": 1.719676104,
-      "longitude_speed": 0.7640646,
-      "latitude_speed": 0.0155178,
-      "distance_speed": 0.006237495
+      "longitude": 335.139494256364,
+      "latitude": -0.9581231504569907,
+      "distance": 1.719676104388522,
+      "longitude_speed": 0.7640643105346423,
+      "latitude_speed": 0.015515251979760841,
+      "distance_speed": 0.006235733648547524
     },
     {
       "date": {
@@ -699,12 +710,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 291.45735,
-      "latitude": -0.251288,
-      "distance": 6.117568205,
-      "longitude_speed": 0.231926,
-      "latitude_speed": -0.0014418,
-      "distance_speed": 0.002679425
+      "longitude": 291.45734999200835,
+      "latitude": -0.251287993307916,
+      "distance": 6.117568204851907,
+      "longitude_speed": 0.23192597626436195,
+      "latitude_speed": -0.0014474201489682698,
+      "distance_speed": 0.0026688152241800545
     },
     {
       "date": {
@@ -718,12 +729,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 234.7303712,
-      "latitude": 2.0742301,
-      "distance": 10.56997155,
-      "longitude_speed": 0.0951205,
-      "latitude_speed": 0.0018204,
-      "distance_speed": -0.011953613
+      "longitude": 234.73037116234588,
+      "latitude": 2.0742301300493895,
+      "distance": 10.569971550379247,
+      "longitude_speed": 0.09512060813484338,
+      "latitude_speed": 0.001815381422767955,
+      "distance_speed": -0.011966557739097322
     },
     {
       "date": {
@@ -737,12 +748,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 255.3655219,
-      "latitude": -0.0016835,
-      "distance": 19.937668954,
-      "longitude_speed": 0.0569211,
-      "latitude_speed": -0.0001474,
-      "distance_speed": -0.007148955
+      "longitude": 255.36552192036197,
+      "latitude": -0.0016834920388567175,
+      "distance": 19.93766895370526,
+      "longitude_speed": 0.05692109189163846,
+      "latitude_speed": -0.00015327674806865494,
+      "distance_speed": -0.007180752869300709
     },
     {
       "date": {
@@ -756,12 +767,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 271.4850733,
-      "latitude": 1.1128063,
-      "distance": 31.227795538,
-      "longitude_speed": 0.0374832,
-      "latitude_speed": -0.0000327,
-      "distance_speed": -0.002712169
+      "longitude": 271.4850732978936,
+      "latitude": 1.1128063058068782,
+      "distance": 31.227795537524745,
+      "longitude_speed": 0.037483180016799636,
+      "latitude_speed": -0.000038781351763245356,
+      "distance_speed": -0.00276656766522283
     },
     {
       "date": {
@@ -775,12 +786,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 214.360858,
-      "latitude": 16.5471442,
-      "distance": 30.155144784,
-      "longitude_speed": 0.0210738,
-      "latitude_speed": 0.0081714,
-      "distance_speed": -0.015365623
+      "longitude": 214.36085803435665,
+      "latitude": 16.547144246736924,
+      "distance": 30.15514478449216,
+      "longitude_speed": 0.021075312948523706,
+      "latitude_speed": 0.008167992939273519,
+      "distance_speed": -0.015386095599457842
     },
     {
       "date": {
@@ -794,10 +805,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 55.1479855,
+      "longitude": 55.14798546040346,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529595,
+      "distance": 0.00256955528979999,
+      "longitude_speed": -0.05295946381017026,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -813,12 +824,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 56.5882142,
+      "longitude": 56.58821422825757,
       "latitude": 0.0,
-      "distance": 0.002647656,
-      "longitude_speed": 0.0247794,
+      "distance": 0.0026476563309751756,
+      "longitude_speed": 0.02478269874858183,
       "latitude_speed": 0.0,
-      "distance_speed": -3.76e-7
+      "distance_speed": -3.7619807367678773e-7
     },
     {
       "date": {
@@ -843,12 +854,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 84.3882369,
-      "latitude": 0.000132,
-      "distance": 1.015791796,
-      "longitude_speed": 0.9550757,
-      "latitude_speed": 0.0000269,
-      "distance_speed": 0.000097396
+      "longitude": 84.38823692695324,
+      "latitude": 0.0001319530188742527,
+      "distance": 1.0157917963317733,
+      "longitude_speed": 0.9550756576916737,
+      "latitude_speed": 0.000026511085763724092,
+      "distance_speed": 0.00009739574361672684
     },
     {
       "date": {
@@ -862,12 +873,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 348.9899628,
-      "latitude": 3.3841087,
-      "distance": 0.002534404,
-      "longitude_speed": 13.4597662,
-      "latitude_speed": 0.9166941,
-      "distance_speed": -0.000032594
+      "longitude": 348.98996277709256,
+      "latitude": 3.3841086592173157,
+      "distance": 0.0025344043742075847,
+      "longitude_speed": 13.459766188890221,
+      "latitude_speed": 0.9166941720836435,
+      "distance_speed": -0.00003259421764180854
     },
     {
       "date": {
@@ -881,12 +892,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 66.1571197,
-      "latitude": -1.6143018,
-      "distance": 1.116004156,
-      "longitude_speed": 1.7283273,
-      "latitude_speed": 0.180347,
-      "distance_speed": 0.019094005
+      "longitude": 66.15711965744035,
+      "latitude": -1.6143017606938834,
+      "distance": 1.11600415629771,
+      "longitude_speed": 1.7283245686749997,
+      "latitude_speed": 0.18034608959349566,
+      "distance_speed": 0.01909217434445797
     },
     {
       "date": {
@@ -900,12 +911,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 49.0961418,
-      "latitude": -1.9410488,
-      "distance": 1.256492019,
-      "longitude_speed": 1.1762309,
-      "latitude_speed": 0.0183864,
-      "distance_speed": 0.00651802
+      "longitude": 49.09614178876935,
+      "latitude": -1.9410487888012637,
+      "distance": 1.256492018652655,
+      "longitude_speed": 1.176230071803697,
+      "latitude_speed": 0.018386141029113786,
+      "distance_speed": 0.00651629165980962
     },
     {
       "date": {
@@ -919,12 +930,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 11.2359855,
-      "latitude": -1.9867871,
-      "distance": 1.277554279,
-      "longitude_speed": 0.7186373,
-      "latitude_speed": -0.0056276,
-      "distance_speed": -0.005570692
+      "longitude": 11.235985512466414,
+      "latitude": -1.9867870732930102,
+      "distance": 1.2775542789292795,
+      "longitude_speed": 0.7186370405252993,
+      "latitude_speed": -0.00562765220039532,
+      "distance_speed": -0.005571322762152766
     },
     {
       "date": {
@@ -938,12 +949,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 105.948131,
-      "latitude": 0.1860339,
-      "distance": 6.142258286,
-      "longitude_speed": 0.2167899,
-      "latitude_speed": 0.0014079,
-      "distance_speed": 0.00614513
+      "longitude": 105.94813104517134,
+      "latitude": 0.18603393687615538,
+      "distance": 6.14225828578212,
+      "longitude_speed": 0.21678990393956843,
+      "latitude_speed": 0.0014075180132972587,
+      "distance_speed": 0.006135696449975054
     },
     {
       "date": {
@@ -957,12 +968,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 294.0160441,
-      "latitude": 0.1162234,
-      "distance": 9.117492868,
-      "longitude_speed": -0.0589127,
-      "latitude_speed": -0.0013354,
-      "distance_speed": -0.008297077
+      "longitude": 294.0160441191336,
+      "latitude": 0.1162234172665002,
+      "distance": 9.11749286835363,
+      "longitude_speed": -0.05891267454401033,
+      "latitude_speed": -0.0013350416351304152,
+      "distance_speed": -0.008284004437854403
     },
     {
       "date": {
@@ -976,12 +987,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 278.154688,
-      "latitude": -0.3238475,
-      "distance": 18.421476677,
-      "longitude_speed": -0.0389938,
-      "latitude_speed": -0.0002201,
-      "distance_speed": -0.003923711
+      "longitude": 278.1546880310871,
+      "latitude": -0.3238475051568555,
+      "distance": 18.42147667748459,
+      "longitude_speed": -0.03899376592243048,
+      "latitude_speed": -0.00021973547004214188,
+      "distance_speed": -0.0038941442221550665
     },
     {
       "date": {
@@ -995,12 +1006,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 283.7103116,
-      "latitude": 0.8762451,
-      "distance": 29.246231743,
-      "longitude_speed": -0.0250827,
-      "latitude_speed": 0.0000053,
-      "distance_speed": -0.005724099
+      "longitude": 283.71031162984116,
+      "latitude": 0.8762450500481348,
+      "distance": 29.246231743096043,
+      "longitude_speed": -0.025082718738738217,
+      "latitude_speed": 0.000005627899718858472,
+      "distance_speed": -0.005678538170439735
     },
     {
       "date": {
@@ -1014,12 +1025,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 225.3960995,
-      "latitude": 15.8519962,
-      "distance": 28.892195101,
-      "longitude_speed": -0.0200766,
-      "latitude_speed": -0.0065914,
-      "distance_speed": 0.010088915
+      "longitude": 225.39609948826512,
+      "latitude": 15.851996205556382,
+      "distance": 28.892195101108932,
+      "longitude_speed": -0.020076705356498234,
+      "latitude_speed": -0.006591198267310169,
+      "distance_speed": 0.010124872497370882
     },
     {
       "date": {
@@ -1033,10 +1044,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 309.6835376,
+      "longitude": 309.6835375618736,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529716,
+      "distance": 0.00256955528979999,
+      "longitude_speed": -0.052971603489091815,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -1052,12 +1063,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 308.1230005,
+      "longitude": 308.1230005447303,
       "latitude": 0.0,
-      "distance": 0.002628935,
-      "longitude_speed": 0.0092759,
+      "distance": 0.0026289345240460326,
+      "longitude_speed": 0.009272768065058841,
       "latitude_speed": 0.0,
-      "distance_speed": 0.000001676
+      "distance_speed": 0.000001675818669798102
     },
     {
       "date": {
@@ -1082,12 +1093,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 0.3680976,
-      "latitude": 0.0001011,
-      "distance": 0.995964929,
-      "longitude_speed": 0.9932527,
-      "latitude_speed": -0.0000137,
-      "distance_speed": 0.000274573
+      "longitude": 0.36809757753914973,
+      "latitude": 0.00010108831726399741,
+      "distance": 0.9959649291852711,
+      "longitude_speed": 0.9932527327964281,
+      "latitude_speed": -0.00001376298367410429,
+      "distance_speed": 0.00027457269835471883
     },
     {
       "date": {
@@ -1101,12 +1112,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 128.2884542,
-      "latitude": 4.8640918,
-      "distance": 0.002689264,
-      "longitude_speed": 12.0327809,
-      "latitude_speed": -0.4226694,
-      "distance_speed": 0.000017893
+      "longitude": 128.28845391373412,
+      "latitude": 4.864091845931974,
+      "distance": 0.0026892643404225268,
+      "longitude_speed": 12.03277961719598,
+      "latitude_speed": -0.42267938382031456,
+      "distance_speed": 0.000017892904955546633
     },
     {
       "date": {
@@ -1120,12 +1131,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 17.9740215,
-      "latitude": 1.5551177,
-      "distance": 1.017416478,
-      "longitude_speed": 1.4214027,
-      "latitude_speed": 0.2086874,
-      "distance_speed": -0.026947495
+      "longitude": 17.97402151936008,
+      "latitude": 1.5551176507514775,
+      "distance": 1.0174164780501271,
+      "longitude_speed": 1.4214021385046829,
+      "latitude_speed": 0.20868307578720005,
+      "distance_speed": -0.026949103237740957
     },
     {
       "date": {
@@ -1139,12 +1150,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 340.6300373,
-      "latitude": -1.297808,
-      "distance": 1.58272754,
-      "longitude_speed": 1.2370316,
-      "latitude_speed": -0.0209162,
-      "distance_speed": 0.003699139
+      "longitude": 340.630037306689,
+      "latitude": -1.2978080441766993,
+      "distance": 1.582727539520473,
+      "longitude_speed": 1.2370298999279101,
+      "latitude_speed": -0.02091192685141811,
+      "distance_speed": 0.0036965641458957957
     },
     {
       "date": {
@@ -1158,12 +1169,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 328.0618928,
-      "latitude": -1.1752034,
-      "distance": 2.134564617,
-      "longitude_speed": 0.7779277,
-      "latitude_speed": -0.0047567,
-      "distance_speed": -0.003853028
+      "longitude": 328.06189281952834,
+      "latitude": -1.1752034042228414,
+      "distance": 2.134564617556541,
+      "longitude_speed": 0.7779270939734316,
+      "latitude_speed": -0.004749908833357269,
+      "distance_speed": -0.0038561242501680337
     },
     {
       "date": {
@@ -1177,12 +1188,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 44.9602603,
-      "latitude": -0.8515496,
-      "distance": 5.661614764,
-      "longitude_speed": 0.2013423,
-      "latitude_speed": 0.0029038,
-      "distance_speed": 0.011451845
+      "longitude": 44.960260280291976,
+      "latitude": -0.8515495869488195,
+      "distance": 5.661614764029287,
+      "longitude_speed": 0.20134215156863017,
+      "latitude_speed": 0.0028948303697516027,
+      "distance_speed": 0.011444893515137392
     },
     {
       "date": {
@@ -1196,12 +1207,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 342.269351,
-      "latitude": -1.6459604,
-      "distance": 10.65649185,
-      "longitude_speed": 0.1182319,
-      "latitude_speed": -0.0016365,
-      "distance_speed": -0.005197111
+      "longitude": 342.2693509930156,
+      "latitude": -1.6459603627790544,
+      "distance": 10.656491850172133,
+      "longitude_speed": 0.11823153528160267,
+      "latitude_speed": -0.0016325685815775366,
+      "distance_speed": -0.005214484370941724
     },
     {
       "date": {
@@ -1215,12 +1226,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 50.2692311,
-      "latitude": -0.2761273,
-      "distance": 20.227392266,
-      "longitude_speed": 0.0417522,
-      "latitude_speed": 0.0003272,
-      "distance_speed": 0.013094031
+      "longitude": 50.269231140619766,
+      "latitude": -0.27612727514695157,
+      "distance": 20.22739226610693,
+      "longitude_speed": 0.04175215628413787,
+      "latitude_speed": 0.00031739038574129835,
+      "distance_speed": 0.013071572776199454
     },
     {
       "date": {
@@ -1234,12 +1245,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 357.4742721,
-      "latitude": -1.2169745,
-      "distance": 30.896201442,
-      "longitude_speed": 0.0379236,
-      "latitude_speed": -0.0001406,
-      "distance_speed": -0.000564545
+      "longitude": 357.4742720548837,
+      "latitude": -1.2169744732916041,
+      "distance": 30.896201441986193,
+      "longitude_speed": 0.03792328604675123,
+      "latitude_speed": -0.00014001063110194103,
+      "distance_speed": -0.0006175312764263723
     },
     {
       "date": {
@@ -1253,12 +1264,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 301.6679255,
-      "latitude": -2.9118282,
-      "distance": 35.482800884,
-      "longitude_speed": 0.0196024,
-      "latitude_speed": -0.0026082,
-      "distance_speed": -0.013814118
+      "longitude": 301.66792550588406,
+      "latitude": -2.9118281760213525,
+      "distance": 35.48280088446387,
+      "longitude_speed": 0.019602052807985118,
+      "latitude_speed": -0.0025973078303292,
+      "distance_speed": -0.01384561712517909
     },
     {
       "date": {
@@ -1272,10 +1283,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 16.6673545,
+      "longitude": 16.66735447275529,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529584,
+      "distance": 0.0025695552897999903,
+      "longitude_speed": -0.05295840812554384,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -1291,12 +1302,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 15.7120782,
+      "longitude": 15.712078238970223,
       "latitude": 0.0,
-      "distance": 0.002431352,
-      "longitude_speed": -0.0312078,
+      "distance": 0.0024313513047549283,
+      "longitude_speed": -0.031194916824881187,
       "latitude_speed": 0.0,
-      "distance_speed": 0.000012998
+      "distance_speed": 0.000013001674878632787
     },
     {
       "date": {
@@ -1321,12 +1332,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 141.331074,
-      "latitude": 0.0000324,
-      "distance": 1.012882574,
-      "longitude_speed": 0.9610502,
-      "latitude_speed": 0.0000292,
-      "distance_speed": -0.000179954
+      "longitude": 141.33107398341917,
+      "latitude": 0.00003244303205228262,
+      "distance": 1.0128825738075535,
+      "longitude_speed": 0.9610501782533329,
+      "latitude_speed": 0.00001614457921003556,
+      "distance_speed": -0.00017995374836104707
     },
     {
       "date": {
@@ -1340,12 +1351,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 120.5657408,
-      "latitude": 4.4183607,
-      "distance": 0.002402313,
-      "longitude_speed": 15.1116102,
-      "latitude_speed": 0.6240662,
-      "distance_speed": -0.000003832
+      "longitude": 120.56574079745926,
+      "latitude": 4.418360738572579,
+      "distance": 0.0024023127391639854,
+      "longitude_speed": 15.111609384879984,
+      "latitude_speed": 0.6240481456327125,
+      "distance_speed": -0.000003832328443997785
     },
     {
       "date": {
@@ -1359,12 +1370,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 127.2110366,
-      "latitude": 0.8119791,
-      "distance": 1.164785351,
-      "longitude_speed": 1.8163718,
-      "latitude_speed": 0.1668806,
-      "distance_speed": 0.02267523
+      "longitude": 127.21103655350389,
+      "latitude": 0.8119790595895718,
+      "distance": 1.1647853506195678,
+      "longitude_speed": 1.8163680698871698,
+      "latitude_speed": 0.16686332871646112,
+      "distance_speed": 0.02267324223596327
     },
     {
       "date": {
@@ -1378,12 +1389,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 135.9660825,
-      "latitude": 1.1200913,
-      "distance": 1.720150728,
-      "longitude_speed": 1.2351901,
-      "latitude_speed": 0.0240349,
-      "distance_speed": 0.000895638
+      "longitude": 135.96608251899607,
+      "latitude": 1.1200912928011288,
+      "distance": 1.7201507283069588,
+      "longitude_speed": 1.2351882963470626,
+      "latitude_speed": 0.024020293123598185,
+      "distance_speed": 0.0008927611593526914
     },
     {
       "date": {
@@ -1397,12 +1408,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 90.7287602,
-      "latitude": 0.2514273,
-      "distance": 1.917646993,
-      "longitude_speed": 0.6574852,
-      "latitude_speed": 0.014293,
-      "distance_speed": -0.004742197
+      "longitude": 90.72876019926873,
+      "latitude": 0.2514273438738717,
+      "distance": 1.9176469929201498,
+      "longitude_speed": 0.6574849248481531,
+      "latitude_speed": 0.014272121557144498,
+      "distance_speed": -0.00474424880349695
     },
     {
       "date": {
@@ -1416,12 +1427,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 229.0191683,
-      "latitude": 0.8500494,
-      "distance": 5.316724563,
-      "longitude_speed": 0.0860156,
-      "latitude_speed": -0.0038792,
-      "distance_speed": 0.015329233
+      "longitude": 229.01916830504098,
+      "latitude": 0.8500494466929581,
+      "distance": 5.316724563333443,
+      "longitude_speed": 0.0860154225540483,
+      "latitude_speed": -0.003863420309932828,
+      "distance_speed": 0.015328896250970432
     },
     {
       "date": {
@@ -1435,12 +1446,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 133.6241374,
-      "latitude": 0.7517191,
-      "distance": 10.140914103,
-      "longitude_speed": 0.1278391,
-      "latitude_speed": 0.0015357,
-      "distance_speed": -0.002158725
+      "longitude": 133.62413744739249,
+      "latitude": 0.7517191089458591,
+      "distance": 10.140914103058538,
+      "longitude_speed": 0.12783892276590264,
+      "latitude_speed": 0.0015205098701597365,
+      "distance_speed": -0.0021755734795126406
     },
     {
       "date": {
@@ -1454,12 +1465,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 85.1840603,
-      "latitude": 0.116222,
-      "distance": 19.651101941,
-      "longitude_speed": 0.03879,
-      "latitude_speed": 0.0002579,
-      "distance_speed": -0.014205738
+      "longitude": 85.18406034985946,
+      "latitude": 0.11622203800490183,
+      "distance": 19.651101941056,
+      "longitude_speed": 0.03878995899043489,
+      "latitude_speed": 0.00023704678951776278,
+      "distance_speed": -0.014224174171294787
     },
     {
       "date": {
@@ -1473,12 +1484,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 188.83532,
-      "latitude": 1.4889983,
-      "distance": 30.962306664,
-      "longitude_speed": 0.0272661,
-      "latitude_speed": -0.0005051,
-      "distance_speed": 0.012369183
+      "longitude": 188.83532002469323,
+      "latitude": 1.4889983172017163,
+      "distance": 30.962306663914504,
+      "longitude_speed": 0.027265522435065272,
+      "latitude_speed": -0.0005019330461612159,
+      "distance_speed": 0.012334287154498677
     },
     {
       "date": {
@@ -1492,12 +1503,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 133.2367257,
-      "latitude": 6.8039989,
-      "distance": 37.935893706,
-      "longitude_speed": 0.0297832,
-      "latitude_speed": 0.0016183,
-      "distance_speed": -0.00319145
+      "longitude": 133.23672566580282,
+      "latitude": 6.803998857887167,
+      "distance": 37.9358937059036,
+      "longitude_speed": 0.029781486089129092,
+      "latitude_speed": 0.0016030510866454574,
+      "distance_speed": -0.0032539900776289545
     },
     {
       "date": {
@@ -1511,10 +1522,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 58.1794179,
+      "longitude": 58.17941792228019,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529251,
+      "distance": 0.0025695552897999903,
+      "longitude_speed": -0.05292505691911789,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -1530,12 +1541,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 58.8301132,
+      "longitude": 58.83011315342138,
       "latitude": 0.0,
-      "distance": 0.00249937,
-      "longitude_speed": -0.1534891,
+      "distance": 0.002499370393465278,
+      "longitude_speed": -0.15348560040004186,
       "latitude_speed": 0.0,
-      "distance_speed": -8.74e-7
+      "distance_speed": -8.740528897337647e-7
     },
     {
       "date": {
@@ -1560,12 +1571,12 @@
       "body_name": "Sun",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 280.4970399,
-      "latitude": -0.0000949,
-      "distance": 0.98331925,
-      "longitude_speed": 1.0189039,
-      "latitude_speed": -0.0000011,
-      "distance_speed": -0.00001288
+      "longitude": 280.4970372003566,
+      "latitude": -0.00009491782867239913,
+      "distance": 0.9833192500584698,
+      "longitude_speed": 1.0189038558823602,
+      "latitude_speed": 0.0000075941609452582664,
+      "distance_speed": -0.000012879905938353357
     },
     {
       "date": {
@@ -1579,12 +1590,12 @@
       "body_name": "Moon",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 144.8026084,
-      "latitude": -4.8966586,
-      "distance": 0.002668333,
-      "longitude_speed": 12.2440691,
-      "latitude_speed": 0.2822551,
-      "distance_speed": 0.00002137
+      "longitude": 144.80257648590367,
+      "latitude": -4.896659316430459,
+      "distance": 0.002668333042930332,
+      "longitude_speed": 12.24406856203127,
+      "latitude_speed": 0.2822493625326546,
+      "distance_speed": 0.00002137044651452171
     },
     {
       "date": {
@@ -1598,12 +1609,12 @@
       "body_name": "Mercury",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 258.117036,
-      "latitude": 1.8103712,
-      "distance": 1.03461561,
-      "longitude_speed": 1.0576498,
-      "latitude_speed": -0.141408,
-      "distance_speed": 0.020048996
+      "longitude": 258.11703329379975,
+      "latitude": 1.810371573789157,
+      "distance": 1.0346155582066772,
+      "longitude_speed": 1.0576494535712655,
+      "latitude_speed": -0.14139916767119504,
+      "distance_speed": 0.020047283551371097
     },
     {
       "date": {
@@ -1617,12 +1628,12 @@
       "body_name": "Venus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 233.7127325,
-      "latitude": 3.2182787,
-      "distance": 0.709614936,
-      "longitude_speed": 1.0474612,
-      "latitude_speed": -0.0000295,
-      "distance_speed": 0.007589226
+      "longitude": 233.71272979426863,
+      "latitude": 3.218278658902233,
+      "distance": 0.7096149165307609,
+      "longitude_speed": 1.047460910498847,
+      "latitude_speed": -0.000022374064052776937,
+      "distance_speed": 0.007588354195680111
     },
     {
       "date": {
@@ -1636,12 +1647,12 @@
       "body_name": "Mars",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 5.4691969,
-      "latitude": -0.1008821,
-      "distance": 1.175064356,
-      "longitude_speed": 0.638644,
-      "latitude_speed": 0.0233613,
-      "distance_speed": 0.008686185
+      "longitude": 5.469195206438983,
+      "latitude": -0.10088219201467906,
+      "distance": 1.1750643332815232,
+      "longitude_speed": 0.638643775631018,
+      "latitude_speed": 0.0233604366000249,
+      "distance_speed": 0.008686014314660876
     },
     {
       "date": {
@@ -1655,12 +1666,12 @@
       "body_name": "Jupiter",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 155.6896616,
-      "latitude": 1.0591877,
-      "distance": 4.736457038,
-      "longitude_speed": -0.0337808,
-      "latitude_speed": 0.0043587,
-      "distance_speed": -0.012975852
+      "longitude": 155.689661667482,
+      "latitude": 1.0591876898218404,
+      "distance": 4.7364570713977105,
+      "longitude_speed": -0.033780969320505214,
+      "latitude_speed": 0.004355001103283907,
+      "distance_speed": -0.01297111675549264
     },
     {
       "date": {
@@ -1674,12 +1685,12 @@
       "body_name": "Saturn",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 307.7856281,
-      "latitude": -0.6425481,
-      "distance": 10.790490556,
-      "longitude_speed": 0.110793,
-      "latitude_speed": -0.0007225,
-      "distance_speed": 0.007596937
+      "longitude": 307.7856277856405,
+      "latitude": -0.6425481056390991,
+      "distance": 10.790490536181913,
+      "longitude_speed": 0.11079292275271702,
+      "latitude_speed": -0.000715502391970252,
+      "distance_speed": 0.007580079875547485
     },
     {
       "date": {
@@ -1693,12 +1704,12 @@
       "body_name": "Uranus",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 175.5451599,
-      "latitude": 0.7764799,
-      "distance": 18.004926024,
-      "longitude_speed": -0.0011604,
-      "latitude_speed": 0.000695,
-      "distance_speed": -0.016677225
+      "longitude": 175.54515991010913,
+      "latitude": 0.776479883683375,
+      "distance": 18.00492606758782,
+      "longitude_speed": -0.0011605150119880219,
+      "latitude_speed": 0.0006942961675071369,
+      "distance_speed": -0.01666917615954563
     },
     {
       "date": {
@@ -1712,12 +1723,12 @@
       "body_name": "Neptune",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 55.8971979,
-      "latitude": -1.7478691,
-      "distance": 29.109114802,
-      "longitude_speed": -0.0183013,
-      "latitude_speed": 0.000788,
-      "distance_speed": 0.012173832
+      "longitude": 55.89719797320794,
+      "latitude": -1.7478690851751046,
+      "distance": 29.10911477068757,
+      "longitude_speed": -0.018301419012423464,
+      "latitude_speed": 0.0007807307504059718,
+      "distance_speed": 0.012210484794785667
     },
     {
       "date": {
@@ -1731,12 +1742,12 @@
       "body_name": "Pluto",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 338.8062959,
-      "latitude": -12.9448611,
-      "distance": 42.159225955,
-      "longitude_speed": 0.0162212,
-      "latitude_speed": 0.0038572,
-      "distance_speed": 0.015109698
+      "longitude": 338.80629583016736,
+      "latitude": -12.944861079815968,
+      "distance": 42.1592259156893,
+      "longitude_speed": 0.016219299617583796,
+      "latitude_speed": 0.0038604012568222252,
+      "distance_speed": 0.015072030594990567
     },
     {
       "date": {
@@ -1750,10 +1761,10 @@
       "body_name": "mean Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 218.6520171,
+      "longitude": 218.65201725387556,
       "latitude": 0.0,
-      "distance": 0.002569555,
-      "longitude_speed": -0.0529572,
+      "distance": 0.0025695552897999903,
+      "longitude_speed": -0.05295725949553635,
       "latitude_speed": 0.0,
       "distance_speed": 0.0
     },
@@ -1769,12 +1780,12 @@
       "body_name": "true Node",
       "flags": 260,
       "flags_desc": "MOSEPH|SPEED",
-      "longitude": 219.6371003,
+      "longitude": 219.63710354891367,
       "latitude": 0.0,
-      "distance": 0.002679162,
-      "longitude_speed": -0.152609,
+      "distance": 0.002679161794351144,
+      "longitude_speed": -0.15258755067770063,
       "latitude_speed": 0.0,
-      "distance_speed": -0.000006596
+      "distance_speed": -0.000006595132071176504
     },
     {
       "date": {
@@ -1794,672 +1805,672 @@
       "jd_label": "J2000",
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "ayanamsa_value": 24.7364111,
+      "ayanamsa_value": 24.73641113378253,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 255.1228045,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 255.12280449619868,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160685166
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "ayanamsa_value": 24.7364111,
+      "ayanamsa_value": 24.73641113378253,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 192.5569554,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 192.55695541611288,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292528782
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "ayanamsa_value": 23.8532035,
+      "ayanamsa_value": 23.853203493056615,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 256.0060121,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 256.0060121369246,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160116732
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "ayanamsa_value": 23.8532035,
+      "ayanamsa_value": 23.853203493056615,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 193.4401631,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 193.4401630568388,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292471939
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "ayanamsa_value": 22.4069022,
+      "ayanamsa_value": 22.406902179672645,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 257.4523135,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 257.45231345030857,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160116732
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "ayanamsa_value": 22.4069022,
+      "ayanamsa_value": 22.406902179672645,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 194.8864644,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 194.88646437022277,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292471939
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "ayanamsa_value": 23.7563512,
+      "ayanamsa_value": 23.756351179672638,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 256.1028645,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 256.1028644503086,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160116732
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "ayanamsa_value": 23.7563512,
+      "ayanamsa_value": 23.756351179672638,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 193.5370154,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 193.53701537022278,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292471939
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "ayanamsa_value": 22.4749142,
+      "ayanamsa_value": 22.474914167154314,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 257.3843015,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 257.3843014628269,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160116732
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "ayanamsa_value": 22.4749142,
+      "ayanamsa_value": 22.474914167154314,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 194.8184524,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 194.8184523827411,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292471939
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "ayanamsa_value": 22.7582482,
+      "ayanamsa_value": 22.75824816715434,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 257.1009675,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 257.1009674628269,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449160116732
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "ayanamsa_value": 22.7582482,
+      "ayanamsa_value": 22.75824816715434,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 194.5351184,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 194.53511838274108,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292471939
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "ayanamsa_value": 27.811864,
+      "ayanamsa_value": 27.811864050582503,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 252.0473516,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 252.0473515793987,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449162958903
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "ayanamsa_value": 27.811864,
+      "ayanamsa_value": 27.811864050582503,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 189.4815025,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 189.4815024993129,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292756156
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "ayanamsa_value": 20.8911709,
+      "ayanamsa_value": 20.891170912222695,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 258.9680447,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 258.9680447177585,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.01934491612536
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "ayanamsa_value": 20.8911709,
+      "ayanamsa_value": 20.891170912222695,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 196.4021956,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 196.40219563767272,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292585626
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "ayanamsa_value": 23.8360769,
+      "ayanamsa_value": 23.83607689352721,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 256.0231387,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0192465
+      "longitude": 256.02313873645403,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0192464574121776
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "ayanamsa_value": 23.8360769,
+      "ayanamsa_value": 23.83607689352721,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 193.4572897,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1028628
+      "longitude": 193.4572896563682,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102862833872443
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "ayanamsa_value": 20.0413257,
+      "ayanamsa_value": 20.041325691614393,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 259.8178899,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0194447
+      "longitude": 259.8178899383668,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.019444711511537
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "ayanamsa_value": 20.0413257,
+      "ayanamsa_value": 20.041325691614393,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 197.2520409,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1030611
+      "longitude": 197.25204085828102,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.103061087971803
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "ayanamsa_value": 22.7231783,
+      "ayanamsa_value": 22.723178296234753,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 257.1360373,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0192956
+      "longitude": 257.13603733374646,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0192956015036405
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "ayanamsa_value": 22.7231783,
+      "ayanamsa_value": 22.723178296234753,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 194.5701883,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.102912
+      "longitude": 194.57018825366066,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102911977963906
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "ayanamsa_value": 20.0353311,
+      "ayanamsa_value": 20.035336580967428,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 259.8238846,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193189
+      "longitude": 259.8238790490138,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193189320322606
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "ayanamsa_value": 20.0353311,
+      "ayanamsa_value": 20.035336580967428,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 197.2580355,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029353
+      "longitude": 197.25802996892799,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102935308492526
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "ayanamsa_value": 20.2438993,
+      "ayanamsa_value": 20.244428183036323,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 259.6153163,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 259.6147874469449,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449162958903
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "ayanamsa_value": 20.2438993,
+      "ayanamsa_value": 20.244428183036323,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 197.0494672,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 197.0489383668591,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292756156
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "ayanamsa_value": 19.9890706,
+      "ayanamsa_value": 19.989070554277564,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 259.8701451,
-      "latitude": 0.0002347,
-      "longitude_speed": 1.0193449
+      "longitude": 259.87014507570365,
+      "latitude": 0.00023467660834620405,
+      "longitude_speed": 1.0193449161822035
     },
     {
       "jd": 2451544.5,
       "jd_label": "J2000",
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "ayanamsa_value": 19.9890706,
+      "ayanamsa_value": 19.989070554277564,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 197.304296,
-      "latitude": 5.2313844,
-      "longitude_speed": 12.1029613
+      "longitude": 197.30429599561785,
+      "latitude": 5.231384391727493,
+      "longitude_speed": 12.102961292642469
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "ayanamsa_value": 25.0773761,
+      "ayanamsa_value": 25.07737605226553,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 335.2907215,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 335.2907215252736,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597956201
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "ayanamsa_value": 25.0773761,
+      "ayanamsa_value": 25.07737605226553,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 103.2110781,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 103.2110778614686,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044251102
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "ayanamsa_value": 24.1941684,
+      "ayanamsa_value": 24.194168408271178,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.1739292,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 336.173929169268,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597387767
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "ayanamsa_value": 24.1941684,
+      "ayanamsa_value": 24.194168408271178,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.0942858,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 104.09428550546295,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044194258
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "ayanamsa_value": 22.7478671,
+      "ayanamsa_value": 22.747867122011126,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.6202305,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 337.62023045552803,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597956201
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "ayanamsa_value": 22.7478671,
+      "ayanamsa_value": 22.747867122011126,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.540587,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 105.540586791723,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044251102
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "ayanamsa_value": 24.0973161,
+      "ayanamsa_value": 24.09731612201112,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.2707815,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 336.27078145552804,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597956201
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "ayanamsa_value": 24.0973161,
+      "ayanamsa_value": 24.09731612201112,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.191138,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 104.19113779172301,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044251102
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "ayanamsa_value": 22.8158791,
+      "ayanamsa_value": 22.815879109492794,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.5522185,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 337.55221846804636,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597956201
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "ayanamsa_value": 22.8158791,
+      "ayanamsa_value": 22.815879109492794,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.4725751,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 105.47257480424133,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044251102
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "ayanamsa_value": 23.0992131,
+      "ayanamsa_value": 23.09921310949282,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.2688845,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 337.26888446804634,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191597956201
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "ayanamsa_value": 23.0992131,
+      "ayanamsa_value": 23.09921310949282,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.1892411,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 105.18924080424131,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044251102
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "ayanamsa_value": 28.1528265,
+      "ayanamsa_value": 28.15282656674496,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 332.2152711,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 332.2152710107942,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191600798372
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "ayanamsa_value": 28.1528265,
+      "ayanamsa_value": 28.15282656674496,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 100.1356276,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 100.13562734698917,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044535319
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "ayanamsa_value": 21.2321347,
+      "ayanamsa_value": 21.232134708563972,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.1359629,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 339.1359628689752,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191598524636
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "ayanamsa_value": 21.2321347,
+      "ayanamsa_value": 21.232134708563972,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.0563195,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 107.05631920517015,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044307945
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "ayanamsa_value": 24.1833429,
+      "ayanamsa_value": 24.18334291690054,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 336.1847547,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9931799
+      "longitude": 336.1847546606386,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9931798962272236
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "ayanamsa_value": 24.1833429,
+      "ayanamsa_value": 24.18334291690054,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 104.1051112,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327073
+      "longitude": 104.10511099683359,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032706780682705
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "ayanamsa_value": 20.3767256,
+      "ayanamsa_value": 20.376725598087756,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.991372,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932517
+      "longitude": 339.9913719794514,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932516401820006
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "ayanamsa_value": 20.3767256,
+      "ayanamsa_value": 20.376725598087756,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.9117286,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327792
+      "longitude": 107.91172831564637,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032778524637482
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "ayanamsa_value": 23.0629976,
+      "ayanamsa_value": 23.062997622062976,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 337.3051,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932963
+      "longitude": 337.3050999554762,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932962887548396
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "ayanamsa_value": 23.0629976,
+      "ayanamsa_value": 23.062997622062976,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 105.2254565,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0328237
+      "longitude": 105.22545629167115,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032823173210321
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "ayanamsa_value": 20.3974264,
+      "ayanamsa_value": 20.397431882653944,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.9706712,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9931144
+      "longitude": 339.9706656948852,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9931143737846408
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "ayanamsa_value": 20.3974264,
+      "ayanamsa_value": 20.397431882653944,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.8910278,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0326419
+      "longitude": 107.89102203108018,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032641258240123
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "ayanamsa_value": 20.5848614,
+      "ayanamsa_value": 20.585390298903047,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 339.7832362,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 339.7827072786361,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.9932191600798372
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "ayanamsa_value": 20.5848614,
+      "ayanamsa_value": 20.585390298903047,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.7035927,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 107.70306361483108,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044535319
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "ayanamsa_value": 20.3300345,
+      "ayanamsa_value": 20.33003448315888,
       "body": 0,
       "body_name": "Sun",
-      "longitude": 340.0380631,
-      "latitude": 0.0001011,
-      "longitude_speed": 0.9932192
+      "longitude": 340.0380630943803,
+      "latitude": 0.00010108831726400378,
+      "longitude_speed": 0.993219159909307
     },
     {
       "jd": 2460390.0,
       "jd_label": "2024-03-20",
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "ayanamsa_value": 20.3300345,
+      "ayanamsa_value": 20.33003448315888,
       "body": 1,
       "body_name": "Moon",
-      "longitude": 107.9584197,
-      "latitude": 4.8640918,
-      "longitude_speed": 12.0327466
+      "longitude": 107.95841943057525,
+      "latitude": 4.864091845931981,
+      "longitude_speed": 12.032746044364789
     }
   ],
   "ayanamsa_values": [
@@ -2473,7 +2484,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 24.7364111
+      "value": 24.73641113378253
     },
     {
       "date": {
@@ -2485,7 +2496,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 23.8532035
+      "value": 23.853203493056615
     },
     {
       "date": {
@@ -2497,7 +2508,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 22.4069022
+      "value": 22.406902179672645
     },
     {
       "date": {
@@ -2509,7 +2520,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 23.7563512
+      "value": 23.756351179672638
     },
     {
       "date": {
@@ -2521,7 +2532,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 22.4749142
+      "value": 22.474914167154314
     },
     {
       "date": {
@@ -2533,7 +2544,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 22.7582482
+      "value": 22.75824816715434
     },
     {
       "date": {
@@ -2545,7 +2556,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.811864
+      "value": 27.811864050582503
     },
     {
       "date": {
@@ -2557,7 +2568,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 20.8911709
+      "value": 20.891170912222695
     },
     {
       "date": {
@@ -2569,7 +2580,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 23.8360769
+      "value": 23.83607689352721
     },
     {
       "date": {
@@ -2581,7 +2592,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 20.0413257
+      "value": 20.041325691614393
     },
     {
       "date": {
@@ -2593,7 +2604,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 22.7231783
+      "value": 22.723178296234753
     },
     {
       "date": {
@@ -2605,7 +2616,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 20.0353311
+      "value": 20.035336580967428
     },
     {
       "date": {
@@ -2617,7 +2628,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.2438993
+      "value": 20.244428183036323
     },
     {
       "date": {
@@ -2629,7 +2640,7 @@
       "jd": 2451544.5,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.9890706
+      "value": 19.989070554277564
     },
     {
       "date": {
@@ -2641,7 +2652,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 24.7364301
+      "value": 24.736430126755206
     },
     {
       "date": {
@@ -2653,7 +2664,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 23.8532225
+      "value": 23.853222486029065
     },
     {
       "date": {
@@ -2665,7 +2676,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 22.4069212
+      "value": 22.406921172646744
     },
     {
       "date": {
@@ -2677,7 +2688,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 23.7563702
+      "value": 23.756370172646736
     },
     {
       "date": {
@@ -2689,7 +2700,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 22.4749332
+      "value": 22.474933160128412
     },
     {
       "date": {
@@ -2701,7 +2712,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 22.7582672
+      "value": 22.758267160128437
     },
     {
       "date": {
@@ -2713,7 +2724,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.811883
+      "value": 27.811883043423304
     },
     {
       "date": {
@@ -2725,7 +2736,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 20.8911899
+      "value": 20.891189905134834
     },
     {
       "date": {
@@ -2737,7 +2748,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 23.8361452
+      "value": 23.836145181993427
     },
     {
       "date": {
@@ -2749,7 +2760,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 20.0412947
+      "value": 20.041294736321813
     },
     {
       "date": {
@@ -2761,7 +2772,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 22.7232217
+      "value": 22.723221747008264
     },
     {
       "date": {
@@ -2773,7 +2784,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 20.0353633
+      "value": 20.035368802100745
     },
     {
       "date": {
@@ -2785,7 +2796,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.2439183
+      "value": 20.244447175854727
     },
     {
       "date": {
@@ -2797,7 +2808,7 @@
       "jd": 2451545.0,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.9890895
+      "value": 19.98908954719715
     },
     {
       "date": {
@@ -2809,7 +2820,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 24.5269915
+      "value": 24.5269914925816
     },
     {
       "date": {
@@ -2821,7 +2832,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 23.6437839
+      "value": 23.64378385409708
     },
     {
       "date": {
@@ -2833,7 +2844,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 22.1974825
+      "value": 22.197482521947563
     },
     {
       "date": {
@@ -2845,7 +2856,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 23.5469315
+      "value": 23.546931521947556
     },
     {
       "date": {
@@ -2857,7 +2868,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 22.2654945
+      "value": 22.26549450942923
     },
     {
       "date": {
@@ -2869,7 +2880,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 22.5488285
+      "value": 22.548828509429256
     },
     {
       "date": {
@@ -2881,7 +2892,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.6024458
+      "value": 27.602445827063605
     },
     {
       "date": {
@@ -2893,7 +2904,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 20.6817519
+      "value": 20.68175191368948
     },
     {
       "date": {
@@ -2905,7 +2916,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 23.626923
+      "value": 23.62692302738941
     },
     {
       "date": {
@@ -2917,7 +2928,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 19.8313387
+      "value": 19.831338698892807
     },
     {
       "date": {
@@ -2929,7 +2940,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 22.5136192
+      "value": 22.513619241392576
     },
     {
       "date": {
@@ -2941,7 +2952,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 19.8166838
+      "value": 19.816689265176763
     },
     {
       "date": {
@@ -2953,7 +2964,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.0344813
+      "value": 20.035010202982505
     },
     {
       "date": {
@@ -2965,7 +2976,7 @@
       "jd": 2446066.5,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.7796515
+      "value": 19.779651476012134
     },
     {
       "date": {
@@ -2977,7 +2988,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 24.6105109
+      "value": 24.610510943631624
     },
     {
       "date": {
@@ -2989,7 +3000,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 23.7273033
+      "value": 23.727303304312926
     },
     {
       "date": {
@@ -3001,7 +3012,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 22.281002
+      "value": 22.281001979160436
     },
     {
       "date": {
@@ -3013,7 +3024,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 23.630451
+      "value": 23.63045097916043
     },
     {
       "date": {
@@ -3025,7 +3036,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 22.349014
+      "value": 22.349013966642104
     },
     {
       "date": {
@@ -3037,7 +3048,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 22.632348
+      "value": 22.63234796664213
     },
     {
       "date": {
@@ -3049,7 +3060,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.6859647
+      "value": 27.685964768859577
     },
     {
       "date": {
@@ -3061,7 +3072,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 20.7652711
+      "value": 20.76527113569702
     },
     {
       "date": {
@@ -3073,7 +3084,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 23.7144546
+      "value": 23.714454563305992
     },
     {
       "date": {
@@ -3085,7 +3096,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 19.9116968
+      "value": 19.91169676216927
     },
     {
       "date": {
@@ -3097,7 +3108,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 22.5880913
+      "value": 22.588091291150732
     },
     {
       "date": {
@@ -3109,7 +3120,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 19.91534
+      "value": 19.915345497934794
     },
     {
       "date": {
@@ -3121,7 +3132,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.1180002
+      "value": 20.118529056650033
     },
     {
       "date": {
@@ -3133,7 +3144,7 @@
       "jd": 2448058.2708333335,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.8631707
+      "value": 19.863170726801542
     },
     {
       "date": {
@@ -3145,7 +3156,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 25.0773761
+      "value": 25.07737605226553
     },
     {
       "date": {
@@ -3157,7 +3168,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 24.1941684
+      "value": 24.194168408271178
     },
     {
       "date": {
@@ -3169,7 +3180,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 22.7478671
+      "value": 22.747867122011126
     },
     {
       "date": {
@@ -3181,7 +3192,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 24.0973161
+      "value": 24.09731612201112
     },
     {
       "date": {
@@ -3193,7 +3204,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 22.8158791
+      "value": 22.815879109492794
     },
     {
       "date": {
@@ -3205,7 +3216,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 23.0992131
+      "value": 23.09921310949282
     },
     {
       "date": {
@@ -3217,7 +3228,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 28.1528265
+      "value": 28.15282656674496
     },
     {
       "date": {
@@ -3229,7 +3240,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 21.2321347
+      "value": 21.232134708563972
     },
     {
       "date": {
@@ -3241,7 +3252,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 24.1833429
+      "value": 24.18334291690054
     },
     {
       "date": {
@@ -3253,7 +3264,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 20.3767256
+      "value": 20.376725598087756
     },
     {
       "date": {
@@ -3265,7 +3276,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 23.0629976
+      "value": 23.062997622062976
     },
     {
       "date": {
@@ -3277,7 +3288,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 20.3974264
+      "value": 20.397431882653944
     },
     {
       "date": {
@@ -3289,7 +3300,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.5848614
+      "value": 20.585390298903047
     },
     {
       "date": {
@@ -3301,7 +3312,7 @@
       "jd": 2460390.0,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 20.3300345
+      "value": 20.33003448315888
     },
     {
       "date": {
@@ -3313,7 +3324,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 24.0050448
+      "value": 24.00504484198919
     },
     {
       "date": {
@@ -3325,7 +3336,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 23.1218372
+      "value": 23.12183720981226
     },
     {
       "date": {
@@ -3337,7 +3348,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 21.6755358
+      "value": 21.67553582435666
     },
     {
       "date": {
@@ -3349,7 +3360,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 23.0249848
+      "value": 23.024984824356654
     },
     {
       "date": {
@@ -3361,7 +3372,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 21.7435478
+      "value": 21.74354781183833
     },
     {
       "date": {
@@ -3373,7 +3384,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 22.0268818
+      "value": 22.026881811838354
     },
     {
       "date": {
@@ -3385,7 +3396,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 27.0805025
+      "value": 27.080502476262172
     },
     {
       "date": {
@@ -3397,7 +3408,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 20.1598067
+      "value": 20.159806690771536
     },
     {
       "date": {
@@ -3409,7 +3420,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 23.1040112
+      "value": 23.10401115031569
     },
     {
       "date": {
@@ -3421,7 +3432,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 19.3103388
+      "value": 19.310338777783063
     },
     {
       "date": {
@@ -3433,7 +3444,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 21.9806415
+      "value": 21.98064147932799
     },
     {
       "date": {
@@ -3445,7 +3456,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 19.2809116
+      "value": 19.280917070610503
     },
     {
       "date": {
@@ -3457,7 +3468,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 19.5125386
+      "value": 19.51306744413036
     },
     {
       "date": {
@@ -3469,7 +3480,7 @@
       "jd": 2432412.5,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 19.2577061
+      "value": 19.25770606221825
     },
     {
       "date": {
@@ -3481,7 +3492,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 0,
       "ayanamsa_name": "Fagan-Bradley",
-      "value": 25.456013
+      "value": 25.45601302856049
     },
     {
       "date": {
@@ -3493,7 +3504,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 1,
       "ayanamsa_name": "Lahiri",
-      "value": 24.5728054
+      "value": 24.57280538145703
     },
     {
       "date": {
@@ -3505,7 +3516,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 3,
       "ayanamsa_name": "Raman",
-      "value": 23.1265041
+      "value": 23.12650412061423
     },
     {
       "date": {
@@ -3517,7 +3528,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 5,
       "ayanamsa_name": "Krishnamurti",
-      "value": 24.4759531
+      "value": 24.47595312061422
     },
     {
       "date": {
@@ -3529,7 +3540,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 7,
       "ayanamsa_name": "Yukteshwar",
-      "value": 23.1945161
+      "value": 23.194516108095897
     },
     {
       "date": {
@@ -3541,7 +3552,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 8,
       "ayanamsa_name": "JN Bhasin",
-      "value": 23.4778501
+      "value": 23.47785010809592
     },
     {
       "date": {
@@ -3553,7 +3564,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 2,
       "ayanamsa_name": "DeLuce",
-      "value": 28.5314607
+      "value": 28.531460723862935
     },
     {
       "date": {
@@ -3565,7 +3576,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 23,
       "ayanamsa_name": "Aryabhata",
-      "value": 21.6107703
+      "value": 21.610770322573714
     },
     {
       "date": {
@@ -3577,7 +3588,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 27,
       "ayanamsa_name": "True Citra",
-      "value": 24.5550673
+      "value": 24.555067287742347
     },
     {
       "date": {
@@ -3589,7 +3600,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 28,
       "ayanamsa_name": "True Revati",
-      "value": 20.7625613
+      "value": 20.762561263296035
     },
     {
       "date": {
@@ -3601,7 +3612,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 29,
       "ayanamsa_name": "True Pushya",
-      "value": 23.4433892
+      "value": 23.44338924584018
     },
     {
       "date": {
@@ -3613,7 +3624,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 36,
       "ayanamsa_name": "GalCent Mula Wilhelm",
-      "value": 20.7864542
+      "value": 20.786459789041928
     },
     {
       "date": {
@@ -3625,7 +3636,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 15,
       "ayanamsa_name": "Hipparchos",
-      "value": 20.9634951
+      "value": 20.96402400309107
     },
     {
       "date": {
@@ -3637,7 +3648,7 @@
       "jd": 2470172.4995833333,
       "ayanamsa_id": 16,
       "ayanamsa_name": "Sassanian",
-      "value": 20.7086702
+      "value": 20.70867024918259
     }
   ],
   "ayanamsa_names": [
@@ -10720,9 +10731,9 @@
         "alt": 0.0,
         "name": "Washington DC"
       },
-      "longitude": 280.3706996,
-      "latitude": -0.001472,
-      "distance": 0.983331637
+      "longitude": 280.3706996730862,
+      "latitude": -0.0014719773473031304,
+      "distance": 0.9833316355345418
     },
     {
       "jd": 2451545.0,
@@ -10734,9 +10745,9 @@
         "alt": 0.0,
         "name": "Washington DC"
       },
-      "longitude": 223.7511518,
-      "latitude": 4.5799986,
-      "distance": 0.00266439
+      "longitude": 223.75114452335978,
+      "latitude": 4.580017890180408,
+      "distance": 0.002664388381498493
     },
     {
       "jd": 2451545.0,
@@ -10748,9 +10759,9 @@
         "alt": 0.0,
         "name": "New Delhi"
       },
-      "longitude": 280.3667206,
-      "latitude": -0.0009191,
-      "distance": 0.98332747
+      "longitude": 280.3667206203096,
+      "latitude": -0.000919141559405445,
+      "distance": 0.9833274704304685
     },
     {
       "jd": 2451545.0,
@@ -10762,9 +10773,9 @@
         "alt": 0.0,
         "name": "New Delhi"
       },
-      "longitude": 222.88364,
-      "latitude": 4.7069196,
-      "distance": 0.002720086
+      "longitude": 222.88364567084324,
+      "latitude": 4.7068970292447885,
+      "distance": 0.0027200854590726854
     },
     {
       "jd": 2451545.0,
@@ -10776,9 +10787,9 @@
         "alt": 0.0,
         "name": "London"
       },
-      "longitude": 280.3688149,
-      "latitude": -0.0021536,
-      "distance": 0.983316174
+      "longitude": 280.36881491946025,
+      "latitude": -0.0021536019164544785,
+      "distance": 0.9833161725901648
     },
     {
       "jd": 2451545.0,
@@ -10790,9 +10801,9 @@
         "alt": 0.0,
         "name": "London"
       },
-      "longitude": 223.0856295,
-      "latitude": 4.3088432,
-      "distance": 0.002682702
+      "longitude": 223.08562554730656,
+      "latitude": 4.308849303538768,
+      "distance": 0.002682700216568485
     },
     {
       "jd": 2451545.0,
@@ -10804,9 +10815,9 @@
         "alt": 0.0,
         "name": "Sydney"
       },
-      "longitude": 280.3679905,
-      "latitude": 0.0022657,
-      "distance": 0.983346753
+      "longitude": 280.36799041954725,
+      "latitude": 0.002265679167245178,
+      "distance": 0.9833467535188065
     },
     {
       "jd": 2451545.0,
@@ -10818,9 +10829,9 @@
         "alt": 0.0,
         "name": "Sydney"
       },
-      "longitude": 223.4926625,
-      "latitude": 5.8638446,
-      "distance": 0.002716089
+      "longitude": 223.49267013568976,
+      "latitude": 5.8638236494169425,
+      "distance": 0.0027160902448923516
     }
   ],
   "equatorial": [

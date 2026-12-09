@@ -4,8 +4,16 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
-Engine pin is now `c45fd26` (swisseph-rs v0.3.0, Swiss Ephemeris 2.10.04
-port). The 0.3.0 delta-T change (`StephensonEtc2020 = 6`, new default) is
+Engine pin is now `b47e1b6` (swisseph-rs v0.4.0, Swiss Ephemeris SE3 3.00
+port; swisseph-ffi 0.4.0). The 0.4.0 delta is folded in below: `SweConfig` /
+`EphemerisConfig` lost the leap-second fields, `PrecessionModel::VondrakOwen
+= 12` is new and the default, `RiseSetFlags::ASTROLOGICAL_RISING` is new,
+`Error::InvalidPrecessionModel` is new (FFI: `InvalidArg`), and the
+`embedded-ephe` cargo feature (forwarded by swisseph-ffi) compiles in
+sepl_12/18.se3. Swiss/JPL requests no longer fall back to Moshier — they
+return `EphemerisNotAvailable` / `BeyondEphemerisLimits`. The doc-hidden
+`EphemerisConfig.se2_semantics` (2.10.04 switches for upstream's own goldens)
+is not exposed over FFI and not mapped. Earlier: the 0.3.0 delta-T change (`StephensonEtc2020 = 6`, new default) is
 folded in below; the C ABI is unchanged from the base rev except
 `swisseph_version()` now reports `CARGO_PKG_VERSION`. Core-only 0.3.0
 additions not exposed over FFI (`split_degrees_for_mode`,
@@ -187,8 +195,9 @@ pub struct FileData {
 pub enum PrecessionModel {
     IAU1976 = 1, Laskar1986 = 2, WillEpsLask = 3, Williams1994 = 4, Simon1994 = 5,
     IAU2000 = 6, Bretagnon2003 = 7, IAU2006 = 8, Vondrak2011 = 9, Owen1990 = 10,
-    Newcomb = 11,
-}
+    Newcomb = 11, VondrakOwen = 12, // 12: Vondrák 2011 in 0..4000, Owen 1990 outside
+}                                   // -200..4200, linear blend between (SE3 default)
+impl TryFrom<i32> for PrecessionModel { type Error = crate::Error; fn try_from(v: i32) -> Result<Self, Self::Error>; }
 
 #[repr(i32)]
 pub enum NutationModel {
@@ -231,7 +240,7 @@ pub struct AstroModels {
     pub sidereal_time: SiderealTimeModel,
 }
 impl Default for AstroModels {
-    // delta_t: StephensonEtc2020, prec_longterm/prec_shortterm: Vondrak2011,
+    // delta_t: StephensonEtc2020, prec_longterm/prec_shortterm: VondrakOwen,
     // nutation: IAU2000B, bias: IAU2006, jplhor_mode: LongAgreement,
     // jplhora_mode: V3, sidereal_time: Longterm
     fn default() -> Self;
@@ -393,6 +402,7 @@ pub struct RiseSetFlags: u32 {
     const FORCE_SLOW        = 32768;
     // combo:
     const HINDU_RISING = DISC_CENTER | NO_REFRACTION | GEOCTR_NO_ECL_LAT;
+    const ASTROLOGICAL_RISING = DISC_CENTER | NO_REFRACTION; // 768, C (SE3) SE_BIT_ASTROLOGICAL_RISING
 }
 
 pub struct SplitDegFlags: u32 {
@@ -461,8 +471,6 @@ pub struct EphemerisConfig {
     pub astro_models: AstroModels,
     pub tidal_acceleration: Option<f64>,        // None = auto-derive from ephemeris DE number
     pub delta_t_userdef: Option<f64>,           // days; bypasses all Delta T models when Some
-    pub extra_leap_seconds: Vec<i32>,
-    pub leap_seconds_file: Option<PathBuf>,
     pub asteroid_numbers: Vec<i32>,             // MPC numbers whose .se1 files to open
     pub planet_moon_numbers: Vec<i32>,          // raw ids 9401-9999 (or 9n99 COB) to open
 }
@@ -492,6 +500,8 @@ pub enum Error {
     InvalidHouseSystem(u8),
     InvalidSiderealMode(i32),
     InvalidCalendarType(i32),
+    InvalidDeltaTModel(i32),     // FFI: InvalidArg (-91)
+    InvalidPrecessionModel(i32), // FFI: InvalidArg (-91); since 0.4.0
     InvalidDate { year: i32, month: i32, day: f64 },
     EphemerisNotAvailable { body: Body, source: EphemerisSource },
     BeyondEphemerisLimits { jd_tt: f64, start: f64, end: f64 },
@@ -534,10 +544,11 @@ impl Ephemeris {
         &self, flags: CalcFlags, config: &'a EphemerisConfig,
     ) -> std::borrow::Cow<'a, EphemerisConfig>;
     // Resolves per-call effective config when flags request a different ephemeris
-    // source than configured; clamps to what's actually loaded (Jpl→Swiss→Moshier
-    // fallback cascade) and adjusts tidal_acceleration accordingly.
+    // source than configured; clamps to what's actually loaded and adjusts
+    // tidal_acceleration accordingly. Since 0.4.0 (SE3) an unavailable Swiss/JPL
+    // source is an error at calc time, not a silent Moshier fallback.
 
-    pub fn leap_seconds(&self) -> &[i32];
+    pub fn leap_seconds(&self) -> &'static [i32]; // built-in table only since 0.4.0
 }
 
 impl DeltaT for Ephemeris {
@@ -1719,7 +1730,6 @@ pub struct SweConfig {
     pub ephemeris_source: i32,            // 0=Moshier, 1=Swiss, 2=Jpl
     pub ephe_path: *const c_char,         // NULL = none
     pub jpl_filename: *const c_char,      // NULL = default
-    pub leap_seconds_file: *const c_char, // NULL = built-in table
 
     pub has_sidereal: bool,
     pub sid_mode: i32,
@@ -1738,10 +1748,8 @@ pub struct SweConfig {
     pub asteroid_numbers_len: usize,
     pub planet_moon_numbers: *const i32,
     pub planet_moon_numbers_len: usize,
-    pub extra_leap_seconds: *const i32,
-    pub extra_leap_seconds_len: usize,
 
-    pub astro_model_prec_longterm: i32,     // 0 = library default
+    pub astro_model_prec_longterm: i32,     // 0 = library default (12, VondrakOwen)
     pub astro_model_prec_shortterm: i32,
     pub astro_model_nutation: i32,
     pub astro_model_bias: i32,
@@ -1752,7 +1760,7 @@ pub struct SweConfig {
 }
 ```
 Raw values accepted by the `astro_model_*` fields (mirror the Rust enum discriminants in the Types section above):
-`prec_longterm`/`_shortterm`: 1=IAU1976..11=Newcomb; `nutation`: 1=IAU1980..5=Woolard;
+`prec_longterm`/`_shortterm`: 1=IAU1976..12=VondrakOwen; `nutation`: 1=IAU1980..5=Woolard;
 `bias`: 1=None,2=IAU2000,3=IAU2006; `jplhor`: 1=LongAgreement; `jplhora`: 1=V1,2=V2,3=V3;
 `sidereal_time`: 1=IAU1976,2=IAU2006,3=IersConv2010,4=Longterm;
 `delta_t`: 1=StephensonMorrison1984..6=StephensonEtc2020.

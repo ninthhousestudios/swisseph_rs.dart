@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'dart:io' show Platform;
+import 'dart:io' show Directory, Platform;
 
 import 'package:swisseph_rs/swisseph_rs.dart';
 import 'package:test/test.dart';
@@ -37,6 +37,40 @@ void main() {
           ),
         ),
         throwsA(isA<FileNotFoundException>()),
+      );
+    });
+
+    // The engine is built without embedded-ephe unless the consuming app
+    // opts in (hook user-define `embedded_ephe`), so a Swiss config needs an
+    // ephe path. Consumers offering Moshier/Swiss/JPL as distinct sources
+    // rely on this (swisseph-rs-dart/66).
+    test('Swiss source without ephePath is rejected (no embedded-ephe)', () {
+      expect(
+        () => Ephemeris(
+          const EphemerisConfig(ephemerisSource: EphemerisSource.swiss),
+        ),
+        throwsA(isA<FileFormatException>()),
+      );
+    });
+
+    // SE3: a missing Swiss file is an error, not a silent Moshier fallback.
+    test('Swiss source with missing files does not fall back to Moshier', () {
+      final dir = Directory.systemTemp.createTempSync('swe_empty_ephe');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final eph = Ephemeris(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: dir.path,
+        ),
+      );
+      addTearDown(eph.close);
+      expect(
+        () => eph.calcUt(
+          const JdUt1(2451545.0),
+          Body.sun,
+          CalcFlags.speed | CalcFlags.swiEph,
+        ),
+        throwsA(isA<EphemerisNotAvailableException>()),
       );
     });
   });

@@ -17,9 +17,6 @@ Pointer<Void> marshalConfig(Arena arena, EphemerisConfig config) {
   c.ref.jplFilename = config.jplFilename != null
       ? config.jplFilename!.toNativeUtf8(allocator: arena)
       : nullptr;
-  c.ref.leapSecondsFile = config.leapSecondsFile != null
-      ? config.leapSecondsFile!.toNativeUtf8(allocator: arena)
-      : nullptr;
   c.ref.hasSidereal = config.siderealMode != null;
   var sidBits = config.siderealBits.value;
   if (config.siderealT0IsUt) sidBits |= SiderealBits.userUt.value;
@@ -55,18 +52,6 @@ Pointer<Void> marshalConfig(Arena arena, EphemerisConfig config) {
   } else {
     c.ref.planetMoonNumbers = nullptr;
     c.ref.planetMoonNumbersLen = 0;
-  }
-
-  if (config.extraLeapSeconds.isNotEmpty) {
-    final arr = arena<Int32>(config.extraLeapSeconds.length);
-    for (var i = 0; i < config.extraLeapSeconds.length; i++) {
-      arr[i] = config.extraLeapSeconds[i];
-    }
-    c.ref.extraLeapSeconds = arr;
-    c.ref.extraLeapSecondsLen = config.extraLeapSeconds.length;
-  } else {
-    c.ref.extraLeapSeconds = nullptr;
-    c.ref.extraLeapSecondsLen = 0;
   }
 
   c.ref.astroModelPrecLongterm = config.astroModels?.precLongterm.value ?? 0;

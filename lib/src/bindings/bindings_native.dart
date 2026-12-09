@@ -19,7 +19,6 @@ final class SweConfig extends Struct {
 
   external Pointer<Utf8> ephePath;
   external Pointer<Utf8> jplFilename;
-  external Pointer<Utf8> leapSecondsFile;
 
   @Bool()
   external bool hasSidereal;
@@ -50,9 +49,6 @@ final class SweConfig extends Struct {
   external Pointer<Int32> planetMoonNumbers;
   @Size()
   external int planetMoonNumbersLen;
-  external Pointer<Int32> extraLeapSeconds;
-  @Size()
-  external int extraLeapSecondsLen;
 
   @Int32()
   external int astroModelPrecLongterm;

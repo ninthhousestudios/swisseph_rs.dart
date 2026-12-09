@@ -30,12 +30,16 @@ void main(List<String> args) async {
       _ensureRustTarget(crossTarget);
     }
 
+    final embeddedEphe = _embeddedEphe(input);
+    logger.info('embedded_ephe: $embeddedEphe');
+
     final cargoArgs = [
       'build',
       '--release',
       '--manifest-path',
       '$rustDir/Cargo.toml',
       if (crossTarget != null) ...['--target', crossTarget],
+      if (embeddedEphe) ...['--features', 'embedded-ephe'],
     ];
 
     final env = <String, String>{};
@@ -86,6 +90,31 @@ void main(List<String> args) async {
 
     output.dependencies.addAll(_crateDependencies(rustDir));
   });
+}
+
+/// Whether to compile the built-in 1200–2400 CE ephemeris into the engine.
+///
+/// Opt-in via the consuming app's pubspec:
+///
+/// ```yaml
+/// hooks:
+///   user_defines:
+///     swisseph_rs:
+///       embedded_ephe: true
+/// ```
+///
+/// Off by default: it adds ~4.6 MB to the native library, and an app that
+/// offers Moshier/Swiss/JPL as distinct sources needs Swiss requests without
+/// files to fail rather than be answered from the embedded data.
+bool _embeddedEphe(BuildInput input) {
+  final value = input.userDefines['embedded_ephe'];
+  if (value is! bool?) {
+    throw FormatException(
+      'hooks.user_defines.swisseph_rs.embedded_ephe must be a bool, '
+      'got ${value.runtimeType}: $value',
+    );
+  }
+  return value ?? false;
 }
 
 /// The shim crate's inputs, as hook dependencies.

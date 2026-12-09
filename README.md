@@ -10,6 +10,10 @@ from the Rust API follow named
 (thrown exceptions instead of `Result<T, E>`, extension-type flags instead of
 bitflags, etc.).
 
+**Engine version.** swisseph_rs 0.5.x binds swisseph-rs 0.4.0, a pure-Rust
+port of Swiss Ephemeris **SE3 3.00**. Earlier releases (≤ 0.4.x) bound ports of
+C 2.10.x. SE3 changes default results; see the CHANGELOG.
+
 ## Quick start
 
 ```dart
@@ -54,8 +58,25 @@ void main() {
 - **Native + Web** — Cargo build hook compiles the Rust engine for native
   platforms. Web uses a prebuilt wasm artifact with `initializeWasm()` +
   `loadEpheFile()` for MEMFS-backed ephemeris data.
-- **Pure Moshier fallback** — works without any ephemeris files. Point
-  `ephePath` at Swiss Ephemeris data files for higher precision.
+- **Moshier without files** — `EphemerisSource.moshier` (the default) works
+  without any ephemeris files. Point `ephePath` at Swiss Ephemeris data files
+  and select `EphemerisSource.swiss` for higher precision. Since SE3 a Swiss or
+  JPL request whose files are missing fails (`EphemerisNotAvailableException`,
+  `BeyondEphemerisLimitsException`) instead of silently falling back to Moshier.
+- **Optional embedded ephemeris (native)** — the engine can compile in
+  sepl_12/18.se3 (1200–2400 CE, ~4.6 MB), so a Swiss config needs no files in
+  that range; on-disk files still win. Off by default. Opt in from your app's
+  pubspec:
+
+  ```yaml
+  hooks:
+    user_defines:
+      swisseph_rs:
+        embedded_ephe: true
+  ```
+
+  The prebuilt web wasm never includes it; web apps load files with
+  `loadEpheFile()`.
 
 ## API overview
 
@@ -141,10 +162,13 @@ dart test -t stress               # 100-isolate stress test (~30 min)
 
 The `test_oracle/` directory contains differential tests that compare
 swisseph_rs against [swisseph.dart](https://github.com/ninthhousestudios/swisseph.dart)
-(the C-based Swiss Ephemeris bindings, C 2.10.04). It is its own package:
+(the C-based Swiss Ephemeris bindings, C 2.10.04). Since 0.5.0 the engine is
+SE3 3.00, which changes results by design, so the harness is **parked**
+(package-level skip in `test_oracle/dart_test.yaml`) until an SE3 C oracle
+with Dart bindings is available. It is its own package:
 
 ```
-cd test_oracle && SWE_EPHE_PATH=../ephe dart test
+cd test_oracle && SWE_EPHE_PATH=../ephe dart test   # reports all skipped
 ```
 
 ## License

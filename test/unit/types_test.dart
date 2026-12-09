@@ -200,6 +200,13 @@ void main() {
           RiseSetFlags.geoctrNoEclLat;
       expect(RiseSetFlags.hinduRising, manual);
     });
+
+    test('astrologicalRising combo', () {
+      expect(
+        RiseSetFlags.astrologicalRising,
+        RiseSetFlags.discCenter | RiseSetFlags.noRefraction,
+      );
+    });
   });
 
   group('NodApsMethod', () {
@@ -472,8 +479,8 @@ void main() {
     test('defaults match Rust crate defaults', () {
       const m = AstroModels();
       expect(m.deltaT, DeltaTModel.stephensonEtc2020);
-      expect(m.precLongterm, PrecessionModel.vondrak2011);
-      expect(m.precShortterm, PrecessionModel.vondrak2011);
+      expect(m.precLongterm, PrecessionModel.vondrakOwen);
+      expect(m.precShortterm, PrecessionModel.vondrakOwen);
       expect(m.nutation, NutationModel.iau2000B);
       expect(m.bias, BiasModel.iau2006);
       expect(m.jplhorMode, JplHorMode.longAgreement);

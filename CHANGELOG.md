@@ -1,3 +1,56 @@
+## 0.5.0
+
+This release corresponds to Swiss Ephemeris **SE3 3.00**, via swisseph-rs
+**0.4.0** (`swisseph-ffi` pinned from `c45fd26` to the `v0.4.0` tag,
+`b47e1b6`). `engineVersion` now reports `0.4.0`. SE3 changes default results by
+design. See swisseph-rs's CHANGELOG § 0.4.0 for the full list.
+
+- **Breaking: leap-second config removed.** `EphemerisConfig.leapSecondsFile`
+  and `EphemerisConfig.extraLeapSeconds` are gone, matching the engine, which
+  now uses only its built-in leap-second table.
+
+- **New `PrecessionModel.vondrakOwen` (12), now the default.** It uses Vondrák
+  2011 between years 0 and 4000, Owen 1990 outside −200..4200, and a linear
+  blend in between. `AstroModels()` defaults both precession slots to it (was
+  `vondrak2011`). Results between 0 and 4000 CE are unchanged by this alone.
+
+- **New `RiseSetFlags.astrologicalRising`** (768): disc centre, no refraction,
+  and ecliptic latitude kept (unlike `hinduRising`).
+
+- **No more silent Moshier fallback.** A Swiss or JPL request whose files are
+  missing or out of range now throws `EphemerisNotAvailableException` or
+  `BeyondEphemerisLimitsException` instead of answering from Moshier. An
+  explicit `EphemerisSource.moshier` / `CalcFlags.mosEph` is unaffected. An
+  invalid precession model id surfaces as `InvalidArgException`, as an invalid
+  delta-T model already did.
+
+- **Results change** (SE3): apparent speeds (up to ~6e-5 °/day here); the
+  topocentric observer and Earth ellipsoid (WGS84); the Hipparchos ayanamsa
+  (−5.3e-4°); galactic-centre ayanamsas (SgrA* now ICRS, ~20 mas); the delta-T
+  table; and eclipse, rise/set, nodes/apsides and heliacal details. Swiss-file
+  Sun positions at J2000 are unchanged.
+
+- **Optional embedded ephemeris (native).** The engine can compile in
+  sepl_12/18.se3 (1200–2400 CE, ~4.6 MB; the native library grows from ~1.6 MB
+  to ~6.2 MB on linux-x64), so a Swiss config needs no `ephePath` in that
+  range. On-disk files still win. It is **off by default** so that a Swiss
+  config without files fails rather than being answered from embedded data,
+  which apps that offer Moshier/Swiss/JPL as separate choices rely on. Opt in
+  from the app's pubspec with `hooks: user_defines: swisseph_rs: embedded_ephe:
+  true`. The prebuilt web wasm is built without it (it would grow ~6×); web apps
+  keep loading files with `loadEpheFile()`.
+
+- The committed `wasm/swisseph_ffi.{js,wasm}` are rebuilt from the new pin.
+  The wasm32 `SweConfig` layout shrank from 144 to 136 bytes; it was verified
+  against the v0.4.0 header with `offsetof` asserts.
+
+- Testing: the `test_oracle/` harness (C 2.10.04 via swisseph.dart) is
+  **parked** with a package-level skip, because no SE3 oracle with Dart
+  bindings exists yet. Four cross-validation groups that SE3 moved were
+  re-recorded from the engine as regression goldens
+  (`tool/rerecord_cross_validation.dart`). SE3 has no Moshier, so no C build
+  can reproduce them.
+
 ## 0.4.0
 
 - Bumps the pinned `swisseph-ffi` revision from `f2f2045` (swisseph-rs 0.2.1) to

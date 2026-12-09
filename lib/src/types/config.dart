@@ -213,7 +213,13 @@ enum PrecessionModel {
   owen1990(10),
 
   /// Counterpart: swisseph::types::PrecessionModel::Newcomb
-  newcomb(11);
+  newcomb(11),
+
+  /// Counterpart: swisseph::types::PrecessionModel::VondrakOwen
+  ///
+  /// Vondrák 2011 between years 0 and 4000, Owen 1990 outside −200..4200,
+  /// blended linearly in between. The SE3 default.
+  vondrakOwen(12);
 
   final int value;
   const PrecessionModel(this.value);
@@ -349,8 +355,8 @@ final class AstroModels {
 
   const AstroModels({
     this.deltaT = DeltaTModel.stephensonEtc2020,
-    this.precLongterm = PrecessionModel.vondrak2011,
-    this.precShortterm = PrecessionModel.vondrak2011,
+    this.precLongterm = PrecessionModel.vondrakOwen,
+    this.precShortterm = PrecessionModel.vondrakOwen,
     this.nutation = NutationModel.iau2000B,
     this.bias = BiasModel.iau2006,
     this.jplhorMode = JplHorMode.longAgreement,
@@ -424,12 +430,6 @@ final class EphemerisConfig {
   /// When non-null (days), bypasses all Delta T models.
   final double? deltaTUserdef;
 
-  /// Counterpart: swisseph::config::EphemerisConfig::extra_leap_seconds
-  final List<int> extraLeapSeconds;
-
-  /// Counterpart: swisseph::config::EphemerisConfig::leap_seconds_file
-  final String? leapSecondsFile;
-
   /// Counterpart: swisseph::config::EphemerisConfig::asteroid_numbers
   final List<int> asteroidNumbers;
 
@@ -449,8 +449,6 @@ final class EphemerisConfig {
     this.astroModels,
     this.tidalAcceleration,
     this.deltaTUserdef,
-    this.extraLeapSeconds = const [],
-    this.leapSecondsFile,
     this.asteroidNumbers = const [],
     this.planetMoonNumbers = const [],
   });

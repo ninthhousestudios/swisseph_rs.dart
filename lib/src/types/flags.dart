@@ -230,6 +230,12 @@ extension type const RiseSetFlags(int value) {
   /// Counterpart: swisseph::flags::RiseSetFlags::HINDU_RISING
   static const hinduRising = RiseSetFlags(896);
 
+  /// Counterpart: swisseph::flags::RiseSetFlags::ASTROLOGICAL_RISING
+  ///
+  /// Disc center, no refraction; unlike [hinduRising] it keeps ecliptic
+  /// latitude.
+  static const astrologicalRising = RiseSetFlags(768);
+
   RiseSetFlags operator |(RiseSetFlags other) =>
       RiseSetFlags(value | other.value);
   RiseSetFlags operator &(RiseSetFlags other) =>

@@ -7,4 +7,10 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
-swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "c45fd26" }
+swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "b47e1b6" }
+
+[features]
+# Compiles sepl_12.se3 + sepl_18.se3 (1200-2400 CE, ~4.6 MB) into the engine.
+# Off by default; native consumers opt in with the `embedded_ephe` hook
+# user-define (hook/build.dart). The prebuilt web wasm is built without it.
+embedded-ephe = ["swisseph-ffi/embedded-ephe"]

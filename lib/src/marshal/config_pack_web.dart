@@ -12,9 +12,8 @@ import '../types/types.dart';
 // 0       i32        ephemerisSource
 // 4       ptr(4)     ephePath
 // 8       ptr(4)     jplFilename
-// 12      ptr(4)     leapSecondsFile
-// 16      bool(1)    hasSidereal  (+3 pad)
-// 20      i32        sidMode
+// 12      bool(1)    hasSidereal  (+3 pad)
+// 16      i32        sidMode  (+4 pad to align f64)
 // 24      f64        sidT0
 // 32      f64        sidAyanT0
 // 40      bool(1)    hasTopo  (+7 pad to align f64)
@@ -27,19 +26,17 @@ import '../types/types.dart';
 // 92      u32(size)  asteroidNumbersLen
 // 96      ptr(4)     planetMoonNumbers
 // 100     u32(size)  planetMoonNumbersLen
-// 104     ptr(4)     extraLeapSeconds
-// 108     u32(size)  extraLeapSecondsLen
-// 112     i32        astroModelPrecLongterm
-// 116     i32        astroModelPrecShortterm
-// 120     i32        astroModelNutation
-// 124     i32        astroModelBias
-// 128     i32        astroModelJplhor
-// 132     i32        astroModelJplhora
-// 136     i32        astroModelSiderealTime
-// 140     i32        astroModelDeltaT
-// total: 144 bytes (alignment 8)
+// 104     i32        astroModelPrecLongterm
+// 108     i32        astroModelPrecShortterm
+// 112     i32        astroModelNutation
+// 116     i32        astroModelBias
+// 120     i32        astroModelJplhor
+// 124     i32        astroModelJplhora
+// 128     i32        astroModelSiderealTime
+// 132     i32        astroModelDeltaT
+// total: 136 bytes (alignment 8)
 
-const _sweConfigSize = 144;
+const _sweConfigSize = 136;
 
 void _setI32(Pointer<Uint8> base, int offset, int value) {
   base.cast<Int32>().elementAt(offset ~/ 4).value = value;
@@ -82,17 +79,10 @@ Pointer<Void> marshalConfig(Arena arena, EphemerisConfig config) {
         ? config.jplFilename!.toNativeUtf8(allocator: arena).cast<Void>()
         : nullptr,
   );
-  _setPtr(
-    c,
-    12,
-    config.leapSecondsFile != null
-        ? config.leapSecondsFile!.toNativeUtf8(allocator: arena).cast<Void>()
-        : nullptr,
-  );
-  _setBool(c, 16, config.siderealMode != null);
+  _setBool(c, 12, config.siderealMode != null);
   var sidBits = config.siderealBits.value;
   if (config.siderealT0IsUt) sidBits |= SiderealBits.userUt.value;
-  _setI32(c, 20, (config.siderealMode?.value ?? 0) | sidBits);
+  _setI32(c, 16, (config.siderealMode?.value ?? 0) | sidBits);
   _setF64(c, 24, config.siderealT0);
   _setF64(c, 32, config.siderealAyanT0);
   _setBool(c, 40, config.topographic != null);
@@ -120,23 +110,14 @@ Pointer<Void> marshalConfig(Arena arena, EphemerisConfig config) {
     _setU32(c, 100, config.planetMoonNumbers.length);
   }
 
-  if (config.extraLeapSeconds.isNotEmpty) {
-    final arr = arena<Int32>(config.extraLeapSeconds.length);
-    for (var i = 0; i < config.extraLeapSeconds.length; i++) {
-      arr[i] = config.extraLeapSeconds[i];
-    }
-    _setPtr(c, 104, arr.cast<Void>());
-    _setU32(c, 108, config.extraLeapSeconds.length);
-  }
-
-  _setI32(c, 112, config.astroModels?.precLongterm.value ?? 0);
-  _setI32(c, 116, config.astroModels?.precShortterm.value ?? 0);
-  _setI32(c, 120, config.astroModels?.nutation.value ?? 0);
-  _setI32(c, 124, config.astroModels?.bias.value ?? 0);
-  _setI32(c, 128, config.astroModels?.jplhorMode.value ?? 0);
-  _setI32(c, 132, config.astroModels?.jplhoraMode.value ?? 0);
-  _setI32(c, 136, config.astroModels?.siderealTime.value ?? 0);
-  _setI32(c, 140, config.astroModels?.deltaT.value ?? 0);
+  _setI32(c, 104, config.astroModels?.precLongterm.value ?? 0);
+  _setI32(c, 108, config.astroModels?.precShortterm.value ?? 0);
+  _setI32(c, 112, config.astroModels?.nutation.value ?? 0);
+  _setI32(c, 116, config.astroModels?.bias.value ?? 0);
+  _setI32(c, 120, config.astroModels?.jplhorMode.value ?? 0);
+  _setI32(c, 124, config.astroModels?.jplhoraMode.value ?? 0);
+  _setI32(c, 128, config.astroModels?.siderealTime.value ?? 0);
+  _setI32(c, 132, config.astroModels?.deltaT.value ?? 0);
   return c.cast<Void>();
 }
 
