@@ -60,8 +60,23 @@ them could only live in a root package. swisseph 0.6.0 moved to `hooks ^2`
 and the overrides are gone (swisseph-rs-dart/62); the harness stays separate
 so the C oracle stays out of `swisseph_rs`'s dependency graph.
 
-The oracle's C release must match the one swisseph-rs ports (2.10.04 today);
-a pin test in `date_util_test.dart` fails first on a skew.
+The oracle's C release must match the one swisseph-rs ports; a pin test in
+`date_util_test.dart` fails first on a skew.
+
+**Parked since swisseph-rs-dart/66 — rows 14–16 are in outage.** The engine
+ports SE3 3.00 (swisseph-rs 0.4.0); the oracle is still C 2.10.04
+(`package:swisseph` 0.6.0), and swisseph.dart will not move to SE3. Run
+against SE3, 63 of 232 oracle tests disagree by design. Restricting the
+harness to the 169 that still pass was rejected: they pass because SE3's
+change happened to fall inside the tolerance, not by agreement-class design,
+and curating that list against a reference the project is leaving would be
+work with no successor. `test_oracle/dart_test.yaml` skips the package with a
+reason, so `dart test` there reports skips, not silent passes. Retarget at
+Astrodienst's SE3 Dart bindings when they ship (follow-up task in the
+tracker), then drop the skip. Until then nothing cross-checks the bindings
+against an external engine; the root suite's goldens are regression locks
+only (see `docs/ephemeris-data-releases.md`). Moshier can never be oracle-checked
+again: SE3 removed it.
 
 This harness was unrunnable from the `hooks` v2 migration until
 `swisseph-rs-dart/50`. Rows 14–16 route claims here, so while it was offline

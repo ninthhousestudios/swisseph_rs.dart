@@ -91,6 +91,16 @@ than its Swiss-file coverage actually is:
   surface; no ephemeris calls at all.
 - `integration/web_reexec_test.dart` — DOM and script-tag assertions.
 
+**Engine bump to SE3 (swisseph-rs 0.4.0, swisseph-rs-dart/66).** Four
+cross-validation groups (`planet_positions_moshier`, `sidereal_positions`,
+`ayanamsa_values`, `topocentric`) moved beyond 1e-7 by SE3 design: apparent
+speeds, topocentric observer and ellipsoid, the Hipparchos ayanamsa, the
+SgrA* ICRS record, the delta-T table. SE3 has no Moshier, so no C build can
+ever re-record them; `tool/rerecord_cross_validation.dart` re-recorded them
+from the engine as regression goldens, and `_meta.se3_rerecorded` in
+`reference_data.json` names them. The other groups still agree with the
+swetest 2.10.04 values. The Swiss-file goldens above did not move.
+
 **Conclusion of the audit.** Swiss-file coverage is thin, and it is thin in
 exactly the way the DE441 incident suggested: the apparent breadth of the
 golden suite is Moshier breadth and does not exercise the data files. At the
@@ -131,7 +141,11 @@ pulls `rust/target/` and friends back in and the archive jumps to 125 MB
    consequences, **not** as binding regressions, until step 3 is done.
 3. Re-record those goldens against the new release, using the C oracle
    (`test_oracle/`, see `docs/enforcement-ledger.md`) pointed at the same
-   `ephe/`.
+   `ephe/`. While the oracle is parked (swisseph-rs-dart/66: the engine is
+   SE3, no SE3 oracle exists yet), there is no external source to re-record
+   from; record the new value from the engine, say so in the golden's
+   comment, and note it on the oracle follow-up task so it is re-verified
+   when the SE3 oracle lands.
 4. Update the pin and add a row to the History table above.
 
 Bumping the pin without step 3 defeats the mechanism.
