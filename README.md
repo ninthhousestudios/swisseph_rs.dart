@@ -10,8 +10,8 @@ from the Rust API follow named
 (thrown exceptions instead of `Result<T, E>`, extension-type flags instead of
 bitflags, etc.).
 
-**Engine version.** swisseph_rs 0.5.x binds swisseph-rs 0.4.0, a pure-Rust
-port of Swiss Ephemeris **SE3 3.00**. Earlier releases (≤ 0.4.x) bound ports of
+**Engine version.** swisseph_rs 0.5.x binds swisseph-rs 0.4.1, a pure-Rust
+port of Swiss Ephemeris **SE3 3.00.01**. Earlier releases (≤ 0.4.x) bound ports of
 C 2.10.x. SE3 changes default results; see the CHANGELOG.
 
 ## Quick start

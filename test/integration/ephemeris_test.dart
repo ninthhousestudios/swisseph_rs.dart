@@ -156,4 +156,30 @@ void main() {
       expect(result.longitudeSpeed, closeTo(1.0194341629435535, 1e-9));
     });
   });
+
+  // SE3 3.00.01 (swisseph-rs 0.4.1): heliacal events need a sunrise/sunset,
+  // so latitudes at or beyond 90° − obliquity − 0.6° (~66° N/S) are rejected.
+  group('heliacalUt latitude limit', () {
+    late Ephemeris eph;
+    setUp(() => eph = Ephemeris(const EphemerisConfig()));
+    tearDown(() => eph.close());
+
+    HeliacalEvent at(double geolat) => eph.heliacalUt(
+      const JdUt1(2451545.0),
+      'venus',
+      HeliacalEventType.morningFirst,
+      CalcFlags.mosEph,
+      HeliacalFlags.none,
+      geolon: 0,
+      geolat: geolat,
+    );
+
+    test('rejects 70° N', () {
+      expect(() => at(70), throwsA(isA<CErrorException>()));
+    });
+
+    test('computes at 50° N', () {
+      expect(at(50).startVisible, greaterThan(2451545.0));
+    });
+  });
 }

@@ -12,7 +12,7 @@
         "ayanamsa_values",
         "topocentric"
       ],
-      "source": "swisseph_rs 0.5.0 (swisseph-rs v0.4.0 b47e1b6, SE3 3.00)",
+      "source": "swisseph_rs 0.5.0 (swisseph-rs 0.4.1 1bb3bcc, SE3 3.00.01)",
       "generator": "tool/rerecord_cross_validation.dart",
       "note": "Regression goldens, not oracle values: SE3 has no Moshier, so no C SE3 build can produce these. All other groups are swetest 2.10.04 values that SE3 left unchanged at the test tolerances."
     }

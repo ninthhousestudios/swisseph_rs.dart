@@ -4,8 +4,10 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
-Engine pin is now `b47e1b6` (swisseph-rs v0.4.0, Swiss Ephemeris SE3 3.00
-port; swisseph-ffi 0.4.0). The 0.4.0 delta is folded in below: `SweConfig` /
+Engine pin is now `1bb3bcc` (swisseph-rs 0.4.1 release commit, untagged;
+Swiss Ephemeris SE3 3.00.01 port; swisseph-ffi still 0.4.0). 0.4.1 changes no
+signature or ABI: `heliacal_ut` returns `Error::CError` at or beyond latitude
+90 − true obliquity − 0.6°. The 0.4.0 delta is folded in below: `SweConfig` /
 `EphemerisConfig` lost the leap-second fields, `PrecessionModel::VondrakOwen
 = 12` is new and the default, `RiseSetFlags::ASTROLOGICAL_RISING` is new,
 `Error::InvalidPrecessionModel` is new (FFI: `InvalidArg`), and the

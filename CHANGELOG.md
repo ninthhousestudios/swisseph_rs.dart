@@ -1,9 +1,15 @@
 ## 0.5.0
 
-This release corresponds to Swiss Ephemeris **SE3 3.00**, via swisseph-rs
-**0.4.0** (`swisseph-ffi` pinned from `c45fd26` to the `v0.4.0` tag,
-`b47e1b6`). `engineVersion` now reports `0.4.0`. SE3 changes default results by
-design. See swisseph-rs's CHANGELOG § 0.4.0 for the full list.
+This release corresponds to Swiss Ephemeris **SE3 3.00.01**, via swisseph-rs
+**0.4.1** (`swisseph-ffi` pinned from `c45fd26` to the 0.4.1 release commit
+`1bb3bcc`; untagged upstream). `engineVersion` reports `0.4.0`, because
+swisseph-ffi's own crate version did not change in swisseph-rs 0.4.1. SE3 changes
+default results by design. See swisseph-rs's CHANGELOG § 0.4.0 and § 0.4.1 for
+the full list.
+
+- **`heliacalUt` latitude limit** (SE3 3.00.01): at or beyond geographic
+  latitude 90° − obliquity − 0.6° (about 66° N/S) it throws `CErrorException`,
+  because the Sun does not rise or set there on some days.
 
 - **Breaking: leap-second config removed.** `EphemerisConfig.leapSecondsFile`
   and `EphemerisConfig.extraLeapSeconds` are gone, matching the engine, which

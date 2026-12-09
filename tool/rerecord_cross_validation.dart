@@ -22,7 +22,7 @@ import 'package:swisseph_rs/swisseph_rs.dart';
 
 const _path = 'test/integration/cross_validation/reference_data.json';
 
-const _engine = 'swisseph_rs 0.5.0 (swisseph-rs v0.4.0 b47e1b6, SE3 3.00)';
+const _engine = 'swisseph_rs 0.5.0 (swisseph-rs 0.4.1 1bb3bcc, SE3 3.00.01)';
 
 const _rerecorded = [
   'planet_positions_moshier',
