@@ -4,8 +4,16 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
-Engine pin is now `1bb3bcc` (swisseph-rs 0.4.1 release commit, untagged;
-Swiss Ephemeris SE3 3.00.01 port; swisseph-ffi still 0.4.0). 0.4.1 changes no
+Engine pin is now `1fd86cd` (swisseph-rs v0.5.0 tag; Swiss Ephemeris SE3
+3.02.00 port; swisseph-ffi 0.5.0). 0.5.0 changes no C ABI signature: the Rust
+heliacal methods (`heliacal_ut`, `heliacal_pheno_ut`, `vis_limit_mag`,
+`heliacal_angle`, `topo_arcus_visionis`) take `datm: &[f64; 4]` / `dobs:
+&[f64; 6]` instead of `&mut` and no longer write defaults back; the FFI always
+copied the caller's arrays into locals, so nothing changes over FFI.
+`heliacal::calc_rise_and_set` is no longer public (not mapped). New cargo
+feature `embedded-stars` (forwarded by swisseph-ffi) compiles in the upstream
+`sefstars.txt`. Fictitious bodies 55–69 are built in (no `seorbel.txt`
+needed). Before that, pin `1bb3bcc` (swisseph-rs 0.4.1, SE3 3.00.01). 0.4.1 changes no
 signature or ABI: `heliacal_ut` returns `Error::CError` at or beyond latitude
 90 − true obliquity − 0.6°. The 0.4.0 delta is folded in below: `SweConfig` /
 `EphemerisConfig` lost the leap-second fields, `PrecessionModel::VondrakOwen
@@ -1141,7 +1149,7 @@ _(See heliacal.rs subsection below the Ephemeris method list.)_
 ```rust
 #[doc(alias = "swe_vis_limit_mag")]
 pub fn vis_limit_mag(
-    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &mut [f64; 4], dobs: &mut [f64; 6],
+    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &[f64; 4], dobs: &[f64; 6],
     object_name: &str, epheflag: CalcFlags, helflag: HeliacalFlags,
 ) -> Result<VisLimitResult, Error>;
 // dgeo=[lon(east+),lat(north+),altitude(m)]. datm=[pressure hPa,temp °C,humidity 0-1,extinction].
@@ -1149,26 +1157,26 @@ pub fn vis_limit_mag(
 
 #[doc(alias = "swe_topo_arcus_visionis")]
 pub fn topo_arcus_visionis(
-    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &mut [f64; 4], dobs: &mut [f64; 6],
+    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &[f64; 4], dobs: &[f64; 6],
     helflag: HeliacalFlags, mag: f64, azi_obj: f64, alt_obj: f64, azi_sun: f64,
     azi_moon: f64, alt_moon: f64,
 ) -> Result<f64, Error>; // degrees
 
 #[doc(alias = "swe_heliacal_angle")]
 pub fn heliacal_angle(
-    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &mut [f64; 4], dobs: &mut [f64; 6],
+    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &[f64; 4], dobs: &[f64; 6],
     helflag: HeliacalFlags, mag: f64, azi_obj: f64, azi_sun: f64, azi_moon: f64, alt_moon: f64,
 ) -> Result<HeliacalAngleResult, Error>;
 
 #[doc(alias = "swe_heliacal_pheno_ut")]
 pub fn heliacal_pheno_ut(
-    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &mut [f64; 4], dobs: &mut [f64; 6],
+    &self, tjd_ut: f64, dgeo: &[f64; 3], datm: &[f64; 4], dobs: &[f64; 6],
     object_name: &str, event: HeliacalEventType, epheflag: CalcFlags, helflag: HeliacalFlags,
 ) -> Result<HeliacalPheno, Error>;
 
 #[doc(alias = "swe_heliacal_ut")]
 pub fn heliacal_ut(
-    &self, tjd_start_ut: f64, dgeo: &[f64; 3], datm: &mut [f64; 4], dobs: &mut [f64; 6],
+    &self, tjd_start_ut: f64, dgeo: &[f64; 3], datm: &[f64; 4], dobs: &[f64; 6],
     object_name: &str, event: HeliacalEventType, epheflag: CalcFlags, helflag: HeliacalFlags,
 ) -> Result<HeliacalEvent, Error>;
 // Finds next heliacal event (morning first, evening last, evening first, morning last,
@@ -1503,8 +1511,10 @@ pub fn object_to_body(name: &str) -> Option<Body>;
 // planet name / "moon" / leading asteroid number -> Body; None for fixed stars.
 pub fn tolower_string_star(name: &str) -> String;
 // lowercases, preserving case of a comma-separated star-designation suffix.
-pub fn default_heliacal_parameters(datm: &mut [f64; 4], dgeo: &[f64; 3], dobs: &mut [f64; 6], helflag: HeliacalFlags);
-// fills unset atmospheric/observer parameters with standard-atmosphere/naked-eye defaults.
+pub fn default_heliacal_parameters(datm: &[f64; 4], dgeo: &[f64; 3], dobs: &[f64; 6], helflag: HeliacalFlags) -> ([f64; 4], [f64; 6]);
+// since 0.5.0 returns the completed arrays (standard-atmosphere/naked-eye defaults for
+// unset entries) instead of filling the caller's. Exact return shape per the 0.5.0
+// CHANGELOG, not re-read from source; not mapped to Dart, not over FFI.
 ```
 
 Atmosphere / optics / brightness model (mostly ports of individual `swehel.c` static helpers, exposed `pub` here):

@@ -10,9 +10,10 @@ from the Rust API follow named
 (thrown exceptions instead of `Result<T, E>`, extension-type flags instead of
 bitflags, etc.).
 
-**Engine version.** swisseph_rs 0.5.x binds swisseph-rs 0.4.1, a pure-Rust
-port of Swiss Ephemeris **SE3 3.00.01**. Earlier releases (≤ 0.4.x) bound ports of
-C 2.10.x. SE3 changes default results; see the CHANGELOG.
+**Engine version.** swisseph_rs 0.6.x binds swisseph-rs 0.5.0, a pure-Rust
+port of Swiss Ephemeris **SE3 3.02.00**. 0.5.x bound SE3 3.00.01; earlier
+releases (≤ 0.4.x) bound ports of C 2.10.x. SE3 changes default results; see
+the CHANGELOG.
 
 ## Quick start
 
@@ -77,6 +78,13 @@ void main() {
 
   The prebuilt web wasm never includes it; web apps load files with
   `loadEpheFile()`.
+- **Optional embedded fixed stars** — the engine can compile in the upstream
+  `sefstars.txt` (1351 stars, ~133 KB), so `fixstar2*` resolve stars by name,
+  designation or number without the file; a `sefstars.txt` in `ephePath` still
+  replaces them. Without it and without the file, only the 8 ayanamsa
+  reference stars resolve. Off by default on native; opt in with
+  `embedded_stars: true` under the same `user_defines` key. The prebuilt web
+  wasm **includes** it, so web apps need not load `sefstars.txt`.
 
 ## API overview
 

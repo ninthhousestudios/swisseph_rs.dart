@@ -64,7 +64,7 @@ The oracle's C release must match the one swisseph-rs ports; a pin test in
 `date_util_test.dart` fails first on a skew.
 
 **Parked since swisseph-rs-dart/66 — rows 14–16 are in outage.** The engine
-ports SE3 3.00.x (swisseph-rs 0.4.x); the oracle is still C 2.10.04
+ports SE3 (3.02.00 since swisseph-rs-dart/69, swisseph-rs 0.5.0); the oracle is still C 2.10.04
 (`package:swisseph` 0.6.0), and swisseph.dart will not move to SE3. Run
 against SE3, 63 of 232 oracle tests disagree by design. Restricting the
 harness to the 169 that still pass was rejected: they pass because SE3's

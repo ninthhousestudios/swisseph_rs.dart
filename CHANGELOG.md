@@ -1,3 +1,47 @@
+## 0.6.0
+
+This release corresponds to Swiss Ephemeris **SE3 3.02.00**, via swisseph-rs
+**0.5.0** (`swisseph-ffi` pinned from `1bb3bcc` to the `v0.5.0` tag, `1fd86cd`).
+`engineVersion` reports `0.5.0`. The C ABI and the Dart API are unchanged. See
+swisseph-rs's CHANGELOG § 0.5.0 for the full list.
+
+- **Results change** (SE3 3.02.00), each small and documented upstream:
+  - `nodAps`/`nodApsUt` with `CalcFlags.speed`: planets' descending node,
+    perihelion and aphelion now equal the values without `speed` (Jupiter's
+    descending node moves by up to 7e-4°). Ascending node and the Moon's points
+    are unchanged.
+  - Heliacal events (`heliacalUt`, `heliacalPhenoUt`): risings and settings now
+    use `riseTrans` with the `datm` refraction; the optimum time moves by up to
+    ~90 s, some events by a day. Mercury evening lasts near stations are fixed
+    (could be weeks early). The Moon's `HeliacalFlags.avkindVr` evening first no longer
+    lands a lunation late.
+  - Sidereal whole-sign houses with `SiderealBits.eclT0` / `ssyPlane` (and the
+    J2000, J1900, B1950 and Galactic Alignment modes) now start at sidereal sign
+    boundaries with zero speed.
+  - The apparent Moon from Swiss files no longer steps (up to 47 mas) for ~1.3 s
+    after each file segment boundary.
+  - Topocentric fixed stars and their rise/set times now match C exactly.
+  - `getAyanamsaEx*` with `CalcFlags.dpsideps1980`/`jplHorApprox` no longer applies those
+    flags to the precession of the ayanamsa.
+- **Fictitious bodies 55–69** (Vulcan, White Moon, Proserpina, Waldemath,
+  Planet 9, …) now work without `seorbel.txt`. Without the file five names
+  change: Vulcanus (was Vulkanus), Leverrier, Adams, Lowell, Pickering.
+- **Errors instead of wrong answers**: damaged `.se1`/`.se3`/JPL files (header
+  CRC, implausible segment data) throw `FileFormatException`; impossible eclipse
+  and occultation types throw immediately instead of searching for up to a
+  minute; NaN dates on JPL, and `solcross` heliocentric at 0°, throw.
+  `BeyondEphemerisLimitsException` reports the range the loaded files actually
+  cover.
+- **New optional embedded fixed stars.** The engine can compile in the
+  upstream `sefstars.txt` (1351 stars, ~133 KB), so `fixstar2*` work without
+  the file; a `sefstars.txt` in `ephePath` still replaces them. Native: off by
+  default, opt in with `hooks: user_defines: swisseph_rs: embedded_stars:
+  true`. **The prebuilt web wasm includes it** (wasm 953 KB → 1.1 MB), so web
+  apps no longer need to `loadEpheFile('sefstars.txt')` — a deliberate
+  native/web default difference: on native without the define or the file,
+  only the 8 ayanamsa reference stars resolve.
+- The committed `wasm/swisseph_ffi.{js,wasm}` are rebuilt from the new pin.
+
 ## 0.5.0
 
 This release corresponds to Swiss Ephemeris **SE3 3.00.01**, via swisseph-rs
