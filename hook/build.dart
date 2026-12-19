@@ -30,8 +30,13 @@ void main(List<String> args) async {
       _ensureRustTarget(crossTarget);
     }
 
-    final embeddedEphe = _embeddedEphe(input);
-    logger.info('embedded_ephe: $embeddedEphe');
+    final features = [
+      if (_boolDefine(input, 'embedded_ephe')) 'embedded-ephe',
+      if (_boolDefine(input, 'embedded_stars')) 'embedded-stars',
+    ];
+    logger.info(
+      'cargo features: ${features.isEmpty ? '(none)' : features.join(',')}',
+    );
 
     final cargoArgs = [
       'build',
@@ -39,7 +44,7 @@ void main(List<String> args) async {
       '--manifest-path',
       '$rustDir/Cargo.toml',
       if (crossTarget != null) ...['--target', crossTarget],
-      if (embeddedEphe) ...['--features', 'embedded-ephe'],
+      if (features.isNotEmpty) ...['--features', features.join(',')],
     ];
 
     final env = <String, String>{};
@@ -92,7 +97,7 @@ void main(List<String> args) async {
   });
 }
 
-/// Whether to compile the built-in 1200–2400 CE ephemeris into the engine.
+/// Reads a boolean hook user-define; absent means false.
 ///
 /// Opt-in via the consuming app's pubspec:
 ///
@@ -100,17 +105,19 @@ void main(List<String> args) async {
 /// hooks:
 ///   user_defines:
 ///     swisseph_rs:
-///       embedded_ephe: true
+///       embedded_ephe: true   # sepl_12/18.se3, 1200–2400 CE, ~4.6 MB
+///       embedded_stars: true  # sefstars.txt, ~133 KB
 /// ```
 ///
-/// Off by default: it adds ~4.6 MB to the native library, and an app that
-/// offers Moshier/Swiss/JPL as distinct sources needs Swiss requests without
-/// files to fail rather than be answered from the embedded data.
-bool _embeddedEphe(BuildInput input) {
-  final value = input.userDefines['embedded_ephe'];
+/// `embedded_ephe` is off by default: an app that offers Moshier/Swiss/JPL as
+/// distinct sources needs Swiss requests without files to fail rather than be
+/// answered from the embedded data. `embedded_stars` is off by default to keep
+/// the native library minimal; a `sefstars.txt` in `ephePath` overrides it.
+bool _boolDefine(BuildInput input, String name) {
+  final value = input.userDefines[name];
   if (value is! bool?) {
     throw FormatException(
-      'hooks.user_defines.swisseph_rs.embedded_ephe must be a bool, '
+      'hooks.user_defines.swisseph_rs.$name must be a bool, '
       'got ${value.runtimeType}: $value',
     );
   }

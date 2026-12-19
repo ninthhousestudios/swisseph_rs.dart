@@ -67,6 +67,19 @@ void main() {
       }
     });
 
+    // The prebuilt wasm is built with embedded-stars (wasm/build.sh), so a
+    // star outside the 8 ayanamsa reference stars resolves with no
+    // sefstars.txt staged (swisseph-rs-dart/69).
+    test('fixed star by name without sefstars.txt (embedded-stars)', () {
+      final r = eph.fixstar2Ut(
+        'Sirius',
+        const JdUt1(2451545.0),
+        CalcFlags.none,
+      );
+      expect(r.starName, startsWith('Sirius'));
+      expect(r.longitude, closeTo(104.08, 0.05));
+    });
+
     test('eclipse search', () {
       final r = eph.solEclipseWhenGlob(const JdUt1(2451545.0), CalcFlags.speed);
       expect(r.timeMaximum, greaterThan(2451545.0));

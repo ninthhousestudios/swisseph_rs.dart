@@ -53,6 +53,23 @@ void main() {
       );
     });
 
+    // embedded-stars is opt-in on native (hook user-define `embedded_stars`),
+    // so without sefstars.txt only the 8 ayanamsa reference stars resolve.
+    // The prebuilt web wasm does include the stars (web_test.dart)
+    // (swisseph-rs-dart/69).
+    test(
+      'fixed star outside the ayanamsa set needs sefstars.txt (no embedded-stars)',
+      () {
+        final eph = Ephemeris(const EphemerisConfig());
+        addTearDown(eph.close);
+        expect(
+          () =>
+              eph.fixstar2Ut('Sirius', const JdUt1(2451545.0), CalcFlags.none),
+          throwsA(isA<FileFormatException>()),
+        );
+      },
+    );
+
     // SE3: a missing Swiss file is an error, not a silent Moshier fallback.
     test('Swiss source with missing files does not fall back to Moshier', () {
       final dir = Directory.systemTemp.createTempSync('swe_empty_ephe');

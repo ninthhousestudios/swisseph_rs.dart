@@ -19,7 +19,10 @@ if [ ! -f "$RUST_DIR/Cargo.toml" ]; then
 fi
 
 echo "Building swisseph-rs-dart for wasm32-unknown-emscripten..."
+# embedded-stars: fixed stars work on the web without fetching sefstars.txt
+# (~133 KB in the wasm vs ~300 KB for the file). embedded-ephe stays out.
 RUSTFLAGS="-C panic=abort" cargo build \
+  --features embedded-stars \
   --target wasm32-unknown-emscripten \
   --manifest-path "$RUST_DIR/Cargo.toml" \
   --release

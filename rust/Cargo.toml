@@ -7,10 +7,17 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
-swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "1bb3bcc" }
+swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "1fd86cd" }
 
 [features]
 # Compiles sepl_12.se3 + sepl_18.se3 (1200-2400 CE, ~4.6 MB) into the engine.
 # Off by default; native consumers opt in with the `embedded_ephe` hook
 # user-define (hook/build.dart). The prebuilt web wasm is built without it.
 embedded-ephe = ["swisseph-ffi/embedded-ephe"]
+# Compiles the upstream sefstars.txt (1351 records, ~133 KB) into the engine,
+# so fixed stars resolve by name/designation/number without the file; a
+# sefstars.txt in ephePath still replaces them. Off by default on native (opt
+# in with the `embedded_stars` hook user-define); the prebuilt web wasm is
+# built WITH it (wasm/build.sh), since the alternative there is fetching the
+# ~300 KB file through loadEpheFile().
+embedded-stars = ["swisseph-ffi/embedded-stars"]
