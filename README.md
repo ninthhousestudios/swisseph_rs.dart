@@ -169,14 +169,13 @@ dart test -t stress               # 100-isolate stress test (~30 min)
 ### Differential (oracle) tests
 
 The `test_oracle/` directory contains differential tests that compare
-swisseph_rs against [swisseph.dart](https://github.com/ninthhousestudios/swisseph.dart)
-(the C-based Swiss Ephemeris bindings, C 2.10.04). Since 0.5.0 the engine is
-SE3 3.00, which changes results by design, so the harness is **parked**
-(package-level skip in `test_oracle/dart_test.yaml`) until an SE3 C oracle
-with Dart bindings is available. It is its own package:
+swisseph_rs against Astrodienst's SE3 C library
+([swisseph3](https://pub.dev/packages/swisseph3), SE 3.02.00) on Swiss
+ephemeris files. It is its own package and needs the `sepl*.se3` files in
+`ephe/` (see `docs/ephemeris-data-releases.md`):
 
 ```
-cd test_oracle && SWE_EPHE_PATH=../ephe dart test   # reports all skipped
+cd test_oracle && SWE_EPHE_PATH=../ephe dart test
 ```
 
 ## License

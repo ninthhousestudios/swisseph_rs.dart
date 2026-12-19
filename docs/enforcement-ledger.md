@@ -53,38 +53,42 @@ cd test_oracle && dart pub get
 SWE_EPHE_PATH=../ephe dart test
 ```
 
-It became a separate package because `package:swisseph` 0.5.x — the C Swiss
-Ephemeris used as the numerical oracle — pinned `hooks ^1.0.2` while
-`swisseph_rs` is on `hooks ^2.0.2`, and the `dependency_overrides` bridging
-them could only live in a root package. swisseph 0.6.0 moved to `hooks ^2`
-and the overrides are gone (swisseph-rs-dart/62); the harness stays separate
-so the C oracle stays out of `swisseph_rs`'s dependency graph.
+The oracle is `package:swisseph3` — Astrodienst's Dart binding of the SE3 C
+library (3.2.0 = SE 3.02.00), one C context per `Ephemeris` object
+(swisseph-rs-dart/67). The harness became a separate package when the
+previous oracle, `package:swisseph` (C 2.10.04), pinned `hooks ^1` while
+`swisseph_rs` was on `hooks ^2`; it stays separate so the C oracle stays out
+of `swisseph_rs`'s dependency graph. swisseph3 needs `code_assets ^2.2`,
+which is why the root package requires it too.
 
 The oracle's C release must match the one swisseph-rs ports; a pin test in
 `date_util_test.dart` fails first on a skew.
 
-**Parked since swisseph-rs-dart/66 — rows 14–16 are in outage.** The engine
-ports SE3 (3.02.00 since swisseph-rs-dart/69, swisseph-rs 0.5.0); the oracle is still C 2.10.04
-(`package:swisseph` 0.6.0), and swisseph.dart will not move to SE3. Run
-against SE3, 63 of 232 oracle tests disagree by design. Restricting the
-harness to the 169 that still pass was rejected: they pass because SE3's
-change happened to fall inside the tolerance, not by agreement-class design,
-and curating that list against a reference the project is leaving would be
-work with no successor. `test_oracle/dart_test.yaml` skips the package with a
-reason, so `dart test` there reports skips, not silent passes. Retarget at
-Astrodienst's SE3 Dart bindings when they ship (follow-up task in the
-tracker), then drop the skip. Until then nothing cross-checks the bindings
-against an external engine; the root suite's goldens are regression locks
-only (see `docs/ephemeris-data-releases.md`). Moshier can never be oracle-checked
-again: SE3 removed it.
+**Both sides read Swiss files.** SE3 C has no Moshier (`SEFLG_MOSEPH` equals
+`SEFLG_SWIEPH` there), so the engine side runs on `EphemerisSource.swiss`
+with `SWE_EPHE_PATH`, which the harness requires (`test/src/swiss.dart`). The
+engine's default config is Moshier and can never be oracle-checked; Moshier
+behaviour (rejections, engine-bit precedence) is asserted engine-only. SE3 C
+reads only `.se3` planet files and otherwise falls back to its built-in data,
+so `ephe/` must carry the `sepl*.se3` files (`docs/ephemeris-data-releases.md`,
+"`.se3` shadows `.se1`") — without them every Swiss comparison is off by
+~1e-7°.
+
+**Known disagreement:** Swiss-file speeds differ from SE3 C by up to ~1e-8
+°/day while positions agree to ~1e-13° (swisseph-rs/289). The one test this
+fails at the positional class (`calc` Mars at JD 2460000.5) is skipped with
+that reason, not loosened. Re-enable it when the upstream fix lands.
+
+From swisseph-rs-dart/66 to /67 the harness was parked (C 2.10.04 oracle vs
+an SE3 engine), and rows 14–16 were in outage.
 
 This harness was unrunnable from the `hooks` v2 migration until
 `swisseph-rs-dart/50`. Rows 14–16 route claims here, so while it was offline
 those claims had no mechanism — if it stops resolving again, treat that as a
 ledger outage, not as lint noise.
 
-Note that the harness does **not** subsume row 23: it compares against the C
-engine reading the *same* `ephe/` directory, so a data release swap moves both
+Note that the harness does **not** subsume row 23: it compares against SE3 C
+reading the *same* `ephe/` directory, so a data release swap moves both
 sides together and is invisible to it.
 
 ## Retired v1 rows (ADR-0002)

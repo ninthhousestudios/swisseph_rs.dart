@@ -42,9 +42,10 @@ there is no `version()` method.
 The C Swiss Ephemeris reference implementation the differential harness
 compares against. "Oracle version" = the C release the pinned swisseph-rs
 ports; the harness pins it and it moves with every engine pin bump that
-changes the ported C release. Was swisseph.dart driving C 2.10.04; since
-swisseph-rs 0.4 the engine ports SE3 3.00.x, which has no Dart oracle yet, so
-the harness is parked (enforcement-ledger, "Running the oracle harness").
+changes the ported C release. Since swisseph-rs-dart/67 it is Astrodienst's
+SE3 C via `package:swisseph3` (3.02.00); before that swisseph.dart driving C
+2.10.04. SE3 has no Moshier, so only Swiss-file results can be
+oracle-checked (enforcement-ledger, "Running the oracle harness").
 _Avoid_: "compat baseline" (dead drop-in-era term), "the C version"
 
 **Oracle mapping**:

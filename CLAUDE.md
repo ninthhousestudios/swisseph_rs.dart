@@ -41,8 +41,9 @@ VM-only tests into the browser, where `dart:io` fails.
 
 The agreement-class oracle harness is a **separate package** (see
 enforcement-ledger, "Running the oracle harness"). Run it with `cd test_oracle && SWE_EPHE_PATH=../ephe dart test`;
-`dart test` at the repo root does not reach it. It is **parked** (package-level
-skip) until an SE3 oracle exists — do not unskip it against C 2.10.04.
+`dart test` at the repo root does not reach it. The oracle is SE3 C
+(`package:swisseph3`); it reads only `.se3` planet files, so `ephe/` must
+carry them, or every comparison silently runs on its built-in data.
 
 Swiss-file goldens are valid only against the pinned ephemeris data release
 (`docs/ephemeris-data-releases.md`). Refreshing `ephe/` invalidates them:

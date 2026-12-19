@@ -1,7 +1,7 @@
 name: swisseph_rs_oracle
 description: >-
-  Agreement-class oracle harness: cross-checks swisseph_rs against the C
-  Swiss Ephemeris (package:swisseph). Never published; not part of the
+  Agreement-class oracle harness: cross-checks swisseph_rs against the SE3
+  C library (package:swisseph3). Never published; not part of the
   swisseph_rs package.
 publish_to: none
 

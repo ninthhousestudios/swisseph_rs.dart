@@ -1,3 +1,11 @@
+## Unreleased
+
+- Dependencies: `code_assets ^2.2.0` (was `^1.2.0`) and `hooks ^2.2.0`.
+- Testing: the `test_oracle/` harness is unparked. It now compares against
+  Astrodienst's SE3 C (`package:swisseph3` 3.2.0, SE 3.02.00) on Swiss files;
+  `ephe/` needs the `sepl*.se3` files. One speed comparison is skipped
+  pending swisseph-rs/289.
+
 ## 0.6.0
 
 This release corresponds to Swiss Ephemeris **SE3 3.02.00**, via swisseph-rs
