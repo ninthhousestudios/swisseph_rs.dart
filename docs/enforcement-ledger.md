@@ -74,11 +74,6 @@ so `ephe/` must carry the `sepl*.se3` files (`docs/ephemeris-data-releases.md`,
 "`.se3` shadows `.se1`") — without them every Swiss comparison is off by
 ~1e-7°.
 
-**Known disagreement:** Swiss-file speeds differ from SE3 C by up to ~1e-8
-°/day while positions agree to ~1e-13° (swisseph-rs/289). The one test this
-fails at the positional class (`calc` Mars at JD 2460000.5) is skipped with
-that reason, not loosened. Re-enable it when the upstream fix lands.
-
 From swisseph-rs-dart/66 to /67 the harness was parked (C 2.10.04 oracle vs
 an SE3 engine), and rows 14–16 were in outage.
 

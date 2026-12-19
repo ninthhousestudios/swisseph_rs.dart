@@ -1,17 +1,10 @@
-## Unreleased
-
-- Dependencies: `code_assets ^2.2.0` (was `^1.2.0`) and `hooks ^2.2.0`.
-- Testing: the `test_oracle/` harness is unparked. It now compares against
-  Astrodienst's SE3 C (`package:swisseph3` 3.2.0, SE 3.02.00) on Swiss files;
-  `ephe/` needs the `sepl*.se3` files. One speed comparison is skipped
-  pending swisseph-rs/289.
-
 ## 0.6.0
 
 This release corresponds to Swiss Ephemeris **SE3 3.02.00**, via swisseph-rs
-**0.5.0** (`swisseph-ffi` pinned from `1bb3bcc` to the `v0.5.0` tag, `1fd86cd`).
-`engineVersion` reports `0.5.0`. The C ABI and the Dart API are unchanged. See
-swisseph-rs's CHANGELOG § 0.5.0 for the full list.
+**0.5.1** (`swisseph-ffi` pinned from `1bb3bcc` to the `v0.5.1` tag, `c0a774d`).
+`engineVersion` reports `0.5.0`, because swisseph-ffi's own crate version did
+not change in swisseph-rs 0.5.1. The C ABI and the Dart API are unchanged. See
+swisseph-rs's CHANGELOG § 0.5.0 and § 0.5.1 for the full list.
 
 - **Results change** (SE3 3.02.00), each small and documented upstream:
   - `nodAps`/`nodApsUt` with `CalcFlags.speed`: planets' descending node,
@@ -31,6 +24,10 @@ swisseph-rs's CHANGELOG § 0.5.0 for the full list.
   - Topocentric fixed stars and their rise/set times now match C exactly.
   - `getAyanamsaEx*` with `CalcFlags.dpsideps1980`/`jplHorApprox` no longer applies those
     flags to the precession of the ayanamsa.
+  - Swiss-file and JPL speeds (planets, asteroids, fictitious bodies) now match
+    SE3 C exactly (swisseph-rs 0.5.1). Light deflection used the Sun at the
+    observation time instead of the light-time-retarded Sun, which moved
+    longitude/latitude speeds by up to ~2e-8 °/day. Positions are unchanged.
 - **Fictitious bodies 55–69** (Vulcan, White Moon, Proserpina, Waldemath,
   Planet 9, …) now work without `seorbel.txt`. Without the file five names
   change: Vulcanus (was Vulkanus), Leverrier, Adams, Lowell, Pickering.
@@ -49,6 +46,11 @@ swisseph-rs's CHANGELOG § 0.5.0 for the full list.
   native/web default difference: on native without the define or the file,
   only the 8 ayanamsa reference stars resolve.
 - The committed `wasm/swisseph_ffi.{js,wasm}` are rebuilt from the new pin.
+- Dependencies: `code_assets ^2.2.0` (was `^1.2.0`) and `hooks ^2.2.0`.
+- Testing: the `test_oracle/` harness is unparked. It now compares against
+  Astrodienst's SE3 C (`package:swisseph3` 3.2.0, SE 3.02.00) on Swiss files,
+  with no skips, including a speed date sweep; `ephe/` needs the `sepl*.se3`
+  files.
 
 ## 0.5.0
 

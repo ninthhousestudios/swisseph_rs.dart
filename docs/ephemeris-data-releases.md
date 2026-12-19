@@ -36,7 +36,7 @@ Every Swiss-file golden in the suite queries JD 2451545.0 (J2000.0), which
 falls in the 1800–2400 AD segment — hence the `_18` files and no others.
 
 **`.se3` shadows `.se1`.** When both `sepl_18.se3` and `sepl_18.se1` are in
-the path, the engine (swisseph-rs 0.5.0) and SE3 C both read `.se3`. SE3 C
+the path, the engine (swisseph-rs 0.5.x) and SE3 C both read `.se3`. SE3 C
 reads *only* `.se3` planet files: with no `.se3` in the path it ignores the
 `.se1` files and uses its built-in `sepl_12/18.se3`, so the oracle and the
 engine would silently read different DE441 generations (~1.5e-7° apart at

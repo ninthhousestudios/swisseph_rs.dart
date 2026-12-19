@@ -4,8 +4,11 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
-Engine pin is now `1fd86cd` (swisseph-rs v0.5.0 tag; Swiss Ephemeris SE3
-3.02.00 port; swisseph-ffi 0.5.0). 0.5.0 changes no C ABI signature: the Rust
+Engine pin is now `c0a774d` (swisseph-rs v0.5.1 tag; Swiss Ephemeris SE3
+3.02.00 port; swisseph-ffi 0.5.0, unchanged in 0.5.1). 0.5.1 changes no
+signature, ABI or public API: Swiss/JPL apparent speeds now apply light
+deflection with the light-time-retarded Sun, as C does (swisseph-rs/289), so
+speeds match SE3 C exactly. Before that, pin `1fd86cd` (v0.5.0). 0.5.0 changes no C ABI signature: the Rust
 heliacal methods (`heliacal_ut`, `heliacal_pheno_ut`, `vis_limit_mag`,
 `heliacal_angle`, `topo_arcus_visionis`) take `datm: &[f64; 4]` / `dobs:
 &[f64; 6]` instead of `&mut` and no longer write defaults back; the FFI always

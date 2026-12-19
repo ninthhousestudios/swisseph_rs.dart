@@ -27,7 +27,7 @@ void main() {
     oracle.close();
   });
 
-  // The oracle must be the C release swisseph-rs ports (0.5.0 → SE3
+  // The oracle must be the C release swisseph-rs ports (0.5.x → SE3
   // 3.02.00). A version skew shows up as unexplained delta-T / house-speed
   // mismatches (swisseph-rs-dart/62); this pin fails first and names the cause.
   test('oracle is Swiss Ephemeris C 3.02.00', () {
