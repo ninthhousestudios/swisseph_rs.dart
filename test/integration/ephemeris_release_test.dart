@@ -55,7 +55,7 @@ const _pinnedSe1Files = <String, String>{
 /// `sefstars.txt` carries no version line, so it is pinned by content digest.
 /// Consumed by the fixed-star tests in fixstar_config_test.dart.
 const _pinnedFixedStarDigest =
-    '406626e7559cd2430c1c703154d12252861a29b39909abe6a5f846b7206ebd67';
+    '9818f61e5481f1b911d5bf594c0dfaae9413e89666f00ba9deb901dfac6d2633';
 
 /// Reads the three `\r\n`-terminated ASCII header lines that open a `.se1`
 /// file: format version, file name, release provenance.

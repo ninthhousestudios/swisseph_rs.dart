@@ -29,7 +29,7 @@ below is the reviewed half.
 | File format | `SWISSEPH  3` (`.se1` header line 1) |
 | Release | `Created for Astrodienst in Switzerland 2026/05/26, based on JPL Ephemeris DE441.` |
 | Pinned files | `sepl_18.se1`, `semo_18.se1`, `seas_18.se1` |
-| Fixed stars | `sefstars.txt`, SHA-256 `406626e7…206ebd67` (no version line in the file) |
+| Fixed stars | `sefstars.txt`, SHA-256 `9818f61e…ac6d2633` (no version line in the file); master copy tracked in `ephemeris-data` |
 
 Every Swiss-file golden in the suite queries JD 2451545.0 (J2000.0), which
 falls in the 1800–2400 AD segment — hence the `_18` files and no others.
@@ -44,6 +44,7 @@ is caught rather than half-applied.
 | ≤ 2026-07-07 | DE431 | Goldens originally recorded against this. |
 | 2026-07-19 | SE3 / DE441 (2026/05/26) | Upgraded in place. Moved the J2000 Sun longitude by ~2.9e-8 deg — 28x the 1e-9 positional agreement class. Surfaced only as an unexplained numeric drift in one test; diagnosed and re-recorded in `1d0d3f3`. This task (`swisseph-rs-dart/50`) is the generalization. |
 | 2026-12-06 | SE3 / DE441 (2026/05/26), `sefstars.txt` only | Synced `sefstars.txt` from `swisseph-rs/ephe/`: adds `cSgr` (62 Sgr, HIP 98688 — Sagittarius last edge star for the true-sidereal 13-sign boundaries) and drops a malformed duplicate `Spica,alfVir,alfVir,…` line. `.se1` files unchanged. Digest re-pinned (`swisseph-rs-dart/60`). |
+| 2026-12-19 | SE3 / DE441 (2026/05/26), `sefstars.txt` only | Replaced with the master copy now tracked in the `ephemeris-data` repo (release `v2026.12.18.2`, identical to `swisseph-rs/ephe/`): 2871 → 3023 records. Restores the `alfVir,alfVir,ICRS,…` line (swisseph-rs/274: every designation has a line of its own, and Spica's was the only one missing — probably lost when the malformed `Spica,alfVir,alfVir,…` line was dropped, cf. the 2026-12-06 entry), adds nakshatra/Indian names such as Jyeshtha, Magha, Lubdhaka, and comments out the test records. `.se1` files unchanged; no golden moved. Digest re-pinned (`swisseph-rs-dart/68`). |
 
 The 2026-07-19 date is a file mtime, not a record — it was the only forensic
 trace available. Entries from here on should be written when the swap happens.
@@ -119,7 +120,15 @@ mkdir -p ephe
 cp -p /path/to/swisseph/ephe/*.se1 \
       /path/to/swisseph/ephe/*.txt \
       /path/to/swisseph/ephe/*.md  ephe/
+cp -p /path/to/ephemeris-data/sefstars.txt ephe/   # overwrite: see below
 ```
+
+**Take `sefstars.txt` from the `ephemeris-data` repo**, not from the
+Swiss Ephemeris distribution. That repo tracks the master copy of the star
+catalogue (Swiss Ephemeris catalogue plus additions — nakshatra names, the
+`cSgr` edge star, self-named Bayer lines); every project carrying a copy
+(swisseph-rs `ephe/`, this one) takes it from there and never edits its own.
+The stock catalogue fails the digest pin in `ephemeris_release_test.dart`.
 
 That is ~122 MB. Deliberately omitted: `de441.eph` (2.6 GB JPL binary — the
 `JPLEPH` flag is only ever exercised as a precedence fallback and never opens
