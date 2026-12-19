@@ -128,7 +128,10 @@ Swiss Ephemeris distribution. That repo tracks the master copy of the star
 catalogue (Swiss Ephemeris catalogue plus additions — nakshatra names, the
 `cSgr` edge star, self-named Bayer lines); every project carrying a copy
 (swisseph-rs `ephe/`, this one) takes it from there and never edits its own.
-The stock catalogue fails the digest pin in `ephemeris_release_test.dart`.
+The stock catalogue fails the digest pin in `ephemeris_release_test.dart`. A second test there checks the pin against
+`../ephemeris-data/sefstars.txt` (skipped when that repo is not checked out
+alongside), so the master moving on fails the suite instead of leaving this
+copy silently stale.
 
 That is ~122 MB. Deliberately omitted: `de441.eph` (2.6 GB JPL binary — the
 `JPLEPH` flag is only ever exercised as a precedence fallback and never opens

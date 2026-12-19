@@ -4,7 +4,7 @@
 /// Pins the ephemeris data release that this suite's Swiss-file goldens were
 /// recorded against.
 ///
-/// `ephe/` is a symlink to an untracked directory, so the data release is
+/// `ephe/` is a git-ignored directory, so the data release is
 /// invisible to git: refreshing it silently invalidates every golden taken
 /// from a `.se1` file. That is not hypothetical — the 2026-07-19 DE431 ->
 /// DE441 upgrade moved the J2000 Sun longitude by ~2.9e-8 deg, 28x the 1e-9
@@ -56,6 +56,10 @@ const _pinnedSe1Files = <String, String>{
 /// Consumed by the fixed-star tests in fixstar_config_test.dart.
 const _pinnedFixedStarDigest =
     '9818f61e5481f1b911d5bf594c0dfaae9413e89666f00ba9deb901dfac6d2633';
+
+/// Master copy of the star catalogue, relative to the package root (the
+/// working directory of `dart test`).
+const _masterFixedStarPath = '../ephemeris-data/sefstars.txt';
 
 /// Reads the three `\r\n`-terminated ASCII header lines that open a `.se1`
 /// file: format version, file name, release provenance.
@@ -154,4 +158,33 @@ void main() {
       );
     });
   }, skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null);
+
+  // The catalogue's master copy is tracked in the ephemeris-data repo; this
+  // repo's copy must never be edited, only replaced from there. The digest
+  // pin above freezes whatever is on disk, so on its own it cannot notice the
+  // master moving on — which is how ephe/ fell behind (swisseph-rs-dart/68).
+  // Checking the pin against the master closes that gap. Needs no
+  // SWE_EPHE_PATH: it reads only the master and the pin.
+  final master = File(_masterFixedStarPath);
+  test(
+    'pinned sefstars.txt is the ephemeris-data master copy',
+    () {
+      final digest = sha256.convert(master.readAsBytesSync()).toString();
+      expect(
+        digest,
+        _pinnedFixedStarDigest,
+        reason:
+            'FIXED STAR MASTER CATALOGUE MOVED ($_masterFixedStarPath).\n'
+            '  pinned: $_pinnedFixedStarDigest\n'
+            '  master: $digest\n'
+            'Copy the master over ephe/sefstars.txt, run the suite, then '
+            'update _pinnedFixedStarDigest and add a history row to '
+            'docs/ephemeris-data-releases.md.',
+      );
+    },
+    skip: master.existsSync()
+        ? null
+        : '$_masterFixedStarPath not found (ephemeris-data not checked out '
+              'alongside this repo)',
+  );
 }
