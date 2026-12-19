@@ -7,7 +7,7 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
-swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "1fd86cd" }
+swisseph-ffi = { git = "https://github.com/ninthhousestudios/swisseph-rs", rev = "c0a774d" }
 
 [features]
 # Compiles sepl_12.se3 + sepl_18.se3 (1200-2400 CE, ~4.6 MB) into the engine.

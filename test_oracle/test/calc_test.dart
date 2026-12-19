@@ -191,19 +191,31 @@ void main() {
       _positionalSpec.compare(actual, expected);
     });
 
-    test(
-      'Mars at arbitrary date',
-      () {
-        const jd = JdTt(2460000.5);
-        final actual = eph.calc(jd, Body.mars, CalcFlags.speed);
-        final expected = oracle.calc(jd.value, swe.SE_MARS, swe.SEFLG_SPEED);
-        _positionalSpec.compare(actual, expected);
-      },
-      // Positions agree to ~1e-13°; latitudeSpeed is 5.2e-9 °/day off
-      // (class 1e-9). A systematic engine-vs-SE3 speed difference, not a
-      // boundary artifact — skipped, not loosened, until upstream fixes it.
-      skip: 'swisseph-rs/289: Swiss-file speeds disagree with SE3 C',
-    );
+    test('Mars at arbitrary date', () {
+      const jd = JdTt(2460000.5);
+      final actual = eph.calc(jd, Body.mars, CalcFlags.speed);
+      final expected = oracle.calc(jd.value, swe.SE_MARS, swe.SEFLG_SPEED);
+      _positionalSpec.compare(actual, expected);
+    });
+
+    // Speed date sweep (the swisseph-rs/289 probe). Before the 0.5.1 fix,
+    // speeds differed by up to ~1e-8 °/day at most epochs but agreed exactly
+    // at some, so a single date can pass by luck. Half-day steps around
+    // JD 2460000.5 cover both kinds of epoch.
+    for (final (name, body, seBody) in [
+      ('Mars', Body.mars, swe.SE_MARS),
+      ('Venus', Body.venus, swe.SE_VENUS),
+      ('Jupiter', Body.jupiter, swe.SE_JUPITER),
+    ]) {
+      test('$name speed sweep JD 2459997.5..2460003.0', () {
+        for (var i = 0; i < 12; i++) {
+          final jd = JdTt(2459997.5 + i * 0.5);
+          final actual = eph.calc(jd, body, CalcFlags.speed);
+          final expected = oracle.calc(jd.value, seBody, swe.SEFLG_SPEED);
+          _positionalSpec.compare(actual, expected);
+        }
+      });
+    }
   });
 
   // -----------------------------------------------------------------------
