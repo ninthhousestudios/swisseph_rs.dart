@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'dart:io' show Platform;
-
-import 'package:swisseph/swisseph.dart' as swe;
+import 'package:swisseph3/swisseph3.dart' as swe;
 import 'package:swisseph_rs/swisseph_rs.dart';
 import 'package:test/test.dart';
 
 import 'src/agreement.dart';
 import 'src/oracle.dart';
+import 'src/swiss.dart';
 
 // Search-class tolerance for iterative eclipse event-finding (~0.09 s).
 const _searchTolerance = 1e-6;
@@ -25,7 +24,12 @@ void main() {
   const berlinLon = 13.41;
 
   setUpAll(() {
-    eph = Ephemeris(const EphemerisConfig());
+    eph = Ephemeris(
+      EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+      ),
+    );
     oracle = Oracle();
   });
 
@@ -133,7 +137,7 @@ void main() {
       final expected = oracle.solEclipseWhenGlob(
         j2000Ut.value,
         0,
-        eclType: swe.seEclTotal,
+        eclType: swe.SE_ECL_TOTAL,
       );
 
       expectAgreement(
@@ -504,7 +508,7 @@ void main() {
       final expected = oracle.lunEclipseWhen(
         j2000Ut.value,
         0,
-        eclType: swe.seEclTotal,
+        eclType: swe.SE_ECL_TOTAL,
       );
 
       expectAgreement(
@@ -527,7 +531,7 @@ void main() {
       final expected = oracle.lunEclipseWhen(
         j2000Ut.value,
         0,
-        eclType: swe.seEclPenumbral,
+        eclType: swe.SE_ECL_PENUMBRAL,
       );
 
       expectAgreement(
@@ -1000,11 +1004,6 @@ void main() {
 
   group('fixed-star occultation', () {
     test('Regulus occultation via starname', () {
-      final ephePath = Platform.environment['SWE_EPHE_PATH'];
-      if (ephePath == null) {
-        markTestSkipped('SWE_EPHE_PATH not set');
-        return;
-      }
       final swissEph = Ephemeris(
         EphemerisConfig(
           ephemerisSource: EphemerisSource.swiss,
@@ -1025,7 +1024,7 @@ void main() {
       final expected = oracleStar.lunOccultWhenGlob(
         j2000Ut.value,
         0,
-        swe.seFlgSwiEph,
+        swe.SEFLG_SWIEPH,
         starname: 'Regulus',
       );
 
@@ -1054,7 +1053,7 @@ void main() {
       final expected = oracle.solEclipseWhenGlob(
         j2000Ut.value,
         0,
-        eclType: swe.seEclTotal,
+        eclType: swe.SE_ECL_TOTAL,
       );
       expect(actual.flags.contains(EclipseFlags.total), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1069,7 +1068,7 @@ void main() {
       final expected = oracle.solEclipseWhenGlob(
         j2000Ut.value,
         0,
-        eclType: swe.seEclAnnular,
+        eclType: swe.SE_ECL_ANNULAR,
       );
       expect(actual.flags.contains(EclipseFlags.annular), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1084,7 +1083,7 @@ void main() {
       final expected = oracle.solEclipseWhenGlob(
         j2000Ut.value,
         0,
-        eclType: swe.seEclPartial,
+        eclType: swe.SE_ECL_PARTIAL,
       );
       expect(actual.flags.contains(EclipseFlags.partial), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1099,7 +1098,7 @@ void main() {
       final expected = oracle.solEclipseWhenGlob(
         j2000Ut.value,
         0,
-        eclType: swe.seEclHybrid,
+        eclType: swe.SE_ECL_HYBRID,
       );
       expect(actual.flags.contains(EclipseFlags.hybrid), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1114,7 +1113,7 @@ void main() {
       final expected = oracle.lunEclipseWhen(
         j2000Ut.value,
         0,
-        eclType: swe.seEclTotal,
+        eclType: swe.SE_ECL_TOTAL,
       );
       expect(actual.flags.contains(EclipseFlags.total), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1129,7 +1128,7 @@ void main() {
       final expected = oracle.lunEclipseWhen(
         j2000Ut.value,
         0,
-        eclType: swe.seEclPartial,
+        eclType: swe.SE_ECL_PARTIAL,
       );
       expect(actual.flags.contains(EclipseFlags.partial), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));
@@ -1144,7 +1143,7 @@ void main() {
       final expected = oracle.lunEclipseWhen(
         j2000Ut.value,
         0,
-        eclType: swe.seEclPenumbral,
+        eclType: swe.SE_ECL_PENUMBRAL,
       );
       expect(actual.flags.contains(EclipseFlags.penumbral), isTrue);
       expect(actual.flags.value, equals(expected.returnFlag));

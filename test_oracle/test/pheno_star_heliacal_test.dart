@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'dart:io' show Platform;
-
-import 'package:swisseph/swisseph.dart' as swe;
+import 'package:swisseph3/swisseph3.dart' as swe;
 import 'package:swisseph_rs/swisseph_rs.dart';
 import 'package:test/test.dart';
 
 import 'src/agreement.dart';
 import 'src/oracle.dart';
+import 'src/swiss.dart';
 
 const _searchTolerance = 1e-6;
 
@@ -20,7 +19,12 @@ void main() {
   const j2000Et = JdTt(2451545.0);
 
   setUpAll(() {
-    eph = Ephemeris(const EphemerisConfig());
+    eph = Ephemeris(
+      EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+      ),
+    );
     oracle = Oracle();
   });
 
@@ -112,19 +116,21 @@ void main() {
 
   group('phenoWithConfig', () {
     test('Venus sidereal phenomena', () {
-      const config = EphemerisConfig(siderealMode: SiderealMode.lahiri);
+      final config = EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+        siderealMode: SiderealMode.lahiri,
+      );
       final actual = eph.phenoWithConfig(
         j2000Et,
         Body.venus,
         CalcFlags.none,
         config,
       );
-      final sweOracle = swe.SwissEph.find()..setSidMode(swe.seSidmLahiri);
+      final sweOracle = Oracle.rawEphemeris()..setSidMode(swe.SE_SIDM_LAHIRI);
       try {
-        final expected = sweOracle.pheno(
-          j2000Et.value,
-          swe.seVenus,
-          swe.seFlgSidereal,
+        final expected = PhenoResult(
+          sweOracle.pheno(j2000Et.value, swe.SE_VENUS, swe.SEFLG_SIDEREAL),
         );
         expectAgreement(
           'phaseAngle',
@@ -139,28 +145,28 @@ void main() {
           AgreementClass.positional,
         );
       } finally {
-        sweOracle
-          ..setSidMode(0)
-          ..close();
+        sweOracle.dispose();
       }
     });
   });
 
   group('phenoUtWithConfig', () {
     test('Venus sidereal phenomena (UT)', () {
-      const config = EphemerisConfig(siderealMode: SiderealMode.lahiri);
+      final config = EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+        siderealMode: SiderealMode.lahiri,
+      );
       final actual = eph.phenoUtWithConfig(
         j2000Ut,
         Body.venus,
         CalcFlags.none,
         config,
       );
-      final sweOracle = swe.SwissEph.find()..setSidMode(swe.seSidmLahiri);
+      final sweOracle = Oracle.rawEphemeris()..setSidMode(swe.SE_SIDM_LAHIRI);
       try {
-        final expected = sweOracle.phenoUt(
-          j2000Ut.value,
-          swe.seVenus,
-          swe.seFlgSidereal,
+        final expected = PhenoResult(
+          sweOracle.phenoUt(j2000Ut.value, swe.SE_VENUS, swe.SEFLG_SIDEREAL),
         );
         expectAgreement(
           'phaseAngle',
@@ -175,9 +181,7 @@ void main() {
           AgreementClass.positional,
         );
       } finally {
-        sweOracle
-          ..setSidMode(0)
-          ..close();
+        sweOracle.dispose();
       }
     });
   });
@@ -236,14 +240,11 @@ void main() {
         0,
         2,
       );
-      // Moshier osculating node precision: ~5e-5° (documented artifact)
       expectAgreement(
         'ascending lon',
         actual.ascending[0],
         expected.ascending.longitude,
-        AgreementClass.boundary,
-        tolerance: 5e-5,
-        boundaryArtifact: 'Moshier osculating node',
+        AgreementClass.positional,
       );
     });
   });
@@ -365,14 +366,11 @@ void main() {
         NodApsMethod.oscu,
       );
       final expected = oracle.nodAps(j2000Et.value, Body.saturn.rawValue, 0, 2);
-      // Outer planets have wider Moshier osculating node divergence
       expectAgreement(
         'ascending lon',
         actual.ascending[0],
         expected.ascending.longitude,
-        AgreementClass.boundary,
-        tolerance: 1e-4,
-        boundaryArtifact: 'Moshier osculating node',
+        AgreementClass.positional,
       );
     });
 
@@ -386,7 +384,7 @@ void main() {
       final expected = oracle.nodApsUt(
         j2000Ut.value,
         Body.venus.rawValue,
-        swe.seFlgSpeed,
+        swe.SEFLG_SPEED,
         1,
       );
       expectAgreement(
@@ -650,129 +648,118 @@ void main() {
   // Fixed stars (task /33) — requires sefstars.txt via SWE_EPHE_PATH
   // -----------------------------------------------------------------------
 
-  final ephePath = Platform.environment['SWE_EPHE_PATH'];
+  group('fixstar2Ut', () {
+    late Ephemeris starEph;
+    late Oracle starOracle;
 
-  group(
-    'fixstar2Ut',
-    skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null,
-    () {
-      late Ephemeris starEph;
-      late Oracle starOracle;
+    setUpAll(() {
+      starEph = Ephemeris(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+        ),
+      );
+      starOracle = Oracle(ephePath: ephePath);
+    });
 
-      setUpAll(() {
-        starEph = Ephemeris(EphemerisConfig(ephePath: ephePath));
-        starOracle = Oracle(ephePath: ephePath);
-      });
+    tearDownAll(() {
+      starEph.close();
+      starOracle.close();
+    });
 
-      tearDownAll(() {
-        starEph.close();
-        starOracle.close();
-      });
+    test('Sirius position', () {
+      final actual = starEph.fixstar2Ut('Sirius', j2000Ut, CalcFlags.none);
+      final expected = starOracle.fixstar2Ut('Sirius', j2000Ut.value, 0);
+      expectAgreement(
+        'longitude',
+        actual.longitude,
+        expected.longitude,
+        AgreementClass.positional,
+      );
+      expectAgreement(
+        'latitude',
+        actual.latitude,
+        expected.latitude,
+        AgreementClass.positional,
+      );
+      expectAgreement(
+        'distance',
+        actual.distance,
+        expected.distance,
+        AgreementClass.positional,
+      );
+      expect(actual.starName, isNotEmpty);
+    });
+  });
 
-      test('Sirius position', () {
-        final actual = starEph.fixstar2Ut('Sirius', j2000Ut, CalcFlags.none);
-        final expected = starOracle.fixstar2Ut('Sirius', j2000Ut.value, 0);
-        // Moshier precession differences: ~3e-6°
-        expectAgreement(
-          'longitude',
-          actual.longitude,
-          expected.longitude,
-          AgreementClass.boundary,
-          tolerance: 5e-6,
-          boundaryArtifact: 'Moshier star precession',
-        );
-        expectAgreement(
-          'latitude',
-          actual.latitude,
-          expected.latitude,
-          AgreementClass.boundary,
-          tolerance: 5e-6,
-          boundaryArtifact: 'Moshier star precession',
-        );
-        // Star parallax → distance conversion differs between engines
-        expectAgreement(
-          'distance',
-          actual.distance,
-          expected.distance,
-          AgreementClass.boundary,
-          tolerance: 1e-3,
-          boundaryArtifact: 'Moshier star parallax distance',
-        );
-        expect(actual.starName, isNotEmpty);
-      });
-    },
-  );
+  group('fixstar2 (ET)', () {
+    late Ephemeris starEph;
+    late Oracle starOracle;
 
-  group(
-    'fixstar2 (ET)',
-    skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null,
-    () {
-      late Ephemeris starEph;
-      late Oracle starOracle;
+    setUpAll(() {
+      starEph = Ephemeris(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+        ),
+      );
+      starOracle = Oracle(ephePath: ephePath);
+    });
 
-      setUpAll(() {
-        starEph = Ephemeris(EphemerisConfig(ephePath: ephePath));
-        starOracle = Oracle(ephePath: ephePath);
-      });
+    tearDownAll(() {
+      starEph.close();
+      starOracle.close();
+    });
 
-      tearDownAll(() {
-        starEph.close();
-        starOracle.close();
-      });
+    test('Aldebaran position', () {
+      final actual = starEph.fixstar2('Aldebaran', j2000Et, CalcFlags.none);
+      final expected = starOracle.fixstar2('Aldebaran', j2000Et.value, 0);
+      expectAgreement(
+        'longitude',
+        actual.longitude,
+        expected.longitude,
+        AgreementClass.positional,
+      );
+      expectAgreement(
+        'latitude',
+        actual.latitude,
+        expected.latitude,
+        AgreementClass.positional,
+      );
+    });
+  });
 
-      test('Aldebaran position', () {
-        final actual = starEph.fixstar2('Aldebaran', j2000Et, CalcFlags.none);
-        final expected = starOracle.fixstar2('Aldebaran', j2000Et.value, 0);
-        expectAgreement(
-          'longitude',
-          actual.longitude,
-          expected.longitude,
-          AgreementClass.boundary,
-          tolerance: 5e-6,
-          boundaryArtifact: 'Moshier star precession',
-        );
-        expectAgreement(
-          'latitude',
-          actual.latitude,
-          expected.latitude,
-          AgreementClass.boundary,
-          tolerance: 5e-6,
-          boundaryArtifact: 'Moshier star precession',
-        );
-      });
-    },
-  );
+  group('fixstar2Mag', () {
+    late Ephemeris starEph;
+    late Oracle starOracle;
 
-  group(
-    'fixstar2Mag',
-    skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null,
-    () {
-      late Ephemeris starEph;
-      late Oracle starOracle;
+    setUpAll(() {
+      starEph = Ephemeris(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+        ),
+      );
+      starOracle = Oracle(ephePath: ephePath);
+    });
 
-      setUpAll(() {
-        starEph = Ephemeris(EphemerisConfig(ephePath: ephePath));
-        starOracle = Oracle(ephePath: ephePath);
-      });
+    tearDownAll(() {
+      starEph.close();
+      starOracle.close();
+    });
 
-      tearDownAll(() {
-        starEph.close();
-        starOracle.close();
-      });
-
-      test('Sirius magnitude', () {
-        final result = starEph.fixstar2Mag('Sirius');
-        final expected = starOracle.fixstar2Mag('Sirius');
-        expectAgreement(
-          'magnitude',
-          result.magnitude,
-          expected,
-          AgreementClass.bitwise,
-        );
-        expect(result.starName, contains('Sirius'));
-      });
-    },
-  );
+    test('Sirius magnitude', () {
+      final result = starEph.fixstar2Mag('Sirius');
+      final expected = starOracle.fixstar2Mag('Sirius');
+      expectAgreement(
+        'magnitude',
+        result.magnitude,
+        expected,
+        AgreementClass.bitwise,
+      );
+      expect(result.starName, contains('Sirius'));
+    });
+  });
 
   // -----------------------------------------------------------------------
   // Heliacal (task /33)
@@ -780,13 +767,13 @@ void main() {
 
   group('heliacalUt', () {
     test('Venus morning first', () {
-      const atmo = swe.AtmoConditions(
+      const atmo = AtmoConditions(
         pressure: 1013.25,
         temperature: 15,
         humidity: 40,
         extinction: 0.25,
       );
-      const observer = swe.ObserverConditions();
+      const observer = ObserverConditions();
       final actual = eph.heliacalUt(
         j2000Ut,
         'Venus',
@@ -835,13 +822,13 @@ void main() {
 
   group('visLimitMag', () {
     test('Venus visibility limit', () {
-      const atmo = swe.AtmoConditions(
+      const atmo = AtmoConditions(
         pressure: 1013.25,
         temperature: 15,
         humidity: 40,
         extinction: 0.25,
       );
-      const observer = swe.ObserverConditions();
+      const observer = ObserverConditions();
       // Use a JD when Venus is above the horizon in Berlin evening
       const jd = JdUt1(2451550.0);
       final actual = eph.visLimitMag(
@@ -864,43 +851,36 @@ void main() {
         observer: observer,
         objectName: 'Venus',
       );
-      // Moshier-derived visibility model: ~3e-6 precision
       expectAgreement(
         'limitMagnitude',
         actual.limitingMagnitude,
         expected.limitMagnitude,
-        AgreementClass.boundary,
-        tolerance: 5e-6,
-        boundaryArtifact: 'Moshier visibility model',
+        AgreementClass.positional,
       );
       expectAgreement(
         'objectAltitude',
         actual.altitudeObject,
         expected.objectAltitude,
-        AgreementClass.boundary,
-        tolerance: 5e-6,
-        boundaryArtifact: 'Moshier visibility model',
+        AgreementClass.positional,
       );
       expectAgreement(
         'objectMagnitude',
         actual.magnitudeObject,
         expected.objectMagnitude,
-        AgreementClass.boundary,
-        tolerance: 5e-6,
-        boundaryArtifact: 'Moshier visibility model',
+        AgreementClass.positional,
       );
     });
   });
 
   group('heliacalAngle', () {
     test('angle computation', () {
-      const atmo = swe.AtmoConditions(
+      const atmo = AtmoConditions(
         pressure: 1013.25,
         temperature: 15,
         humidity: 40,
         extinction: 0.25,
       );
-      const observer = swe.ObserverConditions();
+      const observer = ObserverConditions();
       const jd = JdUt1(2451545.0);
       final actual = eph.heliacalAngle(
         jd,
@@ -953,13 +933,13 @@ void main() {
 
   group('topoArcusVisionis', () {
     test('arcus visionis computation', () {
-      const atmo = swe.AtmoConditions(
+      const atmo = AtmoConditions(
         pressure: 1013.25,
         temperature: 15,
         humidity: 40,
         extinction: 0.25,
       );
-      const observer = swe.ObserverConditions();
+      const observer = ObserverConditions();
       const jd = JdUt1(2451545.0);
       final actual = eph.topoArcusVisionis(
         jd,

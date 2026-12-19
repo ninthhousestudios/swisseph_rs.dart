@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'dart:io' show Platform;
-
-import 'package:swisseph/swisseph.dart' as swe;
+import 'package:swisseph3/swisseph3.dart' as swe;
 import 'package:swisseph_rs/swisseph_rs.dart';
 import 'package:test/test.dart';
 
 import 'src/agreement.dart';
 import 'src/oracle.dart';
+import 'src/swiss.dart';
 
 const _calcResultFields = {
   'longitude',
@@ -159,7 +158,12 @@ void main() {
   late Oracle oracle;
 
   setUpAll(() {
-    eph = Ephemeris(const EphemerisConfig());
+    eph = Ephemeris(
+      EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+      ),
+    );
     oracle = Oracle();
   });
 
@@ -173,24 +177,24 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('Direct mapping: calc', () {
-    test('Sun at J2000 epoch (Moshier)', () {
+    test('Sun at J2000 epoch', () {
       const jd = JdTt(2451545.0);
       final actual = eph.calc(jd, Body.sun, CalcFlags.speed);
-      final expected = oracle.calc(jd.value, swe.seSun, swe.seFlgSpeed);
+      final expected = oracle.calc(jd.value, swe.SE_SUN, swe.SEFLG_SPEED);
       _positionalSpec.compare(actual, expected);
     });
 
-    test('Moon at J2000 epoch (Moshier)', () {
+    test('Moon at J2000 epoch', () {
       const jd = JdTt(2451545.0);
       final actual = eph.calc(jd, Body.moon, CalcFlags.speed);
-      final expected = oracle.calc(jd.value, swe.seMoon, swe.seFlgSpeed);
+      final expected = oracle.calc(jd.value, swe.SE_MOON, swe.SEFLG_SPEED);
       _positionalSpec.compare(actual, expected);
     });
 
-    test('Mars at arbitrary date (Moshier)', () {
+    test('Mars at arbitrary date', () {
       const jd = JdTt(2460000.5);
       final actual = eph.calc(jd, Body.mars, CalcFlags.speed);
-      final expected = oracle.calc(jd.value, swe.seMars, swe.seFlgSpeed);
+      final expected = oracle.calc(jd.value, swe.SE_MARS, swe.SEFLG_SPEED);
       _positionalSpec.compare(actual, expected);
     });
   });
@@ -202,7 +206,7 @@ void main() {
   group('Flag matrix: calc', () {
     const jd = JdTt(2451545.0);
     const body = Body.sun;
-    const oracleBody = swe.seSun;
+    const oracleBody = swe.SE_SUN;
 
     test('equatorial', () {
       final flags = CalcFlags.speed | CalcFlags.equatorial;
@@ -210,7 +214,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgEquatorial,
+        swe.SEFLG_SPEED | swe.SEFLG_EQUATORIAL,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -221,7 +225,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgXyz,
+        swe.SEFLG_SPEED | swe.SEFLG_XYZ,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -232,7 +236,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgRadians,
+        swe.SEFLG_SPEED | swe.SEFLG_RADIANS,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -243,16 +247,29 @@ void main() {
       final actual = eph.calc(moonJd, Body.mars, flags);
       final expected = oracle.calc(
         moonJd.value,
-        swe.seMars,
-        swe.seFlgSpeed | swe.seFlgHelCtr,
+        swe.SE_MARS,
+        swe.SEFLG_SPEED | swe.SEFLG_HELCTR,
       );
       _positionalSpec.compare(actual, expected);
     });
 
-    test('barycentric rejects Moshier', () {
+    test('barycentric', () {
+      final flags = CalcFlags.speed | CalcFlags.baryctr;
+      final actual = eph.calc(jd, body, flags);
+      final expected = oracle.calc(
+        jd.value,
+        oracleBody,
+        swe.SEFLG_SPEED | swe.SEFLG_BARYCTR,
+      );
+      _positionalSpec.compare(actual, expected);
+    });
+
+    test('barycentric rejects Moshier (engine-only: SE3 has no Moshier)', () {
+      final moshierEph = Ephemeris(const EphemerisConfig());
+      addTearDown(moshierEph.close);
       final flags = CalcFlags.speed | CalcFlags.baryctr;
       expect(
-        () => eph.calc(jd, body, flags),
+        () => moshierEph.calc(jd, body, flags),
         // swisseph-rs 0.3.0 (/211) reports C's exact swe_calc error as
         // Error::CError, no longer UnsupportedFlags.
         throwsA(
@@ -271,7 +288,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgJ2000,
+        swe.SEFLG_SPEED | swe.SEFLG_J2000,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -282,7 +299,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgNoNut,
+        swe.SEFLG_SPEED | swe.SEFLG_NONUT,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -293,7 +310,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgTruePos,
+        swe.SEFLG_SPEED | swe.SEFLG_TRUEPOS,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -304,20 +321,20 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgNoAberr | swe.seFlgNoGdefl,
+        swe.SEFLG_SPEED | swe.SEFLG_NOABERR | swe.SEFLG_NOGDEFL,
       );
       _positionalSpec.compare(actual, expected);
     });
 
     test('EclipticNutation pseudo-body', () {
       final actual = eph.calc(jd, Body.eclipticNutation, CalcFlags.none);
-      final expected = oracle.calc(jd.value, swe.seEclNut, 0);
+      final expected = oracle.calc(jd.value, swe.SE_ECL_NUT, 0);
       _positionalSpec.compare(actual, expected);
     });
 
     test('speed3 (explicit)', () {
       final actual = eph.calc(jd, body, CalcFlags.speed3);
-      final expected = oracle.calc(jd.value, oracleBody, swe.seFlgSpeed3);
+      final expected = oracle.calc(jd.value, oracleBody, swe.SEFLG_SPEED3);
       // SPEED3 uses 3-point numeric differentiation — boundary class for speeds
       _topoSpec.compare(actual, expected);
     });
@@ -328,7 +345,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgIcrs,
+        swe.SEFLG_SPEED | swe.SEFLG_ICRS,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -339,7 +356,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgJplHor,
+        swe.SEFLG_SPEED | swe.SEFLG_JPLHOR,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -350,7 +367,7 @@ void main() {
       final expected = oracle.calc(
         jd.value,
         oracleBody,
-        swe.seFlgSpeed | swe.seFlgJplHorApprox,
+        swe.SEFLG_SPEED | swe.SEFLG_JPLHOR_APPROX,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -360,8 +377,8 @@ void main() {
       final actual = eph.calc(jd, Body.moon, flags);
       final expected = oracle.calc(
         jd.value,
-        swe.seMoon,
-        swe.seFlgSpeed | swe.seFlgCenterBody,
+        swe.SE_MOON,
+        swe.SEFLG_SPEED | swe.SEFLG_CENTER_BODY,
       );
       _positionalSpec.compare(actual, expected);
     });
@@ -371,18 +388,22 @@ void main() {
   // Engine-bit precedence
   // -----------------------------------------------------------------------
 
-  group('Engine-bit precedence', () {
+  // Engine-only (no oracle comparison): which engine serves a request whose
+  // flag engine bit disagrees with the config source. SE3 has no Moshier, so
+  // the Moshier legs cannot be oracle-checked; only flagsUsed is asserted.
+  group('Engine-bit precedence (engine-only)', () {
     const jd = JdTt(2451545.0);
+    late Ephemeris moshierEph;
+
+    setUpAll(() => moshierEph = Ephemeris(const EphemerisConfig()));
+    tearDownAll(() => moshierEph.close());
 
     test('MOSEPH on Moshier config stays Moshier', () {
-      final flags = CalcFlags.speed | CalcFlags.mosEph;
-      final actual = eph.calc(jd, Body.sun, flags);
-      final expected = oracle.calc(
-        jd.value,
-        swe.seSun,
-        swe.seFlgSpeed | swe.seFlgMosEph,
+      final actual = moshierEph.calc(
+        jd,
+        Body.sun,
+        CalcFlags.speed | CalcFlags.mosEph,
       );
-      _positionalSpec.compare(actual, expected);
       expect(
         actual.flagsUsed.contains(CalcFlags.mosEph),
         isTrue,
@@ -390,35 +411,21 @@ void main() {
       );
     });
 
-    test('SWIEPH on Moshier config falls back to Moshier', () {
-      final flags = CalcFlags.speed | CalcFlags.swiEph;
-      final actual = eph.calc(jd, Body.sun, flags);
-      final expected = oracle.calc(
-        jd.value,
-        swe.seSun,
-        swe.seFlgSpeed | swe.seFlgSwiEph,
-      );
-      _positionalSpec.compare(actual, expected);
+    // swisseph-rs 0.4.0: an explicit Swiss/JPL engine bit no longer falls
+    // back to Moshier; it fails (api-surface.md, 0.4.0 delta).
+    test('SWIEPH on Moshier config is not served by Moshier', () {
       expect(
-        actual.flagsUsed.contains(CalcFlags.mosEph),
-        isTrue,
-        reason: 'flagsUsed should show Moshier fallback',
+        () => moshierEph.calc(jd, Body.sun, CalcFlags.speed | CalcFlags.swiEph),
+        throwsA(isA<EphemerisNotAvailableException>()),
       );
     });
 
-    test('JPLEPH on Moshier config falls back to Moshier', () {
-      final flags = CalcFlags.speed | CalcFlags.jplEph;
-      final actual = eph.calc(jd, Body.sun, flags);
-      final expected = oracle.calc(
-        jd.value,
-        swe.seSun,
-        swe.seFlgSpeed | swe.seFlgJplEph,
-      );
-      _positionalSpec.compare(actual, expected);
+    // swisseph-rs 0.4.0: an explicit Swiss/JPL engine bit no longer falls
+    // back to Moshier; it fails (api-surface.md, 0.4.0 delta).
+    test('JPLEPH on Moshier config is not served by Moshier', () {
       expect(
-        actual.flagsUsed.contains(CalcFlags.mosEph),
-        isTrue,
-        reason: 'flagsUsed should show Moshier fallback',
+        () => moshierEph.calc(jd, Body.sun, CalcFlags.speed | CalcFlags.jplEph),
+        throwsA(isA<EphemerisNotAvailableException>()),
       );
     });
   });
@@ -428,10 +435,12 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('Direct mapping: calcPctr', () {
-    test('rejects Moshier (Swiss/JPL only)', () {
+    test('rejects Moshier (Swiss/JPL only; engine-only)', () {
       const jd = JdTt(2451545.0);
+      final moshierEph = Ephemeris(const EphemerisConfig());
+      addTearDown(moshierEph.close);
       expect(
-        () => eph.calcPctr(jd, Body.moon, Body.jupiter, CalcFlags.speed),
+        () => moshierEph.calcPctr(jd, Body.moon, Body.jupiter, CalcFlags.speed),
         throwsA(isA<SweException>()),
       );
     });
@@ -442,48 +451,58 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('Composite mapping: calcWithConfig', () {
-    test('sidereal Lahiri Sun (Moshier)', () {
+    test('sidereal Lahiri Sun', () {
       const jd = JdTt(2451545.0);
       final actual = eph.calcWithConfig(
         jd,
         Body.sun,
         CalcFlags.speed | CalcFlags.sidereal,
-        const EphemerisConfig(siderealMode: SiderealMode.lahiri),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.lahiri,
+        ),
       );
       final expected = oracle.calcSidereal(
         jd.value,
-        swe.seSun,
-        swe.seFlgSpeed,
-        swe.seSidmLahiri,
+        swe.SE_SUN,
+        swe.SEFLG_SPEED,
+        swe.SE_SIDM_LAHIRI,
       );
       _positionalSpec.compare(actual, expected);
     });
 
-    test('sidereal FaganBradley Moon (Moshier)', () {
+    test('sidereal FaganBradley Moon', () {
       const jd = JdTt(2460000.5);
       final actual = eph.calcWithConfig(
         jd,
         Body.moon,
         CalcFlags.speed | CalcFlags.sidereal,
-        const EphemerisConfig(siderealMode: SiderealMode.faganBradley),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.faganBradley,
+        ),
       );
       final expected = oracle.calcSidereal(
         jd.value,
-        swe.seMoon,
-        swe.seFlgSpeed,
-        swe.seSidmFaganBradley,
+        swe.SE_MOON,
+        swe.SEFLG_SPEED,
+        swe.SE_SIDM_FAGAN_BRADLEY,
       );
       _positionalSpec.compare(actual, expected);
     });
 
-    test('topocentric Moon (Moshier)', () {
+    test('topocentric Moon', () {
       const jd = JdTt(2451545.0);
       final actual = eph.calcWithConfig(
         jd,
         Body.moon,
         CalcFlags.speed | CalcFlags.topoctr,
-        const EphemerisConfig(
-          topographic: TopoPosition(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          topographic: const TopoPosition(
             longitude: 13.41,
             latitude: 52.52,
             altitude: 34,
@@ -492,8 +511,8 @@ void main() {
       );
       final expected = oracle.calcTopo(
         jd.value,
-        swe.seMoon,
-        swe.seFlgSpeed,
+        swe.SE_MOON,
+        swe.SEFLG_SPEED,
         13.41,
         52.52,
         34,
@@ -501,43 +520,36 @@ void main() {
       _topoSpec.compare(actual, expected);
     });
 
-    test('sidereal + topocentric combined (Moshier)', () {
+    test('sidereal + topocentric combined', () {
       const jd = JdTt(2451545.0);
       final actual = eph.calcWithConfig(
         jd,
         Body.sun,
         CalcFlags.speed | CalcFlags.sidereal | CalcFlags.topoctr,
-        const EphemerisConfig(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
           siderealMode: SiderealMode.lahiri,
-          topographic: TopoPosition(
+          topographic: const TopoPosition(
             longitude: 77.59,
             latitude: 12.97,
             altitude: 920,
           ),
         ),
       );
-      final sWeOracle = swe.SwissEph.find()
-        ..setSidMode(swe.seSidmLahiri)
+      final sWeOracle = Oracle.rawEphemeris()
+        ..setSidMode(swe.SE_SIDM_LAHIRI)
         ..setTopo(77.59, 12.97, 920);
       try {
         final oResult = sWeOracle.calc(
           jd.value,
-          swe.seSun,
-          swe.seFlgSpeed | swe.seFlgSidereal | swe.seFlgTopoCtr,
+          swe.SE_SUN,
+          swe.SEFLG_SPEED | swe.SEFLG_SIDEREAL | swe.SEFLG_TOPOCTR,
         );
-        final expected = OracleCalcResult.fromFields(
-          longitude: oResult.longitude,
-          latitude: oResult.latitude,
-          distance: oResult.distance,
-          longitudeSpeed: oResult.longitudeSpeed,
-          latitudeSpeed: oResult.latitudeSpeed,
-          distanceSpeed: oResult.distanceSpeed,
-        );
+        final expected = OracleCalcResult.fromXx(oResult.xx);
         _topoSpec.compare(actual, expected);
       } finally {
-        sWeOracle
-          ..setSidMode(0)
-          ..close();
+        sWeOracle.dispose();
       }
     });
   });
@@ -561,49 +573,43 @@ void main() {
   });
 
   // -----------------------------------------------------------------------
-  // calcPctr positive test (Swiss files, must run after all Moshier tests)
+  // calcPctr positive test (Swiss files)
   // -----------------------------------------------------------------------
 
-  final ephePath = Platform.environment['SWE_EPHE_PATH'];
+  group('Direct mapping: calcPctr (Swiss)', () {
+    late Ephemeris swissEph;
+    late Oracle swissOracle;
 
-  group(
-    'Direct mapping: calcPctr (Swiss)',
-    skip: ephePath == null ? 'SWE_EPHE_PATH not set' : null,
-    () {
-      late Ephemeris swissEph;
-      late Oracle swissOracle;
+    setUpAll(() {
+      swissEph = Ephemeris(
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+        ),
+      );
+      swissOracle = Oracle(ephePath: ephePath);
+    });
 
-      setUpAll(() {
-        swissEph = Ephemeris(
-          EphemerisConfig(
-            ephemerisSource: EphemerisSource.swiss,
-            ephePath: ephePath,
-          ),
-        );
-        swissOracle = Oracle(ephePath: ephePath);
-      });
+    tearDownAll(() {
+      swissEph.close();
+      swissOracle.close();
+    });
 
-      tearDownAll(() {
-        swissEph.close();
-        swissOracle.close();
-      });
-
-      test('Moon relative to Jupiter', () {
-        const jd = JdTt(2451545.0);
-        final actual = swissEph.calcPctr(
-          jd,
-          Body.moon,
-          Body.jupiter,
-          CalcFlags.speed,
-        );
-        final expected = swissOracle.calcPctr(
-          jd.value,
-          swe.seMoon,
-          swe.seJupiter,
-          swe.seFlgSpeed,
-        );
-        _pctrSpec.compare(actual, expected);
-      });
-    },
-  );
+    test('Moon relative to Jupiter', () {
+      const jd = JdTt(2451545.0);
+      final actual = swissEph.calcPctr(
+        jd,
+        Body.moon,
+        Body.jupiter,
+        CalcFlags.speed,
+      );
+      final expected = swissOracle.calcPctr(
+        jd.value,
+        swe.SE_MOON,
+        swe.SE_JUPITER,
+        swe.SEFLG_SPEED,
+      );
+      _pctrSpec.compare(actual, expected);
+    });
+  });
 }

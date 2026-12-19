@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'package:swisseph/swisseph.dart' as swe;
+import 'package:swisseph3/swisseph3.dart' as swe;
 import 'package:swisseph_rs/swisseph_rs.dart';
 import 'package:test/test.dart';
 
 import 'src/agreement.dart';
 import 'src/oracle.dart';
+import 'src/swiss.dart';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -80,7 +81,12 @@ void main() {
   const j2000Ut = JdUt1(2451545.0);
 
   setUpAll(() {
-    eph = Ephemeris(const EphemerisConfig());
+    eph = Ephemeris(
+      EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+      ),
+    );
     oracle = Oracle();
   });
 
@@ -197,7 +203,7 @@ void main() {
       );
       final expected = oracle.housesEx2(
         j2000Ut.value,
-        swe.seFlgSpeed,
+        swe.SEFLG_SPEED,
         berlinLat,
         berlinLon,
         HouseSystem.placidus.charCode,
@@ -336,14 +342,18 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('getAyanamsaEx', () {
-    test('Lahiri at J2000 (Moshier)', () {
+    test('Lahiri at J2000', () {
       final sidEph = Ephemeris(
-        const EphemerisConfig(siderealMode: SiderealMode.lahiri),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.lahiri,
+        ),
       );
       try {
         const jd = JdTt(2451545.0);
         final actual = sidEph.getAyanamsaEx(jd, CalcFlags.none);
-        final expected = oracle.getAyanamsaEx(jd.value, 0, swe.seSidmLahiri);
+        final expected = oracle.getAyanamsaEx(jd.value, 0, swe.SE_SIDM_LAHIRI);
         expectAgreement(
           'ayanamsa',
           actual.ayanamsa,
@@ -355,9 +365,13 @@ void main() {
       }
     });
 
-    test('FaganBradley at arbitrary date (Moshier)', () {
+    test('FaganBradley at arbitrary date', () {
       final sidEph = Ephemeris(
-        const EphemerisConfig(siderealMode: SiderealMode.faganBradley),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.faganBradley,
+        ),
       );
       try {
         const jd = JdTt(2460000.5);
@@ -365,7 +379,7 @@ void main() {
         final expected = oracle.getAyanamsaEx(
           jd.value,
           0,
-          swe.seSidmFaganBradley,
+          swe.SE_SIDM_FAGAN_BRADLEY,
         );
         expectAgreement(
           'ayanamsa',
@@ -386,9 +400,13 @@ void main() {
   group('getAyanamsaExWithConfig', () {
     test('user-defined sidereal mode', () {
       const jd = JdTt(2451545.0);
-      const config = EphemerisConfig(siderealMode: SiderealMode.lahiri);
+      final config = EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+        siderealMode: SiderealMode.lahiri,
+      );
       final actual = eph.getAyanamsaExWithConfig(jd, CalcFlags.none, config);
-      final expected = oracle.getAyanamsaEx(jd.value, 0, swe.seSidmLahiri);
+      final expected = oracle.getAyanamsaEx(jd.value, 0, swe.SE_SIDM_LAHIRI);
       expectAgreement(
         'ayanamsa',
         actual.ayanamsa,
@@ -403,16 +421,20 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('getAyanamsaUt', () {
-    test('Lahiri at J2000 UT (Moshier)', () {
+    test('Lahiri at J2000 UT', () {
       final sidEph = Ephemeris(
-        const EphemerisConfig(siderealMode: SiderealMode.lahiri),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.lahiri,
+        ),
       );
       try {
         final actual = sidEph.getAyanamsaUt(j2000Ut, CalcFlags.none);
         final expected = oracle.getAyanamsaUt(
           j2000Ut.value,
           0,
-          swe.seSidmLahiri,
+          swe.SE_SIDM_LAHIRI,
         );
         expectAgreement(
           'ayanamsa',
@@ -431,14 +453,18 @@ void main() {
   // -----------------------------------------------------------------------
 
   group('getAyanamsa', () {
-    test('Lahiri at J2000 (Moshier)', () {
+    test('Lahiri at J2000', () {
       final sidEph = Ephemeris(
-        const EphemerisConfig(siderealMode: SiderealMode.lahiri),
+        EphemerisConfig(
+          ephemerisSource: EphemerisSource.swiss,
+          ephePath: ephePath,
+          siderealMode: SiderealMode.lahiri,
+        ),
       );
       try {
         const jd = JdTt(2451545.0);
         final actual = sidEph.getAyanamsa(jd);
-        final expected = oracle.getAyanamsa(jd.value, swe.seSidmLahiri);
+        final expected = oracle.getAyanamsa(jd.value, swe.SE_SIDM_LAHIRI);
         expectAgreement(
           'ayanamsa',
           actual,
@@ -458,13 +484,13 @@ void main() {
   group('getAyanamsaName', () {
     test('Lahiri', () {
       final actual = getAyanamsaName(SiderealMode.lahiri);
-      final expected = oracle.getAyanamsaName(swe.seSidmLahiri);
+      final expected = oracle.getAyanamsaName(swe.SE_SIDM_LAHIRI);
       expect(actual, equals(expected));
     });
 
     test('FaganBradley', () {
       final actual = getAyanamsaName(SiderealMode.faganBradley);
-      final expected = oracle.getAyanamsaName(swe.seSidmFaganBradley);
+      final expected = oracle.getAyanamsaName(swe.SE_SIDM_FAGAN_BRADLEY);
       expect(actual, equals(expected));
     });
   });
@@ -486,7 +512,7 @@ void main() {
       );
       final expected = oracle.gauquelinSector(
         j2000Ut.value,
-        swe.seSun,
+        swe.SE_SUN,
         0,
         0,
         geolon: berlinLon,
@@ -513,7 +539,7 @@ void main() {
       );
       final expected = oracle.gauquelinSector(
         j2000Ut.value,
-        swe.seSun,
+        swe.SE_SUN,
         0,
         0,
         geolon: berlinLon,
@@ -538,7 +564,7 @@ void main() {
       );
       final expected = oracle.gauquelinSector(
         j2000Ut.value,
-        swe.seSun,
+        swe.SE_SUN,
         0,
         1,
         geolon: berlinLon,

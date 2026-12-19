@@ -1,5 +1,8 @@
-# Parked (swisseph-rs-dart/66). The oracle is package:swisseph, C Swiss
-# Ephemeris 2.10.04; swisseph_rs is now on SE3 3.00.x (swisseph-rs 0.4.x), which
-# changes results by design, and swisseph.dart will not move to SE3. Retarget
-# at Astrodienst's SE3 Dart bindings once they exist, then drop this skip.
-skip: "Parked: no SE3 oracle yet (swisseph-rs-dart/66); oracle is C 2.10.04"
+# Parked (swisseph-rs-dart/67). The oracle is now package:swisseph3 (SE3
+# 3.02.00 C), but two things block unparking:
+#  1. Data: SE3 C reads only .se3 planet files (it ignores ephe/*.se1 and
+#     falls back to its built-in sepl_18.se3), while ephe/ is pinned to the
+#     .se1 generation; the two DE441 generations differ by ~1.5e-7 deg.
+#  2. Speeds: with both sides on the same .se3 files, positions agree to
+#     ~1e-13 deg but speeds scatter up to ~1e-8 deg/day (calc Mars fails).
+skip: "Parked: SE3 oracle needs .se3 data + speed triage (swisseph-rs-dart/67)"

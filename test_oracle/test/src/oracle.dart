@@ -1,7 +1,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Ninth House Studios LLC
 
-import 'package:swisseph/swisseph.dart' as swe;
+// The numerical reference: Astrodienst's SE3 C library through its Dart
+// binding (package:swisseph3). One `swe.Ephemeris` = one C context
+// (`swe_ctx`), so the sid-mode / topo state set here never leaks into other
+// Oracle instances. SE3 has no Moshier ephemeris: SEFLG_MOSEPH (2) equals
+// SEFLG_SWIEPH, so a Moshier-flagged oracle call silently reads Swiss files.
+
+import 'dart:io';
+
+import 'package:swisseph3/swisseph3.dart' as swe;
+
+import 'oracle_types.dart';
+
+export 'oracle_types.dart';
 
 class OracleCalcResult {
   final double longitude;
@@ -11,13 +23,13 @@ class OracleCalcResult {
   final double latitudeSpeed;
   final double distanceSpeed;
 
-  OracleCalcResult._fromSwe(swe.CalcResult r)
-    : longitude = r.longitude,
-      latitude = r.latitude,
-      distance = r.distance,
-      longitudeSpeed = r.longitudeSpeed,
-      latitudeSpeed = r.latitudeSpeed,
-      distanceSpeed = r.distanceSpeed;
+  OracleCalcResult.fromXx(List<double> xx)
+    : longitude = xx[0],
+      latitude = xx[1],
+      distance = xx[2],
+      longitudeSpeed = xx[3],
+      latitudeSpeed = xx[4],
+      distanceSpeed = xx[5];
 
   OracleCalcResult.fromFields({
     required this.longitude,
@@ -29,20 +41,51 @@ class OracleCalcResult {
   });
 }
 
-class Oracle {
-  final swe.SwissEph _swe;
+class NodeApsResult {
+  final OracleCalcResult ascending;
+  final OracleCalcResult descending;
+  final OracleCalcResult perihelion;
+  final OracleCalcResult aphelion;
 
-  Oracle({String? ephePath}) : _swe = swe.SwissEph.find() {
-    if (ephePath != null) _swe.setEphePath(ephePath);
-  }
+  NodeApsResult(swe.NodesApsides r)
+    : ascending = OracleCalcResult.fromXx(r.ascending),
+      descending = OracleCalcResult.fromXx(r.descending),
+      perihelion = OracleCalcResult.fromXx(r.perihelion),
+      aphelion = OracleCalcResult.fromXx(r.aphelion);
+}
+
+class Oracle {
+  final swe.Ephemeris _swe;
+
+  /// [ephePath] defaults to `SWE_EPHE_PATH`, the variable swisseph_rs reads,
+  /// so both sides read the same `ephe/` files. Without it SE3 falls back to
+  /// its built-in compressed data, which differs from the files by ~1e-6°.
+  Oracle({String? ephePath})
+    : _swe = swe.Ephemeris(
+        ephePath: ephePath ?? Platform.environment['SWE_EPHE_PATH'],
+      );
+
+  /// A bare oracle context on the same ephemeris path, for tests that need
+  /// state combinations the wrapper does not expose. Caller disposes.
+  static swe.Ephemeris rawEphemeris() =>
+      swe.Ephemeris(ephePath: Platform.environment['SWE_EPHE_PATH']);
 
   /// The oracle's C Swiss Ephemeris version (`swe_version`).
-  String get cVersion => _swe.version();
+  String get cVersion => swe.version();
 
-  OracleCalcResult calcUt(double jdUt, int body, int flags) {
-    final result = _swe.calcUt(jdUt, body, flags);
-    return OracleCalcResult._fromSwe(result);
+  OracleCalcResult _xx(swe.Calc c) => OracleCalcResult.fromXx(c.xx);
+
+  T _sidereal<T>(int sidMode, double t0, double ayanT0, T Function() f) {
+    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
+    try {
+      return f();
+    } finally {
+      _swe.setSidMode(0);
+    }
   }
+
+  OracleCalcResult calcUt(double jdUt, int body, int flags) =>
+      _xx(_swe.calcUt(jdUt, body, flags));
 
   OracleCalcResult calcUtSidereal(
     double jdUt,
@@ -51,20 +94,15 @@ class Oracle {
     int sidMode, {
     double t0 = 0,
     double ayanT0 = 0,
-  }) {
-    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
-    try {
-      final result = _swe.calcUt(jdUt, body, flags | swe.seFlgSidereal);
-      return OracleCalcResult._fromSwe(result);
-    } finally {
-      _swe.setSidMode(0);
-    }
-  }
+  }) => _sidereal(
+    sidMode,
+    t0,
+    ayanT0,
+    () => _xx(_swe.calcUt(jdUt, body, flags | swe.SEFLG_SIDEREAL)),
+  );
 
-  OracleCalcResult calc(double jdEt, int body, int flags) {
-    final result = _swe.calc(jdEt, body, flags);
-    return OracleCalcResult._fromSwe(result);
-  }
+  OracleCalcResult calc(double jdEt, int body, int flags) =>
+      _xx(_swe.calc(jdEt, body, flags));
 
   OracleCalcResult calcSidereal(
     double jdEt,
@@ -73,15 +111,12 @@ class Oracle {
     int sidMode, {
     double t0 = 0,
     double ayanT0 = 0,
-  }) {
-    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
-    try {
-      final result = _swe.calc(jdEt, body, flags | swe.seFlgSidereal);
-      return OracleCalcResult._fromSwe(result);
-    } finally {
-      _swe.setSidMode(0);
-    }
-  }
+  }) => _sidereal(
+    sidMode,
+    t0,
+    ayanT0,
+    () => _xx(_swe.calc(jdEt, body, flags | swe.SEFLG_SIDEREAL)),
+  );
 
   OracleCalcResult calcTopo(
     double jdEt,
@@ -92,8 +127,7 @@ class Oracle {
     double altitude,
   ) {
     _swe.setTopo(geolon, geolat, altitude);
-    final result = _swe.calc(jdEt, body, flags | swe.seFlgTopoCtr);
-    return OracleCalcResult._fromSwe(result);
+    return _xx(_swe.calc(jdEt, body, flags | swe.SEFLG_TOPOCTR));
   }
 
   OracleCalcResult calcUtTopo(
@@ -105,14 +139,11 @@ class Oracle {
     double altitude,
   ) {
     _swe.setTopo(geolon, geolat, altitude);
-    final result = _swe.calcUt(jdUt, body, flags | swe.seFlgTopoCtr);
-    return OracleCalcResult._fromSwe(result);
+    return _xx(_swe.calcUt(jdUt, body, flags | swe.SEFLG_TOPOCTR));
   }
 
-  OracleCalcResult calcPctr(double jdEt, int body, int centerBody, int flags) {
-    final result = _swe.calcPctr(jdEt, body, centerBody, flags);
-    return OracleCalcResult._fromSwe(result);
-  }
+  OracleCalcResult calcPctr(double jdEt, int body, int centerBody, int flags) =>
+      _xx(_swe.calcPctr(jdEt, body, centerBody, flags));
 
   double julday(
     int year,
@@ -120,18 +151,14 @@ class Oracle {
     int day,
     double hour, {
     bool gregorian = true,
-  }) {
-    return _swe.julday(year, month, day, hour, gregorian: gregorian);
-  }
+  }) => swe.julday(year, month, day, hour, gregorian: gregorian);
 
   ({int year, int month, int day, double hour}) revjul(
     double jd, {
     bool gregorian = true,
-  }) {
-    final r = _swe.revjul(jd, gregorian: gregorian);
-    return (year: r.year, month: r.month, day: r.day, hour: r.hour);
-  }
+  }) => swe.revjul(jd, gregorian: gregorian);
 
+  /// Null when the date is invalid (C returns ERR), as the previous oracle.
   double? dateConversion(
     int year,
     int month,
@@ -139,12 +166,25 @@ class Oracle {
     double hour, {
     bool gregorian = true,
   }) {
-    return _swe.dateConversion(year, month, day, hour, gregorian: gregorian);
+    try {
+      return swe.dateConversion(year, month, day, hour, gregorian: gregorian);
+    } on swe.SweException {
+      return null;
+    }
   }
 
-  int dayOfWeek(double jd) {
-    return _swe.dayOfWeek(jd);
-  }
+  int dayOfWeek(double jd) => swe.dayOfWeek(jd);
+
+  ({int year, int month, int day, int hour, int min, double sec}) _utc(
+    swe.UtcDate r,
+  ) => (
+    year: r.year,
+    month: r.month,
+    day: r.day,
+    hour: r.hour,
+    min: r.minute,
+    sec: r.second,
+  );
 
   ({int year, int month, int day, int hour, int min, double sec}) utcTimeZone(
     int year,
@@ -154,17 +194,7 @@ class Oracle {
     int min,
     double sec,
     double timezone,
-  ) {
-    final r = _swe.utcTimeZone(year, month, day, hour, min, sec, timezone);
-    return (
-      year: r.year,
-      month: r.month,
-      day: r.day,
-      hour: r.hour,
-      min: r.min,
-      sec: r.sec,
-    );
-  }
+  ) => _utc(swe.utcTimeZone(year, month, day, hour, min, sec, timezone));
 
   ({double et, double ut1}) utcToJd(
     int year,
@@ -184,75 +214,42 @@ class Oracle {
       sec,
       gregorian: gregorian,
     );
-    return (et: r.et, ut1: r.ut1);
+    return (et: r.jdEt, ut1: r.jdUt);
   }
 
   ({int year, int month, int day, int hour, int min, double sec}) jdetToUtc(
     double jdEt, {
     bool gregorian = true,
-  }) {
-    final r = _swe.jdetToUtc(jdEt, gregorian: gregorian);
-    return (
-      year: r.year,
-      month: r.month,
-      day: r.day,
-      hour: r.hour,
-      min: r.min,
-      sec: r.sec,
-    );
-  }
+  }) => _utc(_swe.jdetToUtc(jdEt, gregorian: gregorian));
 
   ({int year, int month, int day, int hour, int min, double sec}) jdut1ToUtc(
     double jdUt, {
     bool gregorian = true,
-  }) {
-    final r = _swe.jdToUtc(jdUt, gregorian: gregorian);
-    return (
-      year: r.year,
-      month: r.month,
-      day: r.day,
-      hour: r.hour,
-      min: r.min,
-      sec: r.sec,
-    );
-  }
+  }) => _utc(_swe.jdut1ToUtc(jdUt, gregorian: gregorian));
 
-  double deltat(double jd) {
-    return _swe.deltat(jd);
-  }
+  double deltat(double jd) => _swe.deltat(jd);
 
-  double siderealTime(double jdUt) {
-    return _swe.sidTime(jdUt);
-  }
+  double siderealTime(double jdUt) => _swe.sidtime(jdUt);
 
-  double siderealTime0(double jdUt, double eps, double nut) {
-    return _swe.sidTime0(jdUt, eps, nut);
-  }
+  double siderealTime0(double jdUt, double eps, double nut) =>
+      _swe.sidtime0(jdUt, eps, nut);
 
-  double timeEqu(double jd) {
-    return _swe.timeEqu(jd);
-  }
+  double timeEqu(double jd) => _swe.timeEqu(jd);
 
-  double lmtToLat(double jdLmt, double geolon) {
-    return _swe.lmtToLat(jdLmt, geolon);
-  }
+  double lmtToLat(double jdLmt, double geolon) => _swe.lmtToLat(jdLmt, geolon);
 
-  double latToLmt(double jdLat, double geolon) {
-    return _swe.latToLmt(jdLat, geolon);
-  }
+  double latToLmt(double jdLat, double geolon) => _swe.latToLmt(jdLat, geolon);
 
-  String getPlanetName(int body) {
-    return _swe.getPlanetName(body);
-  }
+  String getPlanetName(int body) => _swe.getPlanetName(body);
 
   ({int degrees, int minutes, int seconds, double secondsFraction, int sign})
   splitDeg(double degrees, int roundFlag) {
     final r = _swe.splitDeg(degrees, roundFlag);
     return (
-      degrees: r.degrees,
-      minutes: r.minutes,
-      seconds: r.seconds,
-      secondsFraction: r.secondsFraction,
+      degrees: r.deg,
+      minutes: r.min,
+      seconds: r.sec,
+      secondsFraction: r.secfr,
       sign: r.sign,
     );
   }
@@ -263,8 +260,8 @@ class Oracle {
     double dist,
     double eps,
   ) {
-    final r = _swe.cotrans(lon, lat, dist, eps);
-    return (lon: r.lon, lat: r.lat, dist: r.dist);
+    final r = swe.cotrans([lon, lat, dist], eps);
+    return (lon: r[0], lat: r[1], dist: r[2]);
   }
 
   // -----------------------------------------------------------------------
@@ -277,15 +274,8 @@ class Oracle {
     List<double> cuspSpeeds,
     List<double> ascmcSpeeds,
   })
-  houses(double jdUt, double geolat, double geolon, int hsys) {
-    final r = _swe.housesEx2(jdUt, 0, geolat, geolon, hsys);
-    return (
-      cusps: r.cusps,
-      ascmc: r.ascmc,
-      cuspSpeeds: r.cuspSpeeds,
-      ascmcSpeeds: r.ascmcSpeeds,
-    );
-  }
+  houses(double jdUt, double geolat, double geolon, int hsys) =>
+      housesEx2(jdUt, 0, geolat, geolon, hsys);
 
   ({
     List<double> cusps,
@@ -294,12 +284,18 @@ class Oracle {
     List<double> ascmcSpeeds,
   })
   housesEx2(double jdUt, int flags, double geolat, double geolon, int hsys) {
-    final r = _swe.housesEx2(jdUt, flags, geolat, geolon, hsys);
+    final r = _swe.housesEx2(
+      jdUt,
+      geolat,
+      geolon,
+      String.fromCharCode(hsys),
+      flags: flags,
+    );
     return (
       cusps: r.cusps,
       ascmc: r.ascmc,
-      cuspSpeeds: r.cuspSpeeds,
-      ascmcSpeeds: r.ascmcSpeeds,
+      cuspSpeeds: r.cuspSpeed ?? const [],
+      ascmcSpeeds: r.ascmcSpeed ?? const [],
     );
   }
 
@@ -309,7 +305,7 @@ class Oracle {
     double eps,
     int hsys,
   ) {
-    final r = _swe.housesArmc(armc, geolat, eps, hsys);
+    final r = _swe.housesArmc(armc, geolat, eps, String.fromCharCode(hsys));
     return (cusps: r.cusps, ascmc: r.ascmc);
   }
 
@@ -320,13 +316,16 @@ class Oracle {
     int hsys,
     double bodyLon,
     double bodyLat,
-  ) {
-    return _swe.housePos(armc, geolat, eps, hsys, bodyLon, bodyLat);
-  }
+  ) => _swe.housePos(
+    armc,
+    geolat,
+    eps,
+    String.fromCharCode(hsys),
+    bodyLon,
+    bodyLat,
+  );
 
-  String houseName(int hsys) {
-    return _swe.houseName(hsys);
-  }
+  String houseName(int hsys) => swe.houseName(String.fromCharCode(hsys));
 
   double gauquelinSector(
     double jdUt,
@@ -338,19 +337,15 @@ class Oracle {
     double geoalt = 0,
     double atpress = 0,
     double attemp = 0,
-  }) {
-    return _swe.gauquelinSector(
-      jdUt,
-      body,
-      flags,
-      method,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atpress: atpress,
-      attemp: attemp,
-    );
-  }
+  }) => _swe.gauquelinSector(
+    jdUt,
+    body,
+    flags,
+    method,
+    [geolon, geolat, geoalt],
+    atpress: atpress,
+    attemp: attemp,
+  );
 
   // -----------------------------------------------------------------------
   // Ayanamsa
@@ -362,14 +357,7 @@ class Oracle {
     int sidMode, {
     double t0 = 0,
     double ayanT0 = 0,
-  }) {
-    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
-    try {
-      return _swe.getAyanamsaEx(jdEt, flags).ayanamsa;
-    } finally {
-      _swe.setSidMode(0);
-    }
-  }
+  }) => _sidereal(sidMode, t0, ayanT0, () => _swe.getAyanamsaEx(jdEt, flags));
 
   double getAyanamsaUt(
     double jdUt,
@@ -377,52 +365,37 @@ class Oracle {
     int sidMode, {
     double t0 = 0,
     double ayanT0 = 0,
-  }) {
-    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
-    try {
-      return _swe.getAyanamsaExUt(jdUt, flags).ayanamsa;
-    } finally {
-      _swe.setSidMode(0);
-    }
-  }
+  }) => _sidereal(sidMode, t0, ayanT0, () => _swe.getAyanamsaExUt(jdUt, flags));
 
   double getAyanamsa(
     double jdEt,
     int sidMode, {
     double t0 = 0,
     double ayanT0 = 0,
-  }) {
-    _swe.setSidMode(sidMode, t0: t0, ayanT0: ayanT0);
-    try {
-      return _swe.getAyanamsa(jdEt);
-    } finally {
-      _swe.setSidMode(0);
-    }
-  }
+  }) => _sidereal(sidMode, t0, ayanT0, () => _swe.getAyanamsa(jdEt));
 
-  String getAyanamsaName(int sidMode) {
-    return _swe.getAyanamsaName(sidMode);
-  }
+  String getAyanamsaName(int sidMode) => swe.getAyanamsaName(sidMode) ?? '';
 
   // -----------------------------------------------------------------------
   // Eclipses & occultations
   // -----------------------------------------------------------------------
 
-  swe.SolarEclipseGlobalResult solEclipseWhenGlob(
+  SolarEclipseGlobalResult solEclipseWhenGlob(
     double jdStart,
     int flags, {
     int eclType = 0,
     bool backward = false,
   }) {
-    return _swe.solEclipseWhenGlob(
+    final r = _swe.solEclipseWhenGlob(
       jdStart,
       flags,
       eclType: eclType,
       backward: backward,
     );
+    return SolarEclipseGlobalResult(r.tret, r.retflag);
   }
 
-  swe.SolarEclipseLocalResult solEclipseWhenLoc(
+  SolarEclipseLocalResult solEclipseWhenLoc(
     double jdStart,
     int flags, {
     required double geolon,
@@ -430,67 +403,57 @@ class Oracle {
     double geoalt = 0,
     bool backward = false,
   }) {
-    return _swe.solEclipseWhenLoc(
-      jdStart,
-      flags,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      backward: backward,
-    );
+    final r = _swe.solEclipseWhenLoc(jdStart, flags, [
+      geolon,
+      geolat,
+      geoalt,
+    ], backward: backward);
+    return SolarEclipseLocalResult(r.tret, r.attr ?? const [], r.retflag);
   }
 
-  swe.SolarEclipseAttrResult solEclipseHow(
+  SolarEclipseAttrResult solEclipseHow(
     double jdUt,
     int flags, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
   }) {
-    return _swe.solEclipseHow(
-      jdUt,
-      flags,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-    );
+    final r = _swe.solEclipseHow(jdUt, flags, [geolon, geolat, geoalt]);
+    return SolarEclipseAttrResult(r.attr, r.retflag);
   }
 
-  swe.EclipseWhereResult solEclipseWhere(double jdUt, int flags) {
-    return _swe.solEclipseWhere(jdUt, flags);
+  EclipseWhereResult solEclipseWhere(double jdUt, int flags) {
+    final r = _swe.solEclipseWhere(jdUt, flags);
+    return EclipseWhereResult(r.geopos, r.attr, r.retflag);
   }
 
-  swe.LunarEclipseAttrResult lunEclipseHow(
+  LunarEclipseAttrResult lunEclipseHow(
     double jdUt,
     int flags, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
   }) {
-    return _swe.lunEclipseHow(
-      jdUt,
-      flags,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-    );
+    final r = _swe.lunEclipseHow(jdUt, flags, [geolon, geolat, geoalt]);
+    return LunarEclipseAttrResult(r.attr, r.retflag);
   }
 
-  swe.LunarEclipseGlobalResult lunEclipseWhen(
+  LunarEclipseGlobalResult lunEclipseWhen(
     double jdStart,
     int flags, {
     int eclType = 0,
     bool backward = false,
   }) {
-    return _swe.lunEclipseWhen(
+    final r = _swe.lunEclipseWhen(
       jdStart,
       flags,
       eclType: eclType,
       backward: backward,
     );
+    return LunarEclipseGlobalResult(r.tret, r.retflag);
   }
 
-  swe.LunarEclipseLocalResult lunEclipseWhenLoc(
+  LunarEclipseLocalResult lunEclipseWhenLoc(
     double jdStart,
     int flags, {
     required double geolon,
@@ -498,17 +461,15 @@ class Oracle {
     double geoalt = 0,
     bool backward = false,
   }) {
-    return _swe.lunEclipseWhenLoc(
-      jdStart,
-      flags,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      backward: backward,
-    );
+    final r = _swe.lunEclipseWhenLoc(jdStart, flags, [
+      geolon,
+      geolat,
+      geoalt,
+    ], backward: backward);
+    return LunarEclipseLocalResult(r.tret, r.attr ?? const [], r.retflag);
   }
 
-  swe.SolarEclipseGlobalResult lunOccultWhenGlob(
+  SolarEclipseGlobalResult lunOccultWhenGlob(
     double jdStart,
     int body,
     int flags, {
@@ -516,17 +477,18 @@ class Oracle {
     int eclType = 0,
     bool backward = false,
   }) {
-    return _swe.lunOccultWhenGlob(
+    final r = _swe.lunOccultWhenGlob(
       jdStart,
       body,
       flags,
-      starname: starname,
+      star: starname,
       eclType: eclType,
       backward: backward,
     );
+    return SolarEclipseGlobalResult(r.tret, r.retflag);
   }
 
-  swe.SolarEclipseLocalResult lunOccultWhenLoc(
+  SolarEclipseLocalResult lunOccultWhenLoc(
     double jdStart,
     int body,
     int flags, {
@@ -536,108 +498,98 @@ class Oracle {
     double geoalt = 0,
     bool backward = false,
   }) {
-    return _swe.lunOccultWhenLoc(
+    final r = _swe.lunOccultWhenLoc(
       jdStart,
       body,
       flags,
-      starname: starname,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
+      [geolon, geolat, geoalt],
+      star: starname,
       backward: backward,
     );
+    return SolarEclipseLocalResult(r.tret, r.attr ?? const [], r.retflag);
   }
 
-  swe.EclipseWhereResult lunOccultWhere(
+  EclipseWhereResult lunOccultWhere(
     double jdUt,
     int body,
     int flags, {
     String? starname,
   }) {
-    return _swe.lunOccultWhere(jdUt, body, flags, starname: starname);
+    final r = _swe.lunOccultWhere(jdUt, body, flags, star: starname);
+    return EclipseWhereResult(r.geopos, r.attr, r.retflag);
   }
 
   // -----------------------------------------------------------------------
   // Rise/set & crossings (task /32)
   // -----------------------------------------------------------------------
 
-  swe.RiseTransResult riseTrans(
+  RiseTransResult riseTrans(
     double jdUt,
     int body, {
     String? starName,
     int epheflag = 0,
-    int rsmi = swe.seCalcRise,
+    int rsmi = swe.SE_CALC_RISE,
     required double geolon,
     required double geolat,
     double geoalt = 0,
     double atpress = 1013.25,
     double attemp = 15.0,
-  }) {
-    return _swe.riseTrans(
+  }) => RiseTransResult(
+    _swe.riseTrans(
       jdUt,
       body,
-      starName: starName,
-      epheflag: epheflag,
-      rsmi: rsmi,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
+      epheflag,
+      rsmi,
+      [geolon, geolat, geoalt],
+      star: starName,
       atpress: atpress,
       attemp: attemp,
-    );
-  }
+    ),
+  );
 
-  swe.RiseTransResult riseTransTrueHor(
+  RiseTransResult riseTransTrueHor(
     double jdUt,
     int body, {
     String? starName,
     int epheflag = 0,
-    int rsmi = swe.seCalcRise,
+    int rsmi = swe.SE_CALC_RISE,
     required double geolon,
     required double geolat,
     double geoalt = 0,
     double atpress = 1013.25,
     double attemp = 15.0,
     required double horizonHeight,
-  }) {
-    return _swe.riseTransTrueHor(
+  }) => RiseTransResult(
+    _swe.riseTransTrueHor(
       jdUt,
       body,
-      starName: starName,
-      epheflag: epheflag,
-      rsmi: rsmi,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
+      epheflag,
+      rsmi,
+      [geolon, geolat, geoalt],
+      horizonHeight,
+      star: starName,
       atpress: atpress,
       attemp: attemp,
-      horizonHeight: horizonHeight,
-    );
-  }
+    ),
+  );
 
-  double solcrossUt(double longitude, double jdUt, int flags) {
-    return _swe.solCrossUt(longitude, jdUt, flags);
-  }
+  double solcrossUt(double longitude, double jdUt, int flags) =>
+      _swe.solcrossUt(longitude, jdUt, flags);
 
-  double solcross(double longitude, double jdEt, int flags) {
-    return _swe.solCross(longitude, jdEt, flags);
-  }
+  double solcross(double longitude, double jdEt, int flags) =>
+      _swe.solcross(longitude, jdEt, flags);
 
-  double mooncrossUt(double longitude, double jdUt, int flags) {
-    return _swe.moonCrossUt(longitude, jdUt, flags);
-  }
+  double mooncrossUt(double longitude, double jdUt, int flags) =>
+      _swe.mooncrossUt(longitude, jdUt, flags);
 
-  double mooncross(double longitude, double jdEt, int flags) {
-    return _swe.moonCross(longitude, jdEt, flags);
-  }
+  double mooncross(double longitude, double jdEt, int flags) =>
+      _swe.mooncross(longitude, jdEt, flags);
 
-  swe.MoonNodeCrossResult mooncrossNodeUt(double jdUt, int flags) {
-    return _swe.moonCrossNodeUt(jdUt, flags);
-  }
+  MoonNodeCrossResult mooncrossNodeUt(double jdUt, int flags) =>
+      MoonNodeCrossResult(_swe.mooncrossNodeUt(jdUt, flags));
 
-  swe.MoonNodeCrossResult mooncrossNode(double jdEt, int flags) {
-    return _swe.moonCrossNode(jdEt, flags);
-  }
+  MoonNodeCrossResult mooncrossNode(double jdEt, int flags) =>
+      MoonNodeCrossResult(_swe.mooncrossNode(jdEt, flags));
 
   double helioCrossUt(
     int body,
@@ -645,9 +597,7 @@ class Oracle {
     double jdUt,
     int flags,
     int dir,
-  ) {
-    return _swe.helioCrossUt(body, longitude, jdUt, flags, dir);
-  }
+  ) => _swe.helioCrossUt(body, longitude, jdUt, flags, dir: dir);
 
   double helioCross(
     int body,
@@ -655,173 +605,152 @@ class Oracle {
     double jdEt,
     int flags,
     int dir,
-  ) {
-    return _swe.helioCross(body, longitude, jdEt, flags, dir);
-  }
+  ) => _swe.helioCross(body, longitude, jdEt, flags, dir: dir);
 
   // -----------------------------------------------------------------------
   // Phenomena, orbital, nodes/apsides (task /33)
   // -----------------------------------------------------------------------
 
-  swe.PhenoResult phenoUt(double jdUt, int body, int flags) {
-    return _swe.phenoUt(jdUt, body, flags);
-  }
+  PhenoResult phenoUt(double jdUt, int body, int flags) =>
+      PhenoResult(_swe.phenoUt(jdUt, body, flags));
 
-  swe.PhenoResult pheno(double jdEt, int body, int flags) {
-    return _swe.pheno(jdEt, body, flags);
-  }
+  PhenoResult pheno(double jdEt, int body, int flags) =>
+      PhenoResult(_swe.pheno(jdEt, body, flags));
 
-  swe.NodeApsResult nodApsUt(double jdUt, int body, int flags, int method) {
-    return _swe.nodApsUt(jdUt, body, flags, method);
-  }
+  NodeApsResult nodApsUt(double jdUt, int body, int flags, int method) =>
+      NodeApsResult(_swe.nodApsUt(jdUt, body, flags, method));
 
-  swe.NodeApsResult nodAps(double jdEt, int body, int flags, int method) {
-    return _swe.nodAps(jdEt, body, flags, method);
-  }
+  NodeApsResult nodAps(double jdEt, int body, int flags, int method) =>
+      NodeApsResult(_swe.nodAps(jdEt, body, flags, method));
 
-  swe.OrbitalElementsResult getOrbitalElements(
+  OrbitalElementsResult getOrbitalElements(double jdEt, int body, int flags) =>
+      OrbitalElementsResult(_swe.getOrbitalElements(jdEt, body, flags));
+
+  OrbitDistanceResult orbitMaxMinTrueDistance(
     double jdEt,
     int body,
     int flags,
-  ) {
-    return _swe.getOrbitalElements(jdEt, body, flags);
-  }
-
-  swe.OrbitDistanceResult orbitMaxMinTrueDistance(
-    double jdEt,
-    int body,
-    int flags,
-  ) {
-    return _swe.orbitMaxMinTrueDistance(jdEt, body, flags);
-  }
+  ) => OrbitDistanceResult(_swe.orbitMaxMinTrueDistance(jdEt, body, flags));
 
   // -----------------------------------------------------------------------
   // Fixed stars (task /33)
   // -----------------------------------------------------------------------
 
-  swe.FixstarResult fixstar2Ut(String star, double jdUt, int flags) {
-    return _swe.fixstar2Ut(star, jdUt, flags);
+  FixstarResult fixstar2Ut(String star, double jdUt, int flags) {
+    final r = _swe.fixstar2Ut(star, jdUt, flags);
+    return FixstarResult(r.name, r.calc.xx);
   }
 
-  swe.FixstarResult fixstar2(String star, double jdEt, int flags) {
-    return _swe.fixstar2(star, jdEt, flags);
+  FixstarResult fixstar2(String star, double jdEt, int flags) {
+    final r = _swe.fixstar2(star, jdEt, flags);
+    return FixstarResult(r.name, r.calc.xx);
   }
 
-  double fixstar2Mag(String star) {
-    return _swe.fixstar2Mag(star);
-  }
+  double fixstar2Mag(String star) => _swe.fixstar2Mag(star).mag;
 
   // -----------------------------------------------------------------------
   // Heliacal (task /33)
   // -----------------------------------------------------------------------
 
-  swe.HeliacalResult heliacalUt(
+  HeliacalResult heliacalUt(
     double jdStart, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
-    required swe.AtmoConditions atmo,
-    required swe.ObserverConditions observer,
+    required AtmoConditions atmo,
+    required ObserverConditions observer,
     required String objectName,
     required int typeEvent,
     int flags = 0,
-  }) {
-    return _swe.heliacalUt(
+  }) => HeliacalResult(
+    _swe.heliacalUt(
       jdStart,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atmo: atmo,
-      observer: observer,
-      objectName: objectName,
-      typeEvent: typeEvent,
-      flags: flags,
-    );
-  }
+      [geolon, geolat, geoalt],
+      atmo.datm,
+      observer.dobs,
+      objectName,
+      typeEvent,
+      flags,
+    ),
+  );
 
-  swe.HeliacalPhenoResult heliacalPhenoUt(
+  HeliacalPhenoResult heliacalPhenoUt(
     double jdUt, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
-    required swe.AtmoConditions atmo,
-    required swe.ObserverConditions observer,
+    required AtmoConditions atmo,
+    required ObserverConditions observer,
     required String objectName,
     required int typeEvent,
     int flags = 0,
-  }) {
-    return _swe.heliacalPhenoUt(
+  }) => HeliacalPhenoResult(
+    _swe.heliacalPhenoUt(
       jdUt,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atmo: atmo,
-      observer: observer,
-      objectName: objectName,
-      typeEvent: typeEvent,
-      flags: flags,
-    );
-  }
+      [geolon, geolat, geoalt],
+      atmo.datm,
+      observer.dobs,
+      objectName,
+      typeEvent,
+      flags,
+    ),
+  );
 
-  swe.VisLimitResult visLimitMag(
+  VisLimitResult visLimitMag(
     double jdUt, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
-    required swe.AtmoConditions atmo,
-    required swe.ObserverConditions observer,
+    required AtmoConditions atmo,
+    required ObserverConditions observer,
     required String objectName,
     int flags = 0,
-  }) {
-    return _swe.visLimitMag(
+  }) => VisLimitResult(
+    _swe.visLimitMag(
       jdUt,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atmo: atmo,
-      observer: observer,
-      objectName: objectName,
-      flags: flags,
-    );
-  }
+      [geolon, geolat, geoalt],
+      atmo.datm,
+      observer.dobs,
+      objectName,
+      flags,
+    ),
+  );
 
-  swe.HeliacalAngleResult heliacalAngle(
+  HeliacalAngleResult heliacalAngle(
     double jdUt, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
-    required swe.AtmoConditions atmo,
-    required swe.ObserverConditions observer,
+    required AtmoConditions atmo,
+    required ObserverConditions observer,
     required int helflag,
     required double mag,
     required double aziObj,
     required double aziSun,
     required double aziMoon,
     required double altMoon,
-  }) {
-    return _swe.heliacalAngle(
+  }) => HeliacalAngleResult(
+    _swe.heliacalAngle(
       jdUt,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atmo: atmo,
-      observer: observer,
-      helflag: helflag,
-      mag: mag,
-      aziObj: aziObj,
-      aziSun: aziSun,
-      aziMoon: aziMoon,
-      altMoon: altMoon,
-    );
-  }
+      [geolon, geolat, geoalt],
+      atmo.datm,
+      observer.dobs,
+      helflag,
+      mag,
+      aziObj,
+      aziSun,
+      aziMoon,
+      altMoon,
+    ),
+  );
 
   double topoArcusVisionis(
     double jdUt, {
     required double geolon,
     required double geolat,
     double geoalt = 0,
-    required swe.AtmoConditions atmo,
-    required swe.ObserverConditions observer,
+    required AtmoConditions atmo,
+    required ObserverConditions observer,
     required int helflag,
     required double mag,
     required double aziObj,
@@ -829,29 +758,25 @@ class Oracle {
     required double aziSun,
     required double aziMoon,
     required double altMoon,
-  }) {
-    return _swe.topoArcusVisionis(
-      jdUt,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atmo: atmo,
-      observer: observer,
-      helflag: helflag,
-      mag: mag,
-      aziObj: aziObj,
-      altObj: altObj,
-      aziSun: aziSun,
-      aziMoon: aziMoon,
-      altMoon: altMoon,
-    );
-  }
+  }) => _swe.topoArcusVisionis(
+    jdUt,
+    [geolon, geolat, geoalt],
+    atmo.datm,
+    observer.dobs,
+    helflag,
+    mag,
+    aziObj,
+    altObj,
+    aziSun,
+    aziMoon,
+    altMoon,
+  );
 
   // -----------------------------------------------------------------------
   // Horizon & refraction (task /34)
   // -----------------------------------------------------------------------
 
-  swe.AzAltResult azalt(
+  AzAltResult azalt(
     double jdUt,
     int calcFlag, {
     required double geolon,
@@ -861,21 +786,18 @@ class Oracle {
     double attemp = 15.0,
     required double xin0,
     required double xin1,
-  }) {
-    return _swe.azAlt(
+  }) => AzAltResult(
+    _swe.azalt(
       jdUt,
       calcFlag,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      atpress: atpress,
-      attemp: attemp,
-      bodyLon: xin0,
-      bodyLat: xin1,
-    );
-  }
+      [geolon, geolat, geoalt],
+      atpress,
+      attemp,
+      [xin0, xin1, 1],
+    ),
+  );
 
-  swe.AzAltRevResult azaltRev(
+  AzAltRevResult azaltRev(
     double jdUt,
     int calcFlag, {
     required double geolon,
@@ -883,39 +805,30 @@ class Oracle {
     double geoalt = 0,
     required double azimuth,
     required double altitude,
-  }) {
-    return _swe.azAltRev(
+  }) => AzAltRevResult(
+    _swe.azaltRev(
       jdUt,
       calcFlag,
-      geolon: geolon,
-      geolat: geolat,
-      geoalt: geoalt,
-      azimuth: azimuth,
-      altitude: altitude,
-    );
-  }
+      [geolon, geolat, geoalt],
+      [azimuth, altitude],
+    ),
+  );
 
-  double refrac(double altitude, double atpress, double attemp, int calcFlag) {
-    return _swe.refrac(altitude, atpress, attemp, calcFlag);
-  }
+  double refrac(double altitude, double atpress, double attemp, int calcFlag) =>
+      swe.refrac(altitude, atpress, attemp, calcFlag);
 
-  swe.RefracResult refracExtended(
+  RefracResult refracExtended(
     double altitude,
     double geoalt,
     double atpress,
     double attemp,
     double lapseRate,
     int calcFlag,
-  ) {
-    return _swe.refracExtended(
-      altitude,
-      geoalt,
-      atpress,
-      attemp,
-      lapseRate,
-      calcFlag,
-    );
-  }
+  ) => RefracResult(
+    swe
+        .refracExtended(altitude, geoalt, atpress, attemp, lapseRate, calcFlag)
+        .dret,
+  );
 
-  void close() => _swe.close();
+  void close() => _swe.dispose();
 }

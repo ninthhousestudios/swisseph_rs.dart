@@ -11,8 +11,8 @@ environment:
 dependencies:
   swisseph_rs:
     path: ../
-  # The C Swiss Ephemeris, used as the numerical reference oracle.
-  swisseph: ^0.6.0
+  # Astrodienst's SE3 C library (Dart binding), the numerical reference oracle.
+  swisseph3: ^3.2.0
 
 dev_dependencies:
   lints: ^6.0.0

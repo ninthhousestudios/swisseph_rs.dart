@@ -6,13 +6,19 @@ import 'package:test/test.dart';
 
 import 'src/agreement.dart';
 import 'src/oracle.dart';
+import 'src/swiss.dart';
 
 void main() {
   late Ephemeris eph;
   late Oracle oracle;
 
   setUpAll(() {
-    eph = Ephemeris(const EphemerisConfig());
+    eph = Ephemeris(
+      EphemerisConfig(
+        ephemerisSource: EphemerisSource.swiss,
+        ephePath: ephePath,
+      ),
+    );
     oracle = Oracle();
   });
 
@@ -21,11 +27,11 @@ void main() {
     oracle.close();
   });
 
-  // The oracle must be the C release swisseph-rs ports (0.3.0 → 2.10.04).
-  // A version skew shows up as unexplained delta-T / house-speed mismatches
-  // (swisseph-rs-dart/62); this pin fails first and names the cause.
-  test('oracle is Swiss Ephemeris C 2.10.04', () {
-    expect(oracle.cVersion, '2.10.04');
+  // The oracle must be the C release swisseph-rs ports (0.5.0 → SE3
+  // 3.02.00). A version skew shows up as unexplained delta-T / house-speed
+  // mismatches (swisseph-rs-dart/62); this pin fails first and names the cause.
+  test('oracle is Swiss Ephemeris C 3.02.00', () {
+    expect(oracle.cVersion, '3.02.00');
   });
 
   // -----------------------------------------------------------------------
