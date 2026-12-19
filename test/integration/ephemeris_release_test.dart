@@ -28,28 +28,50 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';
 
-/// Header line 1 of a `.se1` file: the Swiss Ephemeris file format version.
+/// Header line 1 of a `.se1`/`.se3` file: the Swiss Ephemeris file format version.
 const _pinnedFileFormat = 'SWISSEPH  3';
 
 /// Header line 3 of a `.se1` file: the Astrodienst build and its JPL source.
-const _pinnedRelease =
+const _se1Release =
     'Created for Astrodienst in Switzerland 2026/05/26, '
     'based on JPL Ephemeris DE441.';
 
-/// `.se1` files this suite's Swiss-file goldens are computed from, each with
-/// the reason it is pinned. All Swiss-file goldens query JD 2451545.0
-/// (J2000.0), which lands in the 1800–2400 AD segment — the `_18` files.
-const _pinnedSe1Files = <String, String>{
-  'sepl_18.se1':
-      'planetary file — the J2000 Sun goldens in ephemeris_test.dart and '
-      'web_test.dart resolve the Earth from here',
-  'semo_18.se1':
-      'lunar file — a geocentric Sun needs the Earth-Moon barycentre '
-      'correction from here',
-  'seas_18.se1':
-      'asteroid file — no golden depends on it today, but it ships as part '
-      'of the same Astrodienst release, so pinning it catches a partial '
-      'refresh of ephe/',
+/// Data files this suite's Swiss-file goldens are computed from: release
+/// string (header line 3) and the reason each is pinned. All Swiss-file
+/// goldens query JD 2451545.0 (J2000.0), which lands in the 1800–2400 AD
+/// segment — the `_18` files. `.se3` headers carry a per-file build
+/// timestamp, so the release is pinned per file.
+const _pinnedFiles = <String, ({String release, String reason})>{
+  'sepl_18.se3': (
+    release:
+        'Created for Astrodienst in Switzerland 2026/11/21 13:55:04, '
+        'based on JPL Ephemeris DE441.',
+    reason:
+        'SE3 planetary file — the engine and the SE3 oracle both prefer it '
+        'over sepl_18.se1, so the native J2000 Sun golden in '
+        'ephemeris_test.dart resolves from here. If it goes missing both '
+        'sides silently fall back to different data (the engine to '
+        'sepl_18.se1, the oracle to its built-in copy)',
+  ),
+  'sepl_18.se1': (
+    release: _se1Release,
+    reason:
+        'planetary file — the web_test.dart MEMFS golden stages it '
+        'explicitly; natively it is shadowed by sepl_18.se3',
+  ),
+  'semo_18.se1': (
+    release: _se1Release,
+    reason:
+        'lunar file — staged with sepl_18.se1 by the web_test.dart MEMFS '
+        'golden',
+  ),
+  'seas_18.se1': (
+    release: _se1Release,
+    reason:
+        'asteroid file — no golden depends on it today, but it ships as '
+        'part of the same Astrodienst release, so pinning it catches a '
+        'partial refresh of ephe/',
+  ),
 };
 
 /// `sefstars.txt` carries no version line, so it is pinned by content digest.
@@ -61,9 +83,9 @@ const _pinnedFixedStarDigest =
 /// working directory of `dart test`).
 const _masterFixedStarPath = '../ephemeris-data/sefstars.txt';
 
-/// Reads the three `\r\n`-terminated ASCII header lines that open a `.se1`
-/// file: format version, file name, release provenance.
-List<String> _readSe1Header(File file) {
+/// Reads the three `\r\n`-terminated ASCII header lines that open a
+/// `.se1`/`.se3` file: format version, file name, release provenance.
+List<String> _readHeader(File file) {
   // 512 bytes comfortably spans the header; the binary payload follows.
   final raw = file.openSync().readSync(512);
   final text = ascii.decode(raw, allowInvalid: true);
@@ -78,10 +100,8 @@ void main() {
   final ephePath = Platform.environment['SWE_EPHE_PATH'];
 
   group('ephemeris data release pin', () {
-    for (final entry in _pinnedSe1Files.entries) {
-      final name = entry.key;
-      final reason = entry.value;
-
+    for (final MapEntry(key: name, value: (:release, :reason))
+        in _pinnedFiles.entries) {
       test('$name is the pinned release', () {
         final file = File('$ephePath/$name');
         if (!file.existsSync()) {
@@ -92,7 +112,7 @@ void main() {
           );
         }
 
-        final header = _readSe1Header(file);
+        final header = _readHeader(file);
 
         expect(
           header[0],
@@ -115,10 +135,10 @@ void main() {
 
         expect(
           header[2],
-          _pinnedRelease,
+          release,
           reason:
               'EPHEMERIS DATA RELEASE CHANGED for $name.\n'
-              '  pinned:  $_pinnedRelease\n'
+              '  pinned:  $release\n'
               '  on disk: ${header[2]}\n'
               'Pinned because: $reason\n'
               'The Swiss-file goldens in this suite were recorded against '
@@ -127,7 +147,7 @@ void main() {
               'class, so downstream tolerance failures are expected and '
               'are NOT a binding regression. Re-record the goldens listed '
               'in docs/ephemeris-data-releases.md against the new release, '
-              'then update _pinnedRelease in this file.',
+              'then update _pinnedFiles in this file.',
         );
       });
     }

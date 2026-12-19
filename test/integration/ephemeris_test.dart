@@ -160,17 +160,18 @@ void main() {
       );
       // Swiss-file Sun at J2000.0. Positional agreement class: 1e-9°.
       //
-      // Data-dependent golden: these values are bit-identical to the C Swiss
-      // Ephemeris oracle read against the SE3 / DE441 data release currently
-      // in ephe/ (sepl_18.se1, semo_18.se1 header: "Created for Astrodienst
-      // in Switzerland 2026/05/26, based on JPL Ephemeris DE441").
+      // Data-dependent golden, recorded from the SE3 C oracle
+      // (package:swisseph3 3.2.0, SE 3.02.00) reading the same ephe/: the
+      // engine and SE3 both prefer sepl_18.se3 ("Created for Astrodienst in
+      // Switzerland 2026/11/21 13:55:04, based on JPL Ephemeris DE441")
+      // over sepl_18.se1 (swisseph-rs-dart/67).
       //
-      // The previous golden was recorded against the older DE431 files; the
-      // DE431 -> DE441 upgrade moved this longitude by ~2.9e-8° (~1e-4"),
-      // which exceeds the agreement class. Re-record from the oracle -- do
-      // not loosen the tolerance -- if ephe/ is upgraded again.
-      expect(result.longitude, closeTo(280.3689186698997, 1e-9));
-      expect(result.longitudeSpeed, closeTo(1.0194341629435535, 1e-9));
+      // History: DE431 -> DE441 (.se1, 2026/05/26) moved this longitude by
+      // ~2.9e-8°; .se1 -> .se3 (2026/11/21) by ~1.5e-7°. Both exceed the
+      // agreement class. Re-record from the oracle -- do not loosen the
+      // tolerance -- if ephe/ is upgraded again.
+      expect(result.longitude, closeTo(280.3689185203509, 1e-9));
+      expect(result.longitudeSpeed, closeTo(1.0194340371831432, 1e-9));
     });
   });
 
