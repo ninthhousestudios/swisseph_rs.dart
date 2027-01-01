@@ -80,6 +80,23 @@ void main() {
       expect(r.longitude, closeTo(104.08, 0.05));
     });
 
+    // Shows the committed wasm is built from swisseph-rs 0.5.2 or later; the
+    // full set of input checks is in ephemeris_test.dart.
+    test('heliacalUt rejects longitude 361', () {
+      expect(
+        () => eph.heliacalUt(
+          const JdUt1(2451545.0),
+          'venus',
+          HeliacalEventType.morningFirst,
+          CalcFlags.mosEph,
+          HeliacalFlags.none,
+          geolon: 361,
+          geolat: 50,
+        ),
+        throwsA(isA<CErrorException>()),
+      );
+    });
+
     test('eclipse search', () {
       final r = eph.solEclipseWhenGlob(const JdUt1(2451545.0), CalcFlags.speed);
       expect(r.timeMaximum, greaterThan(2451545.0));

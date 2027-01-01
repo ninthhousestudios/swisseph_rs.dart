@@ -200,4 +200,195 @@ void main() {
       expect(at(50).startVisible, greaterThan(2451545.0));
     });
   });
+
+  // Input checks of SE3 3.02.01 (swisseph-rs 0.5.2, swisseph-rs-dart/72).
+  // Engine only. Do not run these inputs against a C 3.02.00 oracle: some of
+  // its searches never return on them.
+  group('SE3 3.02.01 input checks', () {
+    const jd = JdUt1(2451545.0);
+
+    late Ephemeris eph;
+    setUp(() => eph = Ephemeris(const EphemerisConfig()));
+    tearDown(() => eph.close());
+
+    Matcher throwsCError(String message) => throwsA(
+      isA<CErrorException>().having(
+        (e) => e.message,
+        'message',
+        contains(message),
+      ),
+    );
+
+    group('heliacal geographic position', () {
+      final calls = <String, void Function(double geolon, double geolat)>{
+        'heliacalUt': (geolon, geolat) => eph.heliacalUt(
+          jd,
+          'venus',
+          HeliacalEventType.morningFirst,
+          CalcFlags.mosEph,
+          HeliacalFlags.none,
+          geolon: geolon,
+          geolat: geolat,
+        ),
+        'heliacalPhenoUt': (geolon, geolat) => eph.heliacalPhenoUt(
+          jd,
+          'venus',
+          HeliacalEventType.morningFirst,
+          CalcFlags.mosEph,
+          HeliacalFlags.none,
+          geolon: geolon,
+          geolat: geolat,
+        ),
+        'heliacalAngle': (geolon, geolat) => eph.heliacalAngle(
+          jd,
+          HeliacalFlags.none,
+          geolon: geolon,
+          geolat: geolat,
+          mag: -4,
+          aziObj: 100,
+          aziSun: 90,
+          aziMoon: 0,
+          altMoon: -90,
+        ),
+      };
+
+      for (final MapEntry(key: name, value: call) in calls.entries) {
+        for (final (geolon, geolat) in const [
+          (361.0, 50.0),
+          (-361.0, 50.0),
+          (0.0, 91.0),
+          (0.0, -91.0),
+          (double.nan, 50.0),
+          (0.0, double.nan),
+        ]) {
+          test('$name rejects lon $geolon, lat $geolat', () {
+            expect(() => call(geolon, geolat), throwsA(isA<CErrorException>()));
+          });
+        }
+
+        test('$name accepts longitudes up to ±360', () {
+          call(360, 50);
+          call(-360, 50);
+        });
+      }
+
+      // As in C, these two do not check.
+      test('visLimitMag and topoArcusVisionis accept longitude 361', () {
+        eph.visLimitMag(
+          jd,
+          'venus',
+          CalcFlags.mosEph,
+          HeliacalFlags.none,
+          geolon: 361,
+          geolat: 50,
+        );
+        eph.topoArcusVisionis(
+          jd,
+          HeliacalFlags.none,
+          geolon: 361,
+          geolat: 50,
+          mag: -4,
+          aziObj: 100,
+          altObj: 10,
+          aziSun: 90,
+          aziMoon: 0,
+          altMoon: -90,
+        );
+      });
+    });
+
+    group('NaN date', () {
+      // Before 0.5.2, eclipticNutation and earth succeeded; mars gave
+      // BeyondEphemerisLimitsException.
+      for (final (name, body) in const [
+        ('eclipticNutation', Body.eclipticNutation),
+        ('earth', Body.earth),
+        ('mars', Body.mars),
+      ]) {
+        test('calc and calcUt reject it for $name', () {
+          const message = 'swe_calc: tjd is not a number (NaN)';
+          expect(
+            () => eph.calc(const JdTt(double.nan), body, CalcFlags.none),
+            throwsCError(message),
+          );
+          expect(
+            () => eph.calcUt(const JdUt1(double.nan), body, CalcFlags.none),
+            throwsCError(message),
+          );
+        });
+      }
+    });
+
+    group('local eclipse searches reject a non-finite position', () {
+      const message = 'geographic position must be finite numbers';
+      for (final bad in const [double.nan, double.infinity]) {
+        for (final (geolon, geolat, geoalt) in [
+          (bad, 50.0, 0.0),
+          (0.0, bad, 0.0),
+          (0.0, 50.0, bad),
+        ]) {
+          test('lon $geolon, lat $geolat, alt $geoalt', () {
+            expect(
+              () => eph.solEclipseWhenLoc(
+                jd,
+                CalcFlags.none,
+                geolon: geolon,
+                geolat: geolat,
+                geoalt: geoalt,
+              ),
+              throwsCError(message),
+            );
+            expect(
+              () => eph.lunEclipseWhenLoc(
+                jd,
+                CalcFlags.none,
+                geolon: geolon,
+                geolat: geolat,
+                geoalt: geoalt,
+              ),
+              throwsCError(message),
+            );
+            expect(
+              () => eph.lunOccultWhenLoc(
+                jd,
+                Body.venus,
+                CalcFlags.none,
+                geolon: geolon,
+                geolat: geolat,
+                geoalt: geoalt,
+              ),
+              throwsCError(message),
+            );
+          });
+        }
+      }
+    });
+
+    group('occultation searches reject bodies the Moon never occults', () {
+      for (final (name, body) in [
+        ('Moon', Body.moon),
+        ('Earth', Body.earth),
+        ('9100', Body.fromRawId(9100)),
+        ('9199', Body.fromRawId(9199)),
+      ]) {
+        test(name, () {
+          const message = 'occultation never occurs';
+          expect(
+            () => eph.lunOccultWhenGlob(jd, body, CalcFlags.none),
+            throwsCError(message),
+          );
+          expect(
+            () => eph.lunOccultWhenLoc(
+              jd,
+              body,
+              CalcFlags.none,
+              geolon: 0,
+              geolat: 50,
+            ),
+            throwsCError(message),
+          );
+        });
+      }
+    });
+  });
 }
