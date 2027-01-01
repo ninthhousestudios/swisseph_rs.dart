@@ -1,0 +1,35 @@
+[[waiver]]
+constraint = "2d979cca"
+file = "lib/src/ephemeris.dart"
+rationale = "Pre-existing fan-in=15. ephemeris.dart is the primary public API surface — high fan-in is structural. Adding fixstar2WithConfig/fixstar2UtWithConfig does not introduce new dependents."
+by = "agent (swisseph-rs-dart/44)"
+
+[[waiver]]
+constraint = "2d979cca"
+file = "lib/src/marshal/marshal.dart"
+rationale = "Pre-existing fan-in=14. marshal.dart is the single FFI call-site barrel — high fan-in is structural. Adding fixstar2WithConfig/fixstar2UtWithConfig does not introduce new dependents."
+by = "agent (swisseph-rs-dart/44)"
+
+[[waiver]]
+constraint = "fan-in-guardrail"
+file = "lib/src/ephemeris.dart"
+rationale = "Primary public API surface, structural fan-in via the package barrel. The /66 diff's only new importer is tool/rerecord_cross_validation.dart, a dev-only golden re-record script that must import package:swisseph_rs. No lib/ importer was added."
+by = "agent (swisseph-rs-dart/66)"
+
+[[waiver]]
+constraint = "fan-in-guardrail"
+file = "lib/src/types/config.dart"
+rationale = "Structural fan-in of a public API type file reached via the package barrel. The /66 diff's only new importer is tool/rerecord_cross_validation.dart, a dev-only golden re-record script that must import package:swisseph_rs. No lib/ importer was added."
+by = "agent (swisseph-rs-dart/66)"
+
+[[waiver]]
+constraint = "fan-in-guardrail"
+file = "lib/src/types/flags.dart"
+rationale = "Structural fan-in of a public API type file reached via the package barrel. The /66 diff's only new importer is tool/rerecord_cross_validation.dart, a dev-only golden re-record script that must import package:swisseph_rs. No lib/ importer was added."
+by = "agent (swisseph-rs-dart/66)"
+
+[[waiver]]
+constraint = "fan-in-guardrail"
+file = "lib/src/types/result.dart"
+rationale = "Structural fan-in of a public API type file reached via the package barrel. The /66 diff's only new importer is tool/rerecord_cross_validation.dart, a dev-only golden re-record script that must import package:swisseph_rs. No lib/ importer was added."
+by = "agent (swisseph-rs-dart/66)"
