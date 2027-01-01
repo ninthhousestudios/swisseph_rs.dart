@@ -1,3 +1,31 @@
+## 0.7.0
+
+This release corresponds to Swiss Ephemeris **SE3 3.02.01**, via swisseph-rs
+**0.5.2** (`swisseph-ffi` pinned from `c0a774d` to the `v0.5.2` tag, `7b756eb`).
+`engineVersion` still reports `0.5.0`, because swisseph-ffi's own crate version
+did not change. The C ABI and the Dart API are unchanged, and so are results for
+valid input. See swisseph-rs's CHANGELOG § 0.5.2.
+
+- **Heliacal longitudes beyond ±360 are now rejected.** `heliacalUt`,
+  `heliacalPhenoUt` and `heliacalAngle` throw `CErrorException` for a longitude
+  outside -360..360, a latitude outside -90..90, or NaN. A longitude such as 361
+  used to be accepted; normalize it first. `visLimitMag` and
+  `topoArcusVisionis` do not check, as in C.
+- `calc` and `calcUt` throw `CErrorException` ("swe_calc: tjd is not a number
+  (NaN)") for a NaN date. `Body.eclipticNutation`, the geocentric Earth and
+  bodies whose position is zero by definition used to succeed; other bodies
+  threw `BeyondEphemerisLimitsException`.
+- `solEclipseWhenLoc`, `lunEclipseWhenLoc` and `lunOccultWhenLoc` throw
+  `CErrorException` for a NaN or infinite position, without searching.
+- `lunOccultWhenGlob` and `lunOccultWhenLoc` throw `CErrorException` for the
+  Moon, the Earth and bodies 9100 to 9199, without searching.
+- A JPL file whose records do not start at midnight, or whose step is not a
+  whole number of days, throws `FileFormatException` for a date past the end of
+  its record.
+- The committed `wasm/swisseph_ffi.wasm` is rebuilt from the new pin.
+- Testing: `test_oracle/` still compares against SE 3.02.00, the latest
+  published `package:swisseph3`; results for valid input are the same.
+
 ## 0.6.0
 
 This release corresponds to Swiss Ephemeris **SE3 3.02.00**, via swisseph-rs

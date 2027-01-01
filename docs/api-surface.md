@@ -4,8 +4,26 @@ Extracted from rev `14a1df683525dfbecff213e546c64f5d54331ba3` of
 ninthhousestudios/swisseph-rs. This is the transliteration source of truth —
 every public Dart symbol mirrors exactly one entry here.
 
-Engine pin is now `c0a774d` (swisseph-rs v0.5.1 tag; Swiss Ephemeris SE3
-3.02.00 port; swisseph-ffi 0.5.0, unchanged in 0.5.1). 0.5.1 changes no
+Engine pin is now `7b756eb` (swisseph-rs v0.5.2 tag; Swiss Ephemeris SE3
+3.02.01 port; swisseph-ffi 0.5.0, unchanged since v0.5.0). 0.5.2 changes no
+signature, ABI or public API, and no result for valid input. It adds input
+checks, each `Error::CError` unless noted:
+
+- `heliacal_ut`, `heliacal_pheno_ut`, `heliacal_angle`: longitude outside
+  -360..=360, latitude outside -90..=90, or NaN (361 used to be accepted).
+  `vis_limit_mag` and `topo_arcus_visionis` do not check, as in C.
+- `calc`, `calc_ut`: NaN date, "swe_calc: tjd is not a number (NaN)" for every
+  body. Before, `EclipticNutation`, geocentric Earth and zero-position bodies
+  returned `Ok`, and the others `BeyondEphemerisLimits`.
+- `sol_eclipse_when_loc`, `lun_eclipse_when_loc`, `lun_occult_when_loc`: NaN or
+  infinite position, "geographic position must be finite numbers".
+- `lun_occult_when_glob`, `lun_occult_when_loc`: Moon, Earth and bodies
+  9100..=9199, "occultation never occurs".
+- JPL files whose records do not start at midnight, or whose step is not a
+  whole number of days: `Error::FileFormat` for a date past the end of its
+  record.
+
+Before that, pin `c0a774d` (v0.5.1, SE3 3.02.00). 0.5.1 changes no
 signature, ABI or public API: Swiss/JPL apparent speeds now apply light
 deflection with the light-time-retarded Sun, as C does (swisseph-rs/289), so
 speeds match SE3 C exactly. Before that, pin `1fd86cd` (v0.5.0). 0.5.0 changes no C ABI signature: the Rust

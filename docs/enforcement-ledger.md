@@ -61,8 +61,13 @@ previous oracle, `package:swisseph` (C 2.10.04), pinned `hooks ^1` while
 of `swisseph_rs`'s dependency graph. swisseph3 needs `code_assets ^2.2`,
 which is why the root package requires it too.
 
-The oracle's C release must match the one swisseph-rs ports; a pin test in
-`date_util_test.dart` fails first on a skew.
+The oracle's C release must match the one swisseph-rs ports numerically; a pin
+test in `date_util_test.dart` fails first on a skew. The engine now ports SE3
+3.02.01 while the oracle stays on 3.02.00, because no swisseph3 on 3.02.01 is
+published (swisseph-rs-dart/72). 3.02.01 only adds input checks, so results for
+valid input are identical. Never run the newly rejected inputs against the
+3.02.00 oracle: some of its searches do not return.
+`test/integration/ephemeris_test.dart` covers them engine-only.
 
 **Both sides read Swiss files.** SE3 C has no Moshier (`SEFLG_MOSEPH` equals
 `SEFLG_SWIEPH` there), so the engine side runs on `EphemerisSource.swiss`

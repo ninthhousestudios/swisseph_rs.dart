@@ -27,9 +27,16 @@ void main() {
     oracle.close();
   });
 
-  // The oracle must be the C release swisseph-rs ports (0.5.x → SE3
-  // 3.02.00). A version skew shows up as unexplained delta-T / house-speed
-  // mismatches (swisseph-rs-dart/62); this pin fails first and names the cause.
+  // The oracle must match the C release swisseph-rs ports numerically. A
+  // version skew shows up as unexplained delta-T / house-speed mismatches
+  // (swisseph-rs-dart/62); this pin fails first and names the cause.
+  //
+  // swisseph-rs 0.5.2 ports SE3 3.02.01, one release ahead of this oracle: no
+  // swisseph3 on C 3.02.01 was published as of 2027-01-01. 3.02.01 only adds
+  // input checks; results for valid input are identical. Do not feed this
+  // oracle the newly rejected inputs, as some of its searches never return on
+  // them; test/integration/ephemeris_test.dart covers those engine-only
+  // (swisseph-rs-dart/72).
   test('oracle is Swiss Ephemeris C 3.02.00', () {
     expect(oracle.cVersion, '3.02.00');
   });
